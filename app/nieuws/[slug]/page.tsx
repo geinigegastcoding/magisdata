@@ -72,6 +72,8 @@ export default async function NewsArticlePage({ params }: PageProps) {
               ol: ({ node, ...props }) => <ol className="mb-6 list-decimal pl-6 text-lg text-muted" {...props} />,
               li: ({ node, ...props }) => <li className="mb-2" {...props} />,
               blockquote: ({ node, ...props }) => <blockquote className="mb-6 border-l-4 border-blue bg-mist px-6 py-4 font-semibold text-navy [&>p]:mb-0" {...props} />,
+              pre: ({ node, ...props }) => <pre className="mb-6 overflow-x-auto rounded-lg border border-line bg-mist p-4 text-sm leading-6 text-navy [&_code]:rounded-none [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-sm" {...props} />,
+              code: ({ node, ...props }) => <code className="rounded bg-mist px-1.5 py-0.5 font-mono text-[0.9em] text-navy" {...props} />,
               table: ({ node, ...props }) => <div className="mb-6 overflow-x-auto"><table className="w-full border-collapse" {...props} /></div>,
               th: ({ node, ...props }) => <th className="border border-line bg-mist p-3 text-left font-semibold text-navy" {...props} />,
               td: ({ node, ...props }) => <td className="border border-line p-3 text-muted" {...props} />
