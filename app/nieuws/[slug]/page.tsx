@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArticleCard, ArticleImage, ArticleMeta, NewsMasthead } from "@/components/nieuws/news-parts";
 import { newsArticles, sortedNewsArticles } from "@/content/nieuws";
+import { defaultImage, siteName } from "@/schemas/seo";
 
 export const dynamicParams = false;
 
@@ -31,7 +32,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: article.summary,
       url: `/nieuws/${article.slug}/`,
       publishedTime: article.datePublished,
-      images: article.image ? [{ url: article.image, alt: article.imageAlt ?? article.title }] : undefined
+      // Zonder eigen foto het standaardbeeld, anders tonen LinkedIn en WhatsApp geen preview.
+      images: [article.image ? { url: article.image, alt: article.imageAlt ?? article.title } : { url: defaultImage, alt: `${siteName} logo` }]
     }
   };
 }
