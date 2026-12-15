@@ -18,7 +18,11 @@ const directJobs = [
   { source: `${sourceRoot}/logo-icon.png`, output: "public/assets/logo-96.webp", width: 96 },
   { source: `${sourceRoot}/logo-icon.png`, output: "public/assets/logo-112.webp", width: 112 },
   { source: `${sourceRoot}/logo.png`, output: "public/assets/logo-full.webp", width: 1200 },
-  { source: `${sourceRoot}/og-image.png`, output: "public/assets/og-image.webp" }
+  { source: `${sourceRoot}/og-image.png`, output: "public/assets/og-image.webp" },
+  { source: `${sourceRoot}/agency_office_cover.jpg`, output: "public/assets/agency_office_cover.webp" },
+  { source: `${sourceRoot}/analytics_dashboard.jpg`, output: "public/assets/analytics_dashboard.webp" },
+  // De PNG blijft in public als og:image (niet elk sociaal platform toont WebP); de pagina laadt de WebP.
+  { source: "public/assets/magisdata-hero.png", output: "public/assets/magisdata-hero.webp" }
 ];
 
 await mkdir("public/assets", { recursive: true });

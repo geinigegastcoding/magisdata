@@ -25,7 +25,9 @@ test("retired intent and legacy case URLs return 410 gone", () => {
     "/ai-seo-bureau 410",
     "/cases/lokale-dienstverlener 410",
     "/cases/adviesbureau 410",
-    "/cases/groeiende-webshop 410"
+    "/cases/groeiende-webshop 410",
+    "/prijzen 410",
+    "/website-voor-loodgieters 410"
   ].forEach((rule) => assert.match(redirects, new RegExp(rule.replaceAll("/", "\\/"))));
 
   const landingPages = read("content/landing-pages.ts");
@@ -84,16 +86,18 @@ test("optimized assets and security headers are shipped", () => {
 
 test("source image assets stay out of public while required compatibility images remain", () => {
   const nonWebpImages = listFiles(new URL("../public/assets/", import.meta.url))
-    .filter((fileUrl) => [".avif", ".gif", ".jpg", ".jpeg", ".png", ".svg"].includes(extname(fileUrl.pathname).toLowerCase()))
+    // SVG is al een eindformaat (tool-logo's), geen bronbestand.
+    .filter((fileUrl) => [".avif", ".gif", ".jpg", ".jpeg", ".png"].includes(extname(fileUrl.pathname).toLowerCase()))
     .map((fileUrl) => decodeURIComponent(fileUrl.pathname).replace(/^.*\/public\//, "public/"));
 
   assert.deepEqual(nonWebpImages.sort(), [
     "public/assets/logo-icon.png",
     "public/assets/logo.png",
+    "public/assets/magisdata-hero.png", // alleen og:image; de pagina laadt magisdata-hero.webp
     "public/assets/og-image.png"
   ]);
 
-  ["009d08e1cbbf429993a8afa653e35164", "795d6da37449446c99c964505aee53e6"].forEach((key) => {
+  ["1443730e4f0c44769884d4ba3fc7351f"].forEach((key) => {
     assert.equal(read(`public/${key}.txt`).trim(), key);
   });
 });
@@ -107,29 +111,12 @@ test("top-level landing pages are concrete static routes for export-safe 404s", 
   assert.equal(existsSync(new URL("../app/[slug]/page.tsx", import.meta.url)), false);
 
   const landingPages = read("content/landing-pages.ts");
-  const slugs = [...landingPages.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
+  // Bewust uitgezette pagina's (filter onderaan landing-pages.ts) hebben geen route; die geven 410.
+  const retired = [...(landingPages.match(/\.filter\(p => !\[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const slugs = [...landingPages.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]).filter((slug) => !retired.includes(slug));
+  assert.ok(retired.includes("website-voor-loodgieters"), "filterlijst gevonden");
 
   slugs.forEach((slug) => {
     assert.ok(existsSync(new URL(`../app/${slug}/page.tsx`, import.meta.url)), `${slug} has static route`);
   });
-});
-
-test("pricing page is discoverable and lists core package groups", () => {
-  assert.ok(existsSync(new URL("../app/prijzen/page.tsx", import.meta.url)));
-
-  const seo = read("content/seo.ts");
-  assert.match(seo, /path: "\/prijzen"/);
-  assert.match(seo, /Prijzen voor websites, SEO en AI-automatisering/);
-
-  const header = read("components/site-header.tsx");
-  assert.match(header, /href: "\/prijzen"/);
-  assert.match(header, /label: "Prijzen"/);
-
-  const pricingPage = read("app/prijzen/page.tsx");
-  ["Websites", "SEO, AEO en GEO", "AI automatisering", "Groeigesprek"].forEach((group) => {
-    assert.match(pricingPage, new RegExp(group));
-  });
-  assert.match(pricingPage, /Gratis scan vooraf/);
-  assert.match(pricingPage, /name: "Eerste groeigesprek"/);
-  assert.match(pricingPage, /price: "Gratis"/);
 });
