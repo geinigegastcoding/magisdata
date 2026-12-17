@@ -110,7 +110,7 @@ export function AiHomepage() {
           fill
           priority
           sizes="100vw"
-          src="/assets/magisdata-hero.png"
+          src="/assets/magisdata-hero.webp"
         />
         <div aria-hidden="true" className="center-hero-preview-overlay" />
         <div className="center-hero-content reveal-up">

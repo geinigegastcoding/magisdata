@@ -34,7 +34,7 @@ export const articles: Article[] = [
     author: "Daniël Magis",
     category: "Lokale SEO",
     tldr: "Een website is voor een loodgieter in 2026 essentieel als direct conversiekanaal voor spoedklussen en lokaal zoekverkeer. Terwijl mond-tot-mondreclame zorgt voor basisonderhoud, genereert een website exact de goedbetaalde klussen uit jouw regio op het moment dat de nood hoog is.",
-    image: "/assets/agency_office_cover.jpg",
+    image: "/assets/agency_office_cover.webp",
     content: `Loodgieters en installateurs hebben van oudsher een vak waar mond-tot-mondreclame de drijvende kracht is. Vakmanschap leidt tot aanbevelingen, en voor veel succesvolle loodgietersbedrijven resulteert dit in een volle agenda. Toch horen we vaak de vraag: *"Mijn agenda zit tot de zomer vol door aanbevelingen via via, heeft een website voor mijn loodgietersbedrijf dan nog wel zin?"*
 
 Het antwoord op die vraag is de afgelopen jaren sterk genuanceerd geraakt. Een website dient allang niet meer puur als een uithangbord of digitaal visitekaartje. In 2026 is de rol van een website verschoven naar een strategisch filtermechanisme en een autoriteitsbron voor zoekmachines en AI. In dit artikel analyseren we objectief de data en bekijken we in welke situaties een loodgieter daadwerkelijk een website nodig heeft.
@@ -64,7 +64,7 @@ Hier bewijst een website zijn ware waarde. Een goede loodgieterswebsite is niet 
 2. **Specialisaties duidelijk maken:** "Wij zijn gespecialiseerd in warmtepompen en CV-ketels, maar doen géén reguliere rioolontstoppingen."
 3. **Transparantie vooraf:** Duidelijke vermelding van uurtarieven en voorrijkosten elimineert urenlange prijsdiscussies aan de telefoon.
 
-![Statistieken van website groei in de installatiebranche](/assets/analytics_dashboard.jpg)
+![Statistieken van website groei in de installatiebranche](/assets/analytics_dashboard.webp)
 
 ### De gevaren van afhankelijkheid van derden
 
