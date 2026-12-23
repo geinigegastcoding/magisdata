@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { packages, priceLabel, type Faq } from "@/content/offer";
 
@@ -13,31 +13,27 @@ export function DemoLink({ children = "Plan een gratis demo", location }: { chil
   );
 }
 
-export function WorkflowCard({
-  title,
-  items,
-  footer
-}: {
-  title: string;
-  items: { title: string; text: string }[];
-  footer: string;
-}) {
+export function TileGrid({ items }: { items: { icon: LucideIcon; title: string; text: string }[] }) {
   return (
-    <div className="statement-system-card" data-scroll-reveal>
-      <div className="statement-card-header">
-        <span>{title}</span>
-        <small aria-hidden="true">01 — 0{items.length}</small>
-      </div>
-      <ol className="statement-flow">
-        {items.map((item, index) => (
-          <li className="statement-flow-step" key={item.title}>
-            <span aria-hidden="true">0{index + 1}</span>
-            <div><strong>{item.title}</strong><small>{item.text}</small></div>
-          </li>
-        ))}
-      </ol>
-      <div className="statement-card-footer"><span className="status-dot" /> {footer}</div>
+    <div className="tile-grid" data-scroll-reveal>
+      {items.map(({ icon: Icon, ...item }) => (
+        <article key={item.title}>
+          <Icon aria-hidden="true" size={26} strokeWidth={1.6} />
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
     </div>
+  );
+}
+
+export function StepList({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <ol className="step-path" data-scroll-reveal>
+      {items.map((step, index) => (
+        <li key={step.title}><span aria-hidden="true">{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>
+      ))}
+    </ol>
   );
 }
 
@@ -45,15 +41,9 @@ export function PricingSection() {
   return (
     <section className="ai-section pricing-section" id="prijzen">
       <div className="container">
-        <div className="section-heading split-heading">
-          <div>
-            <p className="section-kicker">Aanbod en prijzen</p>
-            <h2>Drie manieren om te beginnen.</h2>
-          </div>
-          <p>
-            We raden aan om met een pilot te beginnen. Je ziet dan eerst op je eigen aanvragen of het werkt,
-            voordat het hele team ermee aan de slag gaat.
-          </p>
+        <div className="section-heading">
+          <p className="section-kicker">Prijzen</p>
+          <h2>Begin klein. Breid uit als het werkt.</h2>
         </div>
         <div className="pricing-grid" data-scroll-reveal>
           {packages.map((item) => (
@@ -86,21 +76,20 @@ export function PricingSection() {
           ))}
         </div>
         <p className="pricing-note">
-          Prijzen zijn excl. btw. Abonnementen van je eigen software en het AI-platform zijn niet inbegrepen.
+          Excl. btw en excl. abonnementen op je eigen software en het AI-platform.
         </p>
       </div>
     </section>
   );
 }
 
-export function FaqSection({ title, intro, faqs }: { title: string; intro: string; faqs: Faq[] }) {
+export function FaqSection({ title, faqs }: { title: string; faqs: Faq[] }) {
   return (
     <section className="ai-section faq-section" id="faq">
       <div className="container faq-grid" data-scroll-reveal>
         <div className="faq-aside">
           <p className="section-kicker">Veelgestelde vragen</p>
           <h2>{title}</h2>
-          <p>{intro}</p>
         </div>
         <div className="faq-list">
           {faqs.map((faq) => (
@@ -122,10 +111,7 @@ export function FinalCta({ title, location }: { title: string; location: string 
         <div>
           <p className="section-kicker">Eerste stap</p>
           <h2>{title}</h2>
-          <p>
-            In een AI-Systeem Demo van 15 minuten bekijken we je software en het werk dat elke week terugkomt.
-            De demo is gratis en vrijblijvend.
-          </p>
+          <p>15 minuten, gratis en vrijblijvend.</p>
         </div>
         <DemoLink location={location} />
       </div>

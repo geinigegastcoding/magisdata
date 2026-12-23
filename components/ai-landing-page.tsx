@@ -2,17 +2,27 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, FileText, FolderOpen, Gauge, Network } from "lucide-react";
+import { ArrowRight, FileText, FolderOpen, Gauge, Mail, ReceiptText, Send, Table2, Users, type LucideIcon } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ScrollObserver } from "@/components/scroll-observer";
-import { DemoLink, FaqSection, FinalCta, WorkflowCard } from "@/components/site-sections";
-import { aiLandingPages, getAiLandingPage } from "@/content/ai-landing-pages";
+import { DemoLink, FaqSection, FinalCta, StepList, TileGrid } from "@/components/site-sections";
+import { OfferDemo, Orbit } from "@/components/visuals";
+import { aiLandingPages, getAiLandingPage, type TileIcon } from "@/content/ai-landing-pages";
 import { getPackage, priceLabel } from "@/content/offer";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
 import { absoluteUrl, aiServiceSchema, breadcrumbSchema, faqSchema, graphSchema, webPageSchema } from "@/schemas/seo";
 
-const rowIcons = [FileText, Network, FolderOpen, Gauge];
+const tileIcons: Record<TileIcon, LucideIcon> = {
+  mail: Mail,
+  users: Users,
+  receipt: ReceiptText,
+  table: Table2,
+  file: FileText,
+  send: Send,
+  folder: FolderOpen,
+  gauge: Gauge
+};
 
 export function aiLandingMetadata(slug: string): Metadata {
   return metadataForPath(`/${slug}/`);
@@ -36,7 +46,7 @@ export function AiLandingRoute({ slug }: { slug: string }) {
     aiServiceSchema({
       id: absoluteUrl(`${path}#service`),
       name: page.serviceName,
-      description: page.answer.paragraphs[0],
+      description: page.answer.text,
       path,
       offer
     }),
@@ -72,57 +82,42 @@ export function AiLandingRoute({ slug }: { slug: string }) {
 
       <div className="landing-crumbs"><Breadcrumbs items={crumbs} /></div>
 
-      <section className="ai-section ai-statement">
-        <div className="container statement-grid" data-scroll-reveal>
-          <p className="section-kicker">Kort antwoord</p>
-          <div>
-            <h2>{page.answer.question}</h2>
-            {page.answer.paragraphs.map((text) => <p key={text}>{text}</p>)}
-          </div>
-          <WorkflowCard {...page.flow} />
-        </div>
-      </section>
-
-      <section className="ai-section systems-section">
-        <div className="container">
-          <div className="section-heading split-heading">
-            <div>
-              <p className="section-kicker">{page.rows.kicker}</p>
-              <h2>{page.rows.title}</h2>
+      {page.visual === "offerte" ? (
+        <section className="ai-section demo-section">
+          <div className="container">
+            <div className="section-heading is-centered">
+              <h2>{page.answer.question}</h2>
+              <p>{page.answer.text}</p>
             </div>
-            <p>{page.rows.intro}</p>
+            <OfferDemo />
           </div>
-          <div className="systems-list">
-            {page.rows.items.map((row, index) => {
-              const Icon = rowIcons[index % rowIcons.length];
-              return (
-                <article className="system-row" data-scroll-reveal key={row.title}>
-                  <div className="system-number">0{index + 1}</div>
-                  <div className="system-icon"><Icon aria-hidden="true" size={21} /></div>
-                  <div className="system-copy">
-                    <p className="system-label">{row.label}</p>
-                    <h3>{row.title}</h3>
-                    <p>{row.text}</p>
-                  </div>
-                  <div className="system-outcome">
-                    <span>{page.rows.resultLabel}</span>
-                    <strong>{row.outcome}</strong>
-                  </div>
-                </article>
-              );
-            })}
+        </section>
+      ) : (
+        <section className="ai-section orbit-section">
+          <div className="container orbit-grid">
+            <Orbit variant={page.visual} />
+            <div data-scroll-reveal>
+              <p className="section-kicker">Kort antwoord</p>
+              <h2>{page.answer.question}</h2>
+              <p>{page.answer.text}</p>
+            </div>
           </div>
-          <p className="disclaimer-line">{page.rows.note}</p>
+        </section>
+      )}
+
+      <section className="ai-section tiles-section">
+        <div className="container">
+          <div className="section-heading">
+            <p className="section-kicker">{page.tiles.kicker}</p>
+            <h2>{page.tiles.title}</h2>
+          </div>
+          <TileGrid items={page.tiles.items.map((item) => ({ ...item, icon: tileIcons[item.icon] }))} />
         </div>
       </section>
 
       <section className="ai-section comparison-section">
         <div className="container comparison-grid" data-scroll-reveal>
-          <div>
-            <p className="section-kicker">{page.comparison.kicker}</p>
-            <h2>{page.comparison.title}</h2>
-            <p>{page.comparison.intro}</p>
-          </div>
+          <h2>{page.comparison.title}</h2>
           <div aria-label={page.comparison.title} className="comparison-table" role="table">
             <div className="comparison-head" role="row">
               {page.comparison.head.map((cell) => <span key={cell} role="columnheader">{cell}</span>)}
@@ -137,53 +132,33 @@ export function AiLandingRoute({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="ai-section process-section">
+      <section className="ai-section steps-section">
         <div className="container">
-          <div className="section-heading split-heading">
-            <div>
-              <p className="section-kicker">Aanpak</p>
-              <h2>{page.steps.title}</h2>
-            </div>
-            <p>{page.steps.intro}</p>
+          <div className="section-heading is-centered">
+            <p className="section-kicker">Aanpak</p>
+            <h2>{page.steps.title}</h2>
           </div>
-          <div className="process-grid" data-scroll-reveal>
-            {page.steps.items.map((step, index) => (
-              <article key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="ai-section comparison-section">
-        <div className="container comparison-grid" data-scroll-reveal>
-          <div>
-            <p className="section-kicker">Kosten</p>
-            <h2>{priceLabel(offer).replace(/^v/, "V")}</h2>
-            <p>{offer.name}, excl. btw. {offer.summary}</p>
-            <Link className="button-secondary" href="/diensten/#prijzen">
-              Vergelijk alle pakketten <ArrowUpRight aria-hidden="true" size={17} />
+          <StepList items={page.steps.items} />
+          <div className="price-strip" data-scroll-reveal>
+            <p><strong>{priceLabel(offer)}</strong> excl. btw</p>
+            <span>{offer.name}</span>
+            <Link className="text-link" href="/diensten/#prijzen">
+              Vergelijk de pakketten <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </div>
-          <div>
-            <ul className="check-list landing-features">
-              {[...offer.features, offer.delivery, ...(offer.extra ? [offer.extra] : [])].map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <nav aria-label="Lees ook" className="section-links">
-              {aiLandingPages.filter((item) => item.slug !== page.slug).map((item) => (
-                <Link className="text-link" href={`/${item.slug}/`} key={item.slug}>
-                  {item.navLabel} <ArrowRight aria-hidden="true" size={17} />
-                </Link>
-              ))}
-            </nav>
-          </div>
         </div>
       </section>
 
-      <FaqSection
-        faqs={page.faqs}
-        intro="Mis je een antwoord? Stel je vraag tijdens de demo of stuur hem mee met je aanvraag."
-        title={page.faqTitle}
-      />
+      <FaqSection faqs={page.faqs} title={page.faqTitle} />
+      <div className="bg-white">
+        <nav aria-label="Lees ook" className="container section-links is-row">
+          {aiLandingPages.filter((item) => item.slug !== page.slug).map((item) => (
+            <Link className="text-link" href={`/${item.slug}/`} key={item.slug}>
+              {item.navLabel} <ArrowRight aria-hidden="true" size={17} />
+            </Link>
+          ))}
+        </nav>
+      </div>
       <FinalCta location={`${page.slug}-slot`} title={page.ctaTitle} />
     </main>
   );

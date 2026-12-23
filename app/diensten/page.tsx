@@ -3,32 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { ScrollObserver } from "@/components/scroll-observer";
 import { DemoLink, FaqSection, FinalCta, PricingSection } from "@/components/site-sections";
+import { Orbit } from "@/components/visuals";
 import type { Faq } from "@/content/offer";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
 import { breadcrumbSchema, faqSchema, graphSchema, packageServiceSchemas, webPageSchema } from "@/schemas/seo";
 
 export const metadata = metadataForPath("/diensten/");
-
-const choices = [
-  {
-    title: "Je wilt eerst zien of het werkt",
-    text: "Kies de AI-Systeem Implementatie. We koppelen 2–3 systemen en bouwen één workflow, bijvoorbeeld voor offertes en intake.",
-    href: "/ai-offerte-assistent/",
-    link: "Bekijk de Offerte-assistent"
-  },
-  {
-    title: "Je hele team moet ermee werken",
-    text: "Kies de Volledige AI-Uitrol, met meer systemen, een kennisbank, vaste tone-of-voice en duidelijke spelregels.",
-    href: "/ai-automatisering-mkb/",
-    link: "Lees over AI in het MKB"
-  },
-  {
-    title: "Je wilt het zelf leren",
-    text: "Kies de AI-Werkplek Praktijkcursus. Je leert met je team hoe je AI op je eigen processen inzet.",
-    href: "/contact/#cursus",
-    link: "Vraag inschrijving aan"
-  }
-];
 
 const faqs: Faq[] = [
   {
@@ -71,54 +51,25 @@ export default function ServicesPage() {
     <main>
       <JsonLd data={schema} />
       <ScrollObserver />
-      <section className="bg-blue-soft py-20 md:py-32">
-        <div className="container grid gap-12 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+      <section className="bg-blue-soft">
+        <div className="container orbit-grid services-hero">
           <div>
             <p className="section-kicker">AI-systemen en prijzen</p>
-            <h1 className="mt-5 max-w-4xl text-balance text-[3.2rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[5.5rem]">Eén AI-systeem op de software die je al hebt.</h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-muted">
-              Je e-mail, agenda, CRM, facturatie en projecttools gaan samenwerken. AI bereidt offertes, opvolging en
-              dossiers voor, jij controleert en beslist.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <h1>Eén AI-systeem op je eigen software.</h1>
+            <p>AI bereidt offertes, opvolging en dossiers voor. Jij beslist.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <DemoLink location="diensten-hero">Plan een gratis demo</DemoLink>
-              <Link className="button-secondary" href="/#rekenen">Bereken je tijdsbesparing</Link>
+              <Link className="text-link" href="/#rekenen">Bereken je tijdsbesparing <ArrowRight aria-hidden="true" size={17} /></Link>
             </div>
           </div>
-          <p className="border-l border-blue/40 pl-6 text-sm leading-7 text-muted">
-            Voor Nederlandse MKB-bedrijven en bureaus van 3 tot 40 medewerkers. Je weet vooraf wat we bouwen, welke
-            systemen we koppelen en wat het kost.
-          </p>
+          <Orbit variant="work" />
         </div>
       </section>
 
       <PricingSection />
 
-      <section className="ai-section comparison-section">
-        <div className="container">
-          <div className="section-heading">
-            <p className="section-kicker">Welke past bij jou?</p>
-            <h2>Kies de kleinste stap die je verder helpt.</h2>
-          </div>
-          <div className="process-grid" data-scroll-reveal>
-            {choices.map((choice, index) => (
-              <article key={choice.title}>
-                <span>0{index + 1}</span>
-                <h3>{choice.title}</h3>
-                <p>{choice.text}</p>
-                <Link className="text-link" href={choice.href}>{choice.link} <ArrowRight aria-hidden="true" size={17} /></Link>
-              </article>
-            ))}
-          </div>
-          <div className="section-links">
-            <Link className="text-link" href="/ai-koppelen-aan-bedrijfssoftware/">Welke software kun je koppelen? <ArrowRight aria-hidden="true" size={17} /></Link>
-          </div>
-        </div>
-      </section>
-
       <FaqSection
         faqs={faqs}
-        intro="Prijzen, uitbreiden en beheer. Andere vragen beantwoorden we graag tijdens de demo."
         title="Vragen over het aanbod."
       />
       <FinalCta location="diensten-slot" title="Begin bij werk dat je elke week opnieuw doet." />

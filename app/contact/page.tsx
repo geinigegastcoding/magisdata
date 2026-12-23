@@ -9,9 +9,9 @@ import { breadcrumbSchema, graphSchema, webPageSchema } from "@/schemas/seo";
 export const metadata = metadataForPath("/contact/");
 
 const agenda = [
-  { title: "Je software en werk", text: "Welke programma’s gebruik je en wat komt elke week terug?" },
-  { title: "Een workflow in beeld", text: "We laten zien hoe AI bijvoorbeeld een offerte of intake voorbereidt." },
-  { title: "Een eerlijk advies", text: "Je hoort of een pilot zinvol is, wat die kost en wat een betere eerste stap is als het niet past." }
+  { title: "Je software en werk", text: "Wat komt elke week terug?" },
+  { title: "Live voorbeeld", text: "Zo bereidt AI dat voor." },
+  { title: "Eerlijk advies", text: "Past het, en wat kost het?" }
 ];
 
 export default function ContactPage() {
@@ -32,8 +32,7 @@ export default function ContactPage() {
               Zie in 15 minuten wat AI voor je kan voorbereiden.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-muted">
-              Vertel kort welk werk steeds terugkomt en met welke software je werkt. We plannen daarna een
-              gratis en vrijblijvende online demo.
+              Gratis, online en vrijblijvend.
             </p>
             <ol className="mt-9 grid max-w-xl border-t border-line-strong">
               {agenda.map((item, index) => (
@@ -60,7 +59,7 @@ export default function ContactPage() {
             {packages.map((item) => <span aria-hidden="true" className="absolute top-0 scroll-mt-28" id={item.id} key={item.id} />)}
             <p className="section-kicker">Vrijblijvend aanvragen</p>
             <h2 className="mt-3 text-3xl font-medium tracking-[-0.06em] text-navy" id="contact-form-title">Vraag je demo aan.</h2>
-            <p className="mt-3 text-sm leading-7 text-muted">Een paar zinnen is genoeg. Wil je je inschrijven voor de cursus, kies dat dan bij het onderwerp.</p>
+            <p className="mt-3 text-sm leading-7 text-muted">Een paar zinnen is genoeg.</p>
             <ContactForm />
           </div>
         </div>

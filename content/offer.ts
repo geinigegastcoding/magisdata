@@ -27,13 +27,12 @@ export const packages: OfferPackage[] = [
     name: "AI-Systeem Implementatie",
     priceEuro: 1495,
     from: true,
-    delivery: "Oplevering binnen 5–10 werkdagen",
-    summary: "Eén werkende workflow op de software die je al gebruikt. De logische eerste stap.",
+    delivery: "Klaar in 5–10 werkdagen",
+    summary: "Eén werkende workflow op je eigen software.",
     features: [
-      "Koppeling aan 2–3 bestaande kernsystemen",
-      "Eerste kern-workflow, bijvoorbeeld de Offerte- & Intake-Assistent",
-      "Ingericht op je eigen huisstijl en tarieven",
-      "Menselijke goedkeuring voordat iets naar een klant gaat"
+      "2–3 systemen gekoppeld",
+      "Eerste workflow, zoals offertes en intake",
+      "In je eigen huisstijl, met je eigen tarieven"
     ],
     cta: "Bespreek een pilot",
     featured: true
@@ -44,13 +43,13 @@ export const packages: OfferPackage[] = [
     name: "Volledige AI-Uitrol",
     priceEuro: 2495,
     from: true,
-    delivery: "Planning in overleg, op basis van de scope",
-    summary: "Eén AI-systeem voor het hele team, met de kennis en schrijfstijl van je bedrijf.",
+    delivery: "Planning in overleg",
+    summary: "Eén AI-systeem voor het hele team.",
     features: [
-      "Volledige koppeling van de systemen waar je team mee werkt",
-      "Bedrijfskennisbank en vaste tone-of-voice",
-      "5–10 workflows voor het team",
-      "AI-spelregelsdocument, met AI-geletterdheid (artikel 4 EU AI Act) als basis"
+      "Alle systemen van je team gekoppeld",
+      "5–10 workflows",
+      "Kennisbank en eigen tone-of-voice",
+      "AI-spelregels (basis voor artikel 4 AI Act)"
     ],
     extra: `Optioneel beheer vanaf €${managementFromEuro} per maand`,
     cta: "Bespreek een uitrol"
@@ -62,12 +61,11 @@ export const packages: OfferPackage[] = [
     priceEuro: 495,
     from: false,
     delivery: "Digitaal, inschrijven op aanvraag",
-    summary: "Voor ondernemers die zelf en met hun team gestructureerd met AI willen leren werken.",
+    summary: "Zelf leren werken met AI, samen met je team.",
     features: [
-      "Leer AI inzetten op je eigen processen",
-      "Een vaste werkwijze in plaats van losse prompts",
-      "Voor de ondernemer en het team",
-      "Handige voorbereiding op een eigen AI-systeem"
+      "Direct toepassen op je eigen processen",
+      "Vaste werkwijze in plaats van losse prompts",
+      "Voor ondernemer en team"
     ],
     cta: "Vraag inschrijving aan"
   }

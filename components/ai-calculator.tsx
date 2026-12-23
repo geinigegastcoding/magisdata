@@ -12,7 +12,7 @@ const fields = [
   { key: "requestsPerWeek", label: "Offertes en aanvragen per week", min: 1, max: 60, step: 1, format: String },
   { key: "minutesPerRequest", label: "Minuten handwerk per stuk", min: 5, max: 120, step: 5, format: (value: number) => `${value} min` },
   { key: "hourlyRate", label: "Waarde van een werkuur", min: 25, max: 150, step: 5, format: formatEuro },
-  { key: "aiShare", label: "Deel dat AI voorbereidt (jouw aanname)", min: 10, max: 90, step: 5, format: (value: number) => `${value}%` }
+  { key: "aiShare", label: "Deel dat AI overneemt (jouw schatting)", min: 10, max: 90, step: 5, format: (value: number) => `${value}%` }
 ] as const;
 
 type Values = Record<(typeof fields)[number]["key"], number>;
@@ -32,11 +32,7 @@ export function AiCalculator({ pilotPrice }: { pilotPrice: number }) {
       <div className="calculator-inputs">
         <div className="calculator-intro">
           <p className="section-kicker">Tijdsbesparing berekenen</p>
-          <h2>Wat kost het handwerk rond je offertes?</h2>
-          <p>
-            Vul je eigen aantallen in. Je ziet hoeveel tijd er per maand vrij kan komen als AI een deel
-            van het werk voorbereidt.
-          </p>
+          <h2>Hoeveel tijd krijg jij terug?</h2>
         </div>
 
         {fields.map((field) => (
@@ -65,24 +61,26 @@ export function AiCalculator({ pilotPrice }: { pilotPrice: number }) {
       <div aria-live="polite" className="calculator-result">
         <p className="result-label">Geschatte waarde per maand</p>
         <p className="calculator-total">{formatEuro(Math.round(result.savedValue))}</p>
-        <div className="calculator-breakdown">
+        <div className="calculator-bars">
           <div>
-            <span>Uren terug per maand</span>
-            <strong>{decimal.format(result.savedHours)} uur</strong>
-          </div>
-          <div>
-            <span>Handwerk nu per maand</span>
+            <span>Nu</span>
+            <i><b style={{ width: "100%" }} /></i>
             <strong>{decimal.format(result.currentHours)} uur</strong>
+          </div>
+          <div className="is-ai">
+            <span>Met AI</span>
+            <i><b style={{ width: `${100 - values.aiShare}%` }} /></i>
+            <strong>{decimal.format(result.currentHours - result.savedHours)} uur</strong>
           </div>
         </div>
         <p className="calculator-note">
-          {months !== null && months <= 24
-            ? `Een pilot vanaf ${formatEuro(pilotPrice)} is bij deze invoer ${months <= 1 ? "binnen een maand" : `na ongeveer ${decimal.format(months)} maanden`} terugverdiend in vrijgekomen tijd. `
-            : "Bij deze aantallen is een pilot waarschijnlijk niet de beste eerste stap. "}
-          Dit is een indicatie op basis van je eigen aannames, geen garantie.
+          {months === null || months > 24 ? null : (
+            <strong>Pilot terugverdiend {months <= 1 ? "binnen een maand" : `in ongeveer ${decimal.format(months)} maanden`}.</strong>
+          )}{" "}
+          Indicatie op basis van je eigen invoer, geen garantie.
         </p>
         <Link className="text-link" data-track-cta="calculator" href="/contact/">
-          Toets dit in een gratis demo <ArrowRight aria-hidden="true" size={17} />
+          Bespreek dit in een gratis demo <ArrowRight aria-hidden="true" size={17} />
         </Link>
       </div>
     </div>
