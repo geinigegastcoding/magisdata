@@ -1,14 +1,38 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { TrustProofRow } from "@/components/trust-proof-row";
 import { trackEvent } from "@/lib/analytics-consent";
 
 type SubmissionState = "idle" | "submitting" | "success" | "error";
 
+const formAction = "https://formspree.io/f/mgolbyvp";
+const fieldClass = "focus-ring w-full border border-line-strong bg-cream px-4 py-3 text-base font-medium text-ink";
+const labelClass = "grid gap-2 text-sm font-bold text-navy";
+
+// De sleutels komen overeen met de links uit het prijsoverzicht, bijvoorbeeld /contact/#cursus.
+const interests = {
+  demo: "Gratis AI-Systeem Demo / Scan",
+  pilot: "AI-Systeem Implementatie (pilot)",
+  uitrol: "Volledige AI-Uitrol voor het team",
+  cursus: "Inschrijving AI-Werkplek Praktijkcursus"
+};
+
+type Interest = keyof typeof interests;
+
 export function ContactForm() {
   const [state, setState] = useState<SubmissionState>("idle");
+  const [interest, setInterest] = useState<Interest>("demo");
+
+  useEffect(() => {
+    const applyHash = () => {
+      const key = window.location.hash.slice(1);
+      if (key in interests) setInterest(key as Interest);
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -16,7 +40,7 @@ export function ContactForm() {
     setState("submitting");
 
     try {
-      const response = await fetch("https://formspree.io/f/mgolbyvp", {
+      const response = await fetch(formAction, {
         method: "POST",
         body: new FormData(form),
         headers: { Accept: "application/json" }
@@ -26,9 +50,8 @@ export function ContactForm() {
         throw new Error("Form submission failed");
       }
 
-      form.reset();
       setState("success");
-      trackEvent("generate_lead", { form_name: "contact", page_path: "/contact" });
+      trackEvent("generate_lead", { form_name: "contact", interest, page_path: "/contact/" });
     } catch {
       setState("error");
     }
@@ -36,57 +59,70 @@ export function ContactForm() {
 
   if (state === "success") {
     return (
-      <div aria-live="polite" className="mt-8 rounded-2xl border border-orange-soft bg-peach p-6" role="status">
-        <CheckCircle2 className="h-7 w-7 text-orange" />
-        <h3 className="mt-4 text-xl font-extrabold text-navy">Bedankt voor je aanvraag</h3>
+      <div aria-live="polite" className="mt-8 border border-blue/40 bg-blue-soft p-6" role="status">
+        <CheckCircle2 aria-hidden="true" className="h-7 w-7 text-blue" />
+        <h3 className="mt-4 text-xl font-semibold text-navy">Bedankt voor je aanvraag</h3>
         <p className="mt-3 text-sm leading-7 text-muted">
-          Je bericht is verstuurd. We reageren op werkdagen binnen een werkdag.
+          Je bericht is verstuurd. We reageren op werkdagen binnen een werkdag met een voorstel voor een moment.
         </p>
       </div>
     );
   }
 
   return (
-    <form aria-labelledby="contact-form-title" className="mt-8 grid gap-4" onSubmit={handleSubmit}>
-      <div className="grid gap-4 md:grid-cols-2">
-        <label className="grid gap-2 text-sm font-bold text-navy" htmlFor="contact-name">
-          Naam
-          <input autoComplete="name" className="focus-ring rounded-xl border border-line bg-cream/50 px-4 py-3 text-sm font-medium text-ink" id="contact-name" name="naam" required type="text" />
-        </label>
-        <label className="grid gap-2 text-sm font-bold text-navy" htmlFor="contact-email">
-          E-mail
-          <input autoComplete="email" className="focus-ring rounded-xl border border-line bg-cream/50 px-4 py-3 text-sm font-medium text-ink" id="contact-email" name="email" required type="email" />
-        </label>
-      </div>
-      <label className="grid gap-2 text-sm font-bold text-navy" htmlFor="contact-website">
-        Website of bedrijfsnaam
-        <input className="focus-ring rounded-xl border border-line bg-cream/50 px-4 py-3 text-sm font-medium text-ink" id="contact-website" name="website" type="text" />
-      </label>
-      <label className="grid gap-2 text-sm font-bold text-navy" htmlFor="contact-subject">
-        Waar wil je vooral beweging in?
-        <select className="focus-ring rounded-xl border border-line bg-cream/50 px-4 py-3 text-sm font-medium text-ink" id="contact-subject" name="onderwerp">
-          <option>Nieuwe website of herbouw</option>
-          <option>Website onderhoud</option>
-          <option>SEO, GEO of AEO vindbaarheid</option>
-          <option>Online marketing en meetbasis</option>
-          <option>AI en automatisering</option>
-          <option>Strategische richting</option>
+    // action en method zorgen dat het formulier ook zonder JavaScript werkt.
+    <form action={formAction} aria-labelledby="contact-form-title" className="mt-8 grid gap-5" method="POST" onSubmit={handleSubmit}>
+      <input name="_subject" type="hidden" value={`Aanvraag via magisdata.nl: ${interests[interest]}`} />
+      <label className={labelClass} htmlFor="contact-interest">
+        Waar gaat je aanvraag over?
+        <select
+          className={fieldClass}
+          id="contact-interest"
+          name="onderwerp"
+          onChange={(event) => setInterest(event.target.selectedOptions[0].dataset.key as Interest)}
+          value={interests[interest]}
+        >
+          {Object.entries(interests).map(([key, label]) => <option data-key={key} key={key} value={label}>{label}</option>)}
         </select>
       </label>
-      <label className="grid gap-2 text-sm font-bold text-navy" htmlFor="contact-question">
-        Korte vraag
-        <textarea className="focus-ring min-h-36 rounded-xl border border-line bg-cream/50 px-4 py-3 text-sm font-medium text-ink" id="contact-question" name="vraag" required />
+      <div className="grid gap-5 md:grid-cols-2">
+        <label className={labelClass} htmlFor="contact-name">
+          Naam
+          <input autoComplete="name" className={fieldClass} id="contact-name" name="naam" required type="text" />
+        </label>
+        <label className={labelClass} htmlFor="contact-email">
+          E-mail
+          <input autoComplete="email" className={fieldClass} id="contact-email" name="email" required type="email" />
+        </label>
+        <label className={labelClass} htmlFor="contact-company">
+          Bedrijf
+          <input autoComplete="organization" className={fieldClass} id="contact-company" name="bedrijf" required type="text" />
+        </label>
+        <label className={labelClass} htmlFor="contact-phone">
+          <span>Telefoon <span className="font-medium text-muted">(optioneel)</span></span>
+          <input autoComplete="tel" className={fieldClass} id="contact-phone" name="telefoon" type="tel" />
+        </label>
+      </div>
+      <label className={labelClass} htmlFor="contact-software">
+        <span>Welke software gebruik je nu? <span className="font-medium text-muted">(optioneel)</span></span>
+        <input className={fieldClass} id="contact-software" name="software" placeholder="Bijv. Outlook, Moneybird, HubSpot, Excel" type="text" />
+      </label>
+      <label className={labelClass} htmlFor="contact-question">
+        Welk werk komt elke week terug?
+        <textarea className={`${fieldClass} min-h-32`} id="contact-question" name="vraag" placeholder="Bijv. zo’n 10 offertes per week, uitgetypt vanuit notities" required />
       </label>
       {state === "error" ? (
-        <p aria-live="assertive" className="rounded-xl bg-peach px-4 py-3 text-sm font-semibold text-navy" role="alert">
-          Versturen lukte niet. Probeer opnieuw of mail naar <span className="font-bold">contact<span>@</span>magisdata.nl</span>.
+        <p aria-live="assertive" className="border border-line-strong bg-peach px-4 py-3 text-sm font-semibold text-navy" role="alert">
+          Versturen lukte niet. Probeer het opnieuw of mail naar <span className="font-bold">contact<span>@</span>magisdata.nl</span>.
         </p>
       ) : null}
-      <button className="focus-ring inline-flex items-center justify-center rounded-xl bg-orange px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-orange-dark disabled:cursor-wait disabled:opacity-70" data-track-cta="contact-form" disabled={state === "submitting"} type="submit">
-        {state === "submitting" ? "Bezig met versturen..." : "Vraag websiteplan aan"}
-        {state !== "submitting" ? <ArrowRight className="ml-2 h-4 w-4" /> : null}
+      <button className="button-primary focus-ring disabled:cursor-wait disabled:opacity-70" data-track-cta="contact-form" disabled={state === "submitting"} type="submit">
+        {state === "submitting" ? "Bezig met versturen..." : interest === "cursus" ? "Vraag inschrijving aan" : "Vraag gratis demo aan"}
+        {state !== "submitting" ? <ArrowRight aria-hidden="true" size={17} /> : null}
       </button>
-      <TrustProofRow compact />
+      <p className="text-xs leading-6 text-muted">
+        We gebruiken je gegevens alleen om op je aanvraag te reageren. Deel hier geen vertrouwelijke klantgegevens.
+      </p>
     </form>
   );
 }

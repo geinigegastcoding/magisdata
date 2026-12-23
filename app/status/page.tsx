@@ -13,20 +13,20 @@ export const metadata: Metadata = metadataForPath("/status");
 export default function StatusPage() {
   const schema = graphSchema([
     webPageSchema({
-      path: "/status",
+      path: "/status/",
       name: "Status en bereikbaarheid",
       description: metadata.description ?? ""
     }),
     breadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "Status", path: "/status" }
+      { name: "Status", path: "/status/" }
     ])
   ]);
 
   return (
     <main className="bg-cream/40">
       <JsonLd data={schema} />
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Status", path: "/status" }]} />
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Status", path: "/status/" }]} />
       <section className="py-16 md:py-24">
         <div className="container max-w-4xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue">Status</p>
@@ -46,7 +46,7 @@ export default function StatusPage() {
             </div>
             <p className="mt-8 border-t border-line pt-6 text-sm leading-7 text-muted">{currentStatus.note}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link className="focus-ring inline-flex items-center justify-center rounded-xl bg-orange px-6 py-3.5 text-sm font-bold text-white hover:bg-orange-dark" data-track-cta="status" href="/contact">
+              <Link className="focus-ring inline-flex items-center justify-center rounded-xl bg-orange px-6 py-3.5 text-sm font-bold text-white hover:bg-orange-dark" data-track-cta="status" href="/contact/">
                 Stuur een aanvraag
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>

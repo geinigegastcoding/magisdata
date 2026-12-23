@@ -1184,11 +1184,11 @@ export const landingPages: LandingPage[] = [
     eyebrow: "Voorwaarden",
     title: "Algemene voorwaarden",
     description:
-      "Deze algemene voorwaarden beschrijven hoe MagisData samenwerkt rond websites, SEO en online groeiprojecten.",
+      "Deze algemene voorwaarden beschrijven hoe MagisData samenwerkt rond AI-systemen, koppelingen, beheer en training.",
     metaTitle: "Algemene voorwaarden voor MagisData projecten",
     metaDescription:
-      "Lees de algemene voorwaarden voor samenwerking met MagisData rond websites, SEO, AEO, GEO en online groei.",
-    keywords: ["algemene voorwaarden MagisData", "voorwaarden website bureau"],
+      "Lees de algemene voorwaarden voor samenwerking met MagisData rond AI-systemen, koppelingen, beheer en training.",
+    keywords: ["algemene voorwaarden MagisData", "voorwaarden AI-systeem"],
     primaryCta: "Neem contact op",
     secondaryCta: "Privacybeleid",
     heroPoints: ["Heldere afspraken", "Scope per voorstel", "Praktische samenwerking"],
@@ -1199,7 +1199,7 @@ export const landingPages: LandingPage[] = [
           "Concrete afspraken over scope, planning, prijs en oplevering leggen we vast in een voorstel of opdrachtbevestiging.",
         items: [
           { title: "Scope", text: "Werk buiten de afgesproken scope stemmen we eerst af." },
-          { title: "Oplevering", text: "We controleren pagina's, techniek en basis SEO voor livegang." },
+          { title: "Oplevering", text: "We testen de koppelingen en workflows samen met je voordat ze in gebruik gaan." },
           { title: "Betaling", text: "Betaalafspraken staan in het voorstel of de factuur." }
         ]
       }
@@ -1207,7 +1207,7 @@ export const landingPages: LandingPage[] = [
     steps: [
       { title: "Voorstel", text: "Je krijgt helder wat we doen en wat het kost." },
       { title: "Akkoord", text: "Na akkoord plannen we het werk in." },
-      { title: "Uitvoering", text: "We bouwen, schrijven of optimaliseren volgens scope." },
+      { title: "Uitvoering", text: "We koppelen, bouwen en testen volgens de afgesproken scope." },
       { title: "Afronding", text: "We leveren op en bespreken vervolgstappen." }
     ],
     faqs: [
@@ -1236,7 +1236,7 @@ export const landingPages: LandingPage[] = [
         text:
           "We bekijken je bericht en reageren met een praktische eerste richting.",
         items: [
-          { title: "We lezen je vraag", text: "We kijken naar je website, doel of groeivraag." },
+          { title: "We lezen je vraag", text: "We kijken naar je software en het werk dat terugkomt." },
           { title: "Je krijgt reactie", text: "Meestal binnen een werkdag." },
           { title: "We houden het helder", text: "Geen verkooppraat, wel concrete vervolgstap." }
         ]
@@ -1254,7 +1254,7 @@ export const landingPages: LandingPage[] = [
       { question: "Kan ik extra informatie sturen?", answer: "Ja. Mail gerust naar contact@\u200Bmagisdata.nl." }
     ]
   }
-].filter(p => !["website-laten-maken-den-haag", "website-laten-maken-leiden", "website-laten-maken-rotterdam", "website-voor-elektriciens", "website-voor-hoveniers", "website-voor-kappers", "website-voor-loodgieters"].includes(p.slug)) as LandingPage[];
+].filter(p => !["website-laten-maken-den-haag", "website-laten-maken-leiden", "website-laten-maken-rotterdam", "website-voor-elektriciens", "website-voor-hoveniers", "website-voor-kappers", "website-voor-loodgieters", "website-onderhoud", "lokale-seo", "seo-bureau-leiden", "ai-vindbaarheid", "online-marketing-bureau", "conversie-optimalisatie"].includes(p.slug)) as LandingPage[];
 
 export function getLandingPage(slug: string) {
   return landingPages.find((page) => page.slug === slug);

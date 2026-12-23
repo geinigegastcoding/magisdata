@@ -1,27 +1,30 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/schemas/seo";
 
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      { userAgent: "*", allow: "/" },
       {
-        userAgent: "*",
-        allow: "/"
-      },
-      {
+        // Zoekmachines en AI-zoekbots expliciet toegestaan.
         userAgent: [
-          "GPTBot",
+          "Googlebot",
+          "Bingbot",
+          "OAI-SearchBot",
           "ChatGPT-User",
-          "PerplexityBot",
+          "GPTBot",
           "ClaudeBot",
-          "anthropic-ai",
-          "Google-Extended",
-          "Bingbot"
+          "Claude-SearchBot",
+          "Claude-User",
+          "PerplexityBot",
+          "Perplexity-User",
+          "Google-Extended"
         ],
         allow: "/"
       }
     ],
-    sitemap: "https://magisdata.nl/sitemap.xml"
+    sitemap: `${siteUrl}/sitemap.xml`
   };
 }

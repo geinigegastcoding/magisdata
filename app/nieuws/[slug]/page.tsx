@@ -5,7 +5,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArticleCard, ArticleImage, ArticleMeta, NewsMasthead } from "@/components/nieuws/news-parts";
 import { newsArticles, sortedNewsArticles } from "@/content/nieuws";
-import { defaultImage, siteName } from "@/schemas/seo";
+import { JsonLd } from "@/components/json-ld";
+import { buildMetadata } from "@/content/seo";
+import { breadcrumbSchema, graphSchema, newsArticleSchema } from "@/schemas/seo";
 
 export const dynamicParams = false;
 
@@ -22,26 +24,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const article = newsArticles.find((item) => item.slug === slug);
   if (!article) return {};
-  return {
+  return buildMetadata({
+    path: `/nieuws/${article.slug}/`,
     title: article.title,
     description: article.summary,
-    alternates: { canonical: `/nieuws/${article.slug}/` },
-    openGraph: {
-      type: "article",
-      title: article.title,
-      description: article.summary,
-      url: `/nieuws/${article.slug}/`,
-      publishedTime: article.datePublished,
-      // Zonder eigen foto het standaardbeeld, anders tonen LinkedIn en WhatsApp geen preview.
-      images: [article.image ? { url: article.image, alt: article.imageAlt ?? article.title } : { url: defaultImage, alt: `${siteName} logo` }]
-    }
-  };
+    image: article.image ? { url: article.image, alt: article.imageAlt ?? article.title } : undefined,
+    article: { publishedTime: article.datePublished, author: article.author }
+  });
 }
 
 export default async function NewsArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const article = newsArticles.find((item) => item.slug === slug);
   if (!article) notFound();
+
+  const path = `/nieuws/${article.slug}/`;
+  const schema = graphSchema([
+    newsArticleSchema({ ...article, path }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "MagisData Nieuws", path: "/nieuws/" },
+      { name: article.title, path }
+    ])
+  ]);
 
   const related = sortedNewsArticles()
     .filter((item) => item.slug !== article.slug)
@@ -50,6 +55,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
 
   return (
     <main className="bg-white pb-20">
+      <JsonLd data={schema} />
       <NewsMasthead active={article.category} />
       <article className="container max-w-3xl pt-10">
         <ArticleMeta article={article} />
@@ -87,7 +93,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
         <p className="mt-10 border-t border-line pt-6 text-sm text-muted">
           <Link className="font-semibold text-blue hover:underline" href="/nieuws/">Terug naar MagisData Nieuws</Link>
           {" · "}
-          <Link className="font-semibold text-blue hover:underline" href="/inzichten/">Inzichten</Link>
+          <Link className="font-semibold text-blue hover:underline" href="/diensten/">AI-systemen</Link>
           {" · "}
           <Link className="font-semibold text-blue hover:underline" href="/contact/">Contact</Link>
         </p>

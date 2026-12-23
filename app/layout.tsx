@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ConsentManager } from "@/components/consent-manager";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { graphSchema, localBusinessSchema, organizationSchema, personSchema, websiteSchema } from "@/schemas/seo";
+import { defaultImage, graphSchema, organizationSchema, personSchema, professionalServiceSchema, websiteSchema } from "@/schemas/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,29 +14,22 @@ export const metadata: Metadata = {
   applicationName: "MagisData",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/favicon.svg", type: "image/svg+xml" }]
+    apple: [{ url: "/assets/logo-magisdata.png", type: "image/png" }]
   },
   title: {
-    default: "MagisData | AI-systemen voor ondernemers",
+    default: "MagisData | AI-systemen voor het MKB",
     template: "%s | MagisData"
   },
   description:
-    "MagisData onderzoekt waar AI je tijd teruggeeft en bouwt AI-systemen voor e-mail, leads, rapportages, kennis en terugkerend werk.",
+    "MagisData bouwt één samenwerkend AI-systeem op de bestaande software van MKB-bedrijven en bureaus.",
+  // Bewust zonder og:url: elke pagina zet zijn eigen URL via buildMetadata (content/seo.ts).
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "https://magisdata.nl",
     siteName: "MagisData",
-    title: "MagisData | AI-systemen voor ondernemers",
-    description: "Onderzoek, bouw en gebruik AI-systemen die handwerk uit je bedrijf halen.",
-    images: [{ url: "/assets/magisdata-hero.png", width: 2400, height: 1350, alt: "Blauw-wit beeld van MagisData" }]
+    images: [{ url: defaultImage, width: 1200, height: 630, alt: "MagisData: AI-systemen op je bestaande software" }]
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "MagisData | AI-systemen voor ondernemers",
-    description: "Onderzoek, bouw en gebruik AI-systemen die handwerk uit je bedrijf halen.",
-    images: ["/assets/magisdata-hero.png"]
-  },
+  twitter: { card: "summary_large_image", images: [defaultImage] },
   robots: {
     index: true,
     follow: true
@@ -74,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           `}
         </Script>
         <GoogleAnalytics gaId="G-H6G8TMGDWY" />
-        <JsonLd data={graphSchema([organizationSchema(), personSchema(), localBusinessSchema(), websiteSchema()])} />
+        <JsonLd data={graphSchema([organizationSchema(), personSchema(), professionalServiceSchema(), websiteSchema()])} />
         <SiteHeader />
         {children}
         <SiteFooter />

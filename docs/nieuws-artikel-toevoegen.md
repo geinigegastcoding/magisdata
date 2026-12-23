@@ -22,7 +22,7 @@ export const newsArticles: NewsArticle[] = [
 
 ## Een tussenkop
 
-Nog een alinea met **vetgedrukte tekst** en een [link](/inzichten/).
+Nog een alinea met **vetgedrukte tekst** en een [link](/diensten/).
 
 - punt een
 - punt twee`

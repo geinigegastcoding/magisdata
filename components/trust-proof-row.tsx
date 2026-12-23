@@ -2,10 +2,10 @@ import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const trustProofItems = [
-  "Gratis demo vooraf",
+  "Gratis demo van 15 minuten",
   "Geen verplichting, wel richting",
   "Direct contact met Daniël",
-  "Portfolio met ontwerpkeuzes"
+  "Werkt met je bestaande software"
 ];
 
 type TrustProofRowProps = {

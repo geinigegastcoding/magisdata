@@ -1,13 +1,15 @@
 import type { PageContent } from "@/content/pages";
+import { packages, type OfferPackage } from "@/content/offer";
 
 export const siteUrl = "https://magisdata.nl";
 export const siteName = "MagisData";
 export const siteEmail = "contact@magisdata.nl";
 export const sitePhone = "+31 6 42280029";
 export const sitePhoneHref = "tel:+31642280029";
-export const defaultImage = `${siteUrl}/assets/og-image.png`;
-export const lastModified = "2026-06-28";
-export const founderName = "Daniel Magis";
+export const defaultImage = `${siteUrl}/assets/og-magisdata.png`;
+export const logoImage = `${siteUrl}/assets/logo-magisdata.png`;
+export const lastModified = "2026-12-24";
+export const founderName = "Daniël Magis";
 export const founderLinkedIn = "https://www.linkedin.com/in/daniel-magis-4088262bb/";
 export const magisdataTikTok = "https://www.tiktok.com/@magisdata";
 export const magisdataInstagram = "https://www.instagram.com/magisdata_web/";
@@ -20,13 +22,24 @@ export function absoluteUrl(path: string) {
   return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+const knowsAbout = [
+  "AI-automatisering",
+  "AI-systemen voor het MKB",
+  "Model Context Protocol (MCP)",
+  "API-koppelingen",
+  "AI-offerte-assistent",
+  "AI-geletterdheid"
+];
+
 export function organizationSchema() {
   return {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
     name: siteName,
-    url: siteUrl,
-    logo: `${siteUrl}/assets/logo.png`,
+    url: `${siteUrl}/`,
+    description:
+      "Nederlands AI-systemenbedrijf dat één samenwerkend AI-systeem bouwt op de bestaande software van MKB-bedrijven.",
+    logo: { "@type": "ImageObject", url: logoImage, width: 512, height: 512 },
     telephone: sitePhone,
     email: siteEmail,
     sameAs: [
@@ -37,16 +50,8 @@ export function organizationSchema() {
     founder: {
       "@id": `${siteUrl}/#founder`
     },
-    areaServed: "NL",
-    knowsAbout: [
-      "web development",
-      "SEO",
-      "local SEO",
-      "Generative Engine Optimization",
-      "Answer Engine Optimization",
-      "conversion optimization",
-      "AI automation"
-    ]
+    areaServed: { "@type": "Country", name: "Nederland" },
+    knowsAbout
   };
 }
 
@@ -55,7 +60,8 @@ export function personSchema() {
     "@type": "Person",
     "@id": `${siteUrl}/#founder`,
     name: founderName,
-    url: `${siteUrl}/over-ons`,
+    alternateName: "Daniel Magis",
+    url: absoluteUrl("/over-ons/"),
     jobTitle: "Oprichter van MagisData",
     worksFor: {
       "@id": `${siteUrl}/#organization`
@@ -65,25 +71,94 @@ export function personSchema() {
       magisdataTikTok,
       magisdataInstagram
     ],
-    knowsAbout: [
-      "SEO",
-      "local SEO",
-      "web development",
-      "Answer Engine Optimization",
-      "Generative Engine Optimization",
-      "conversion optimization"
-    ]
+    knowsAbout
   };
 }
 
-export function localBusinessSchema() {
+// "vanaf"-prijzen krijgen een minPrice, vaste prijzen een gewone prijs.
+export function packageOffer(item: OfferPackage, service?: object) {
   return {
-    "@type": "LocalBusiness",
-    "@id": `${siteUrl}/#localbusiness`,
+    "@type": "Offer",
+    name: item.name,
+    description: item.summary,
+    url: absoluteUrl("/diensten/#prijzen"),
+    ...(item.from ? {} : { price: item.priceEuro, priceCurrency: "EUR" }),
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      priceCurrency: "EUR",
+      valueAddedTaxIncluded: false,
+      ...(item.from ? { minPrice: item.priceEuro } : { price: item.priceEuro })
+    },
+    ...(service ? {} : { itemOffered: { "@id": absoluteUrl(`/diensten/#dienst-${item.id}`) } })
+  };
+}
+
+export function aiServiceSchema(service: {
+  id: string;
+  name: string;
+  description: string;
+  path: string;
+  offer: OfferPackage;
+}) {
+  return {
+    "@type": "Service",
+    "@id": service.id,
+    name: service.name,
+    description: service.description,
+    serviceType: "AI-systeem implementatie",
+    url: absoluteUrl(service.path),
+    areaServed: { "@type": "Country", name: "Nederland" },
+    audience: { "@type": "BusinessAudience", name: "MKB-bedrijven en bureaus van 3 tot 40 medewerkers" },
+    provider: { "@id": `${siteUrl}/#organization` },
+    offers: packageOffer(service.offer, service)
+  };
+}
+
+export function packageServiceSchemas() {
+  return packages.map((item) =>
+    aiServiceSchema({
+      id: absoluteUrl(`/diensten/#dienst-${item.id}`),
+      name: item.name,
+      description: `${item.summary} ${item.features.join(". ")}.`,
+      path: "/diensten/",
+      offer: item
+    })
+  );
+}
+
+export function newsArticleSchema(article: {
+  path: string;
+  title: string;
+  summary: string;
+  datePublished: string;
+  image?: string;
+}) {
+  return {
+    "@type": "BlogPosting",
+    "@id": `${absoluteUrl(article.path)}#article`,
+    headline: article.title,
+    description: article.summary,
+    image: article.image ? absoluteUrl(article.image) : defaultImage,
+    datePublished: article.datePublished,
+    dateModified: article.datePublished,
+    inLanguage: "nl-NL",
+    author: { "@id": `${siteUrl}/#founder` },
+    publisher: { "@id": `${siteUrl}/#organization` },
+    mainEntityOfPage: absoluteUrl(article.path)
+  };
+}
+
+export function professionalServiceSchema() {
+  return {
+    "@type": "ProfessionalService",
+    "@id": `${siteUrl}/#professionalservice`,
     name: siteName,
-    url: siteUrl,
+    url: `${siteUrl}/`,
+    description:
+      "AI-systemen, koppelingen en training voor Nederlandse MKB-bedrijven en bureaus van 3 tot 40 medewerkers.",
+    parentOrganization: { "@id": `${siteUrl}/#organization` },
     image: defaultImage,
-    logo: `${siteUrl}/assets/logo.png`,
+    logo: logoImage,
     telephone: sitePhone,
     email: siteEmail,
     address: {
@@ -119,14 +194,13 @@ export function localBusinessSchema() {
       magisdataTikTok,
       magisdataInstagram
     ],
-    areaServed: [
-      "Nederland",
-      "Leiden",
-      "Voorschoten",
-      "Den Haag",
-      "Rotterdam"
-    ],
-    priceRange: "$$"
+    areaServed: { "@type": "Country", name: "Nederland" },
+    priceRange: "€495 - €2.495+",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "AI-systemen van MagisData",
+      itemListElement: packages.map((item) => packageOffer(item))
+    }
   };
 }
 
@@ -135,7 +209,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     name: siteName,
-    url: siteUrl,
+    url: `${siteUrl}/`,
     inLanguage: "nl-NL",
     publisher: {
       "@id": `${siteUrl}/#organization`
@@ -231,7 +305,7 @@ export function caseStudySchema(caseStudy: {
   datePublished: string;
   dateModified: string;
 }) {
-  const path = `/cases/${caseStudy.slug}`;
+  const path = `/cases/${caseStudy.slug}/`;
 
   return {
     "@type": "Article",

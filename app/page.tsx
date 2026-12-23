@@ -1,52 +1,17 @@
-import type { Metadata } from "next";
-import { AiHomepage, homepageFaqs } from "@/components/ai-homepage";
+import { AiHomepage } from "@/components/ai-homepage";
 import { JsonLd } from "@/components/json-ld";
-import { faqSchema, graphSchema, siteUrl, webPageSchema } from "@/schemas/seo";
+import { homepageFaqs } from "@/content/offer";
+import { getSeoRoute, metadataForPath } from "@/content/seo";
+import { faqSchema, graphSchema, packageServiceSchemas, webPageSchema } from "@/schemas/seo";
 
-export const metadata: Metadata = {
-  title: "AI-systemen die handwerk uit je bedrijf halen | MagisData",
-  description:
-    "MagisData onderzoekt waar AI je tijd teruggeeft en bouwt AI-systemen voor e-mail, leads, rapportages, kennis en terugkerend werk.",
-  alternates: { canonical: "https://magisdata.nl/" },
-  openGraph: {
-    title: "AI-systemen die handwerk uit je bedrijf halen | MagisData",
-    description:
-      "Van AI-audit tot werkend systeem. MagisData helpt ondernemers tijd terugwinnen met duidelijke, praktische AI-systemen.",
-    url: "https://magisdata.nl/",
-    images: [{ url: "/assets/magisdata-hero.png", width: 2400, height: 1350, alt: "Blauw-wit AI-beeld van MagisData" }]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "AI-systemen die handwerk uit je bedrijf halen | MagisData",
-    description: "Onderzoek, bouw en gebruik AI-systemen die je werk lichter maken.",
-    images: ["/assets/magisdata-hero.png"]
-  }
-};
+export const metadata = metadataForPath("/");
 
 export default function HomePage() {
+  const seo = getSeoRoute("/")!;
   const schema = graphSchema([
-    webPageSchema({
-      path: "/",
-      name: "MagisData: AI-systemen voor ondernemers",
-      description: metadata.description ?? "",
-      primaryImage: `${siteUrl}/assets/magisdata-hero.png`
-    }),
-    faqSchema(homepageFaqs, "/"),
-    {
-      "@type": "ItemList",
-      "@id": `${siteUrl}/#ai-services`,
-      name: "AI-diensten van MagisData",
-      itemListElement: [
-        "AI-audit",
-        "AI-systemen bouwen",
-        "Second brain en skills",
-        "AI-training en enablement"
-      ].map((name, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name
-      }))
-    }
+    webPageSchema({ path: "/", name: seo.title, description: seo.description }),
+    ...packageServiceSchemas(),
+    faqSchema(homepageFaqs, "/")
   ]);
 
   return (

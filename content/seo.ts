@@ -1,249 +1,133 @@
 import type { Metadata } from "next";
-import { landingPages } from "@/content/landing-pages";
-import { caseStudies } from "@/content/pages";
-import { currentStatus } from "@/content/status";
+import { aiLandingPages } from "@/content/ai-landing-pages";
 import { absoluteUrl, defaultImage, lastModified, siteName } from "@/schemas/seo";
-import { articles } from "@/content/articles";
 
 export type SeoRoute = {
-  path: string;
+  path: string; // altijd met trailing slash
   title: string;
   description: string;
-  keywords: string[];
-  priority: number;
-  changeFrequency: "weekly" | "monthly";
   lastModified: string;
-  image?: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  indexable?: boolean;
+  indexable?: boolean; // false = noindex en niet in de sitemap
 };
 
-const coreSeoRoutes: SeoRoute[] = [
-  {
-    path: "/",
-    title: "Websites en SEO voor lokale dienstverleners | MagisData",
-    description: "MagisData bouwt snelle websites en SEO-structuur voor lokale dienstverleners die beter gevonden willen worden en meer aanvragen willen krijgen.",
-    keywords: ["website laten maken", "SEO bureau", "lokale SEO", "dienstverleners", "AI vindbaarheid", "AEO optimalisatie", "GEO optimalisatie"],
-    priority: 1,
-    changeFrequency: "weekly",
-    lastModified
+const landingSeo: Record<string, { title: string; description: string }> = {
+  "ai-koppelen-aan-bedrijfssoftware": {
+    title: "AI koppelen aan bedrijfssoftware via API en MCP | MagisData",
+    description:
+      "AI koppelen aan je e-mail, CRM, facturatie en projecttools? Lees hoe het werkt via API en MCP, wat er kan en wat het kost. Pilot vanaf €1.495 excl. btw."
   },
-  {
-    path: "/diensten",
-    title: "Diensten voor websites, SEO, GEO, AEO | MagisData",
-    description: "Bekijk hoe MagisData webontwikkeling, SEO, GEO, AEO en strategisch advies verbindt tot een helder groeisysteem.",
-    keywords: ["website laten maken", "SEO diensten", "GEO optimalisatie", "AEO optimalisatie", "strategisch online advies"],
-    priority: 0.9,
-    changeFrequency: "monthly",
-    lastModified
+  "ai-offerte-assistent": {
+    title: "AI Offerte-assistent: van aanvraag naar conceptofferte",
+    description:
+      "Van spraakmemo of klantaanvraag naar een conceptofferte in je eigen huisstijl en met je eigen tarieven. Jij controleert en verstuurt. Vanaf €1.495 excl. btw."
   },
-  {
-    path: "/webontwikkeling",
-    title: "Website laten maken voor SEO, vertrouwen en meer aanvragen",
-    description: "Laat een snelle, professionele website maken die je aanbod duidelijk uitlegt, vertrouwen opbouwt en bezoekers helpt de stap naar een aanvraag te zetten.",
-    keywords: ["website laten maken", "professionele website laten maken", "webbureau Nederland", "SEO website laten maken", "website voor ondernemers"],
-    priority: 0.85,
-    changeFrequency: "monthly",
-    lastModified
-  },
-  {
-    path: "/seo-diensten",
-    title: "SEO diensten voor betere vindbaarheid in Google en AI",
-    description: "Praktische SEO diensten voor ondernemers die beter gevonden willen worden met sterke pagina's, content, techniek en lokale SEO.",
-    keywords: ["SEO diensten", "SEO bureau Nederland", "zoekmachine optimalisatie", "lokale SEO", "SEO specialist"],
-    priority: 0.85,
-    changeFrequency: "monthly",
-    lastModified
-  },
-  {
-    path: "/geo-optimalisatie",
-    title: "GEO optimalisatie voor AI-zoekmachines en AI-vindbaarheid",
-    description: "GEO optimalisatie maakt je website duidelijker, citeerbaarder en beter te begrijpen voor AI-zoekmachines en generatieve antwoorden.",
-    keywords: ["GEO optimalisatie", "generative engine optimization", "AI zoekmachines", "AI vindbaarheid", "AI SEO"],
-    priority: 0.85,
-    changeFrequency: "monthly",
-    lastModified
-  },
-  {
-    path: "/aeo-optimalisatie",
-    title: "AEO optimalisatie voor AI Overviews en duidelijke antwoorden",
-    description: "AEO optimalisatie helpt je website klantvragen direct beantwoorden voor bezoekers, Google, AI Overviews en AI-assistenten.",
-    keywords: ["AEO optimalisatie", "answer engine optimization", "AI Overviews optimalisatie", "FAQ optimalisatie", "AI antwoorden"],
-    priority: 0.85,
-    changeFrequency: "monthly",
-    lastModified
-  },
-  {
-    path: "/strategisch-advies",
-    title: "Strategisch online advies voor website, SEO en groei",
-    description: "Krijg helder strategisch advies over je website, SEO, content, AEO, GEO en online groei zonder technische ruis.",
-    keywords: ["strategisch online advies", "website advies", "SEO strategie", "online groei advies"],
-    priority: 0.75,
-    changeFrequency: "monthly",
-    lastModified
-  },
-  {
-    path: "/over-ons",
-    title: "Over MagisData | Strategische websites en vindbaarheid",
-    description: "Leer hoe MagisData websites behandelt als digitale infrastructuur voor autoriteit, SEO, GEO, AEO en conversie.",
-    keywords: ["MagisData", "webbureau", "strategisch webbureau", "SEO bureau Nederland", "GEO bureau"],
-    priority: 0.65,
-    changeFrequency: "monthly",
-    lastModified
-  },
-  {
-    path: "/contact",
-    title: "Contact met MagisData | Vraag gratis websiteplan aan",
-    description: "Neem contact op met MagisData voor een gratis eerste richting over je website, SEO, GEO, AEO, AI-vindbaarheid of online groei.",
-    keywords: ["contact MagisData", "website plan", "gratis website advies", "website laten maken", "website scan"],
-    priority: 0.8,
-    changeFrequency: "monthly",
-    lastModified
-  },
-  {
-    path: "/roi-calculator",
-    title: "Website ROI Calculator | Bereken website rendement | MagisData",
-    description: "Gebruik onze gratis Website ROI calculator om snel het verwachte rendement van een nieuwe website of websitepakket te berekenen.",
-    keywords: ["website ROI calculator", "rendement website berekenen", "kosten website terugverdienen", "website investering"],
-    priority: 0.8,
-    changeFrequency: "monthly",
-    lastModified
-  },
-  {
-    path: "/inzichten",
-    title: "Inzichten & Kennisbank over SEO en Websites | MagisData",
-    description: "Praktische artikelen, inzichten en antwoorden over SEO, webontwikkeling en online groei voor lokale dienstverleners.",
-    keywords: ["SEO kennisbank", "website artikelen", "lokale SEO tips", "inzichten MagisData"],
-    priority: 0.8,
-    changeFrequency: "weekly",
-    lastModified
-  },
-  {
-    path: "/status",
-    title: "Status en bereikbaarheid | MagisData",
-    description: "Bekijk de actuele bereikbaarheid van MagisData en neem contact op voor een vrijblijvend eerste gesprek.",
-    keywords: ["MagisData status", "MagisData bereikbaar", "contact MagisData"],
-    priority: 0.35,
-    changeFrequency: "monthly",
-    lastModified: currentStatus.updatedAt
+  "ai-automatisering-mkb": {
+    title: "AI-automatisering voor het MKB: aanpak en kosten | MagisData",
+    description:
+      "AI-automatisering voor MKB-bedrijven van 3 tot 40 medewerkers: welke processen geschikt zijn, hoe je klein begint en wat het kost. Op je bestaande software."
   }
-];
-
-const caseStudySeoRoutes: SeoRoute[] = [
-  {
-    path: "/cases",
-    title: "Webdesign portfolio voor bedrijven en platforms | MagisData",
-    description: "Bekijk het webdesign portfolio van MagisData met projecten, ontwerpkeuzes en lessen over structuur, SEO, AEO, GEO en gebruikservaring.",
-    keywords: ["webdesign portfolio", "website ontwerp voorbeelden", "portfolio webdesign", "SEO webdesign", "MagisData portfolio"],
-    priority: 0.75,
-    changeFrequency: "monthly",
-    lastModified: "2026-06-28"
-  },
-  ...caseStudies.map((caseStudy) => ({
-    path: `/cases/${caseStudy.slug}`,
-    title: caseStudy.metaTitle,
-    description: caseStudy.summary,
-    keywords: [caseStudy.title, caseStudy.sector, caseStudy.focus, "webdesign portfolio", "MagisData portfolio"],
-    priority: 0.65,
-    changeFrequency: "monthly" as const,
-    lastModified: caseStudy.dateModified,
-    image: caseStudy.image,
-    imageWidth: caseStudy.imageWidth,
-    imageHeight: caseStudy.imageHeight
-  }))
-];
+};
 
 export const seoRoutes: SeoRoute[] = [
-  ...coreSeoRoutes,
-  ...caseStudySeoRoutes,
-  ...landingPages.map((page) => ({
-    path: `/${page.slug}`,
-    title: page.metaTitle,
-    description: page.metaDescription,
-    keywords: page.keywords,
-    priority: page.kind === "legal" || page.kind === "thanks" ? 0.35 : page.kind === "location" ? 0.72 : 0.78,
-    changeFrequency: "monthly" as const,
-    lastModified: page.dateModified ?? lastModified,
-    indexable: page.kind !== "thanks"
+  {
+    path: "/",
+    title: "AI-systemen op je bestaande software | MagisData",
+    description:
+      "MagisData bouwt één AI-systeem op je e-mail, CRM en facturatie dat offertes, aanvragen en opvolging voorbereidt. Voor MKB-bedrijven, vanaf €1.495 excl. btw.",
+    lastModified
+  },
+  {
+    path: "/diensten/",
+    title: "AI-systemen voor het MKB: aanbod en prijzen | MagisData",
+    description:
+      "Bekijk het aanbod: AI-Systeem Implementatie vanaf €1.495, Volledige AI-Uitrol vanaf €2.495 en de AI-Werkplek Praktijkcursus voor €495. Prijzen excl. btw.",
+    lastModified
+  },
+  ...aiLandingPages.map((page) => ({
+    path: `/${page.slug}/`,
+    ...landingSeo[page.slug],
+    lastModified
   })),
-  ...articles.map((article) => ({
-    path: `/inzichten/${article.slug}`,
-    title: article.metaTitle,
-    description: article.metaDescription,
-    keywords: article.keywords,
-    priority: 0.70,
-    changeFrequency: "monthly" as const,
-    lastModified: article.dateModified ?? article.datePublished,
-    image: article.image
-  }))
+  {
+    path: "/over-ons/",
+    title: "Over MagisData: AI-systemen die in je werk passen",
+    description:
+      "MagisData is de AI-studio van Daniël Magis in Voorschoten. We koppelen AI aan bestaande bedrijfssoftware voor MKB-bedrijven en bureaus in heel Nederland.",
+    lastModified
+  },
+  {
+    path: "/contact/",
+    title: "Gratis AI-Systeem Demo van 15 minuten | MagisData",
+    description:
+      "Vraag een vrijblijvende AI-Systeem Demo van 15 minuten aan. We bekijken je software en laten zien welk terugkerend werk AI voor je kan voorbereiden.",
+    lastModified
+  },
+  {
+    path: "/privacybeleid/",
+    title: "Privacybeleid | MagisData",
+    description: "Lees hoe MagisData omgaat met persoonsgegevens, contactaanvragen, analytics en privacy op de website.",
+    lastModified
+  },
+  {
+    path: "/algemene-voorwaarden/",
+    title: "Algemene voorwaarden | MagisData",
+    description: "Lees de algemene voorwaarden voor samenwerking met MagisData rond AI-systemen, koppelingen, beheer en training.",
+    lastModified
+  },
+  {
+    path: "/bedankt/",
+    title: "Bedankt voor je bericht | MagisData",
+    description: "Bedankt voor je bericht aan MagisData. We reageren meestal binnen een werkdag.",
+    lastModified,
+    indexable: false
+  },
+  {
+    path: "/status/",
+    title: "Bereikbaarheid | MagisData",
+    description: "Bekijk de actuele bereikbaarheid van MagisData en neem contact op voor een vrijblijvend eerste gesprek.",
+    lastModified,
+    indexable: false
+  }
 ];
 
 export const sitemapRoutes = seoRoutes.filter((route) => route.indexable !== false);
 
+type PageMetadata = {
+  path: string;
+  title: string;
+  description: string;
+  indexable?: boolean;
+  image?: { url: string; alt: string };
+  article?: { publishedTime: string; author: string };
+};
+
+// Eén plek voor canonical, og:url en deelafbeelding, zodat een pagina nooit die van de homepage erft.
+export function buildMetadata({ path, title, description, indexable = true, image, article }: PageMetadata): Metadata {
+  const url = absoluteUrl(path);
+  const images = [image ?? { url: defaultImage, width: 1200, height: 630, alt: "MagisData: AI-systemen op je bestaande software" }];
+  const shared = { locale: "nl_NL", url, siteName, title, description, images };
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    robots: {
+      index: indexable,
+      follow: true,
+      googleBot: { index: indexable, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 }
+    },
+    openGraph: article
+      ? { type: "article", ...shared, publishedTime: article.publishedTime, authors: [article.author] }
+      : { type: "website", ...shared },
+    twitter: { card: "summary_large_image", title, description, images: images.map((item) => item.url) }
+  };
+}
+
 export function getSeoRoute(path: string) {
-  return seoRoutes.find((route) => route.path === path);
+  return seoRoutes.find((route) => route.path === (path.endsWith("/") ? path : `${path}/`));
 }
 
 export function metadataForPath(path: string): Metadata {
   const route = getSeoRoute(path);
-
-  if (!route) {
-    return {
-      robots: {
-        index: false,
-        follow: false
-      }
-    };
-  }
-
-  const routeUrl = absoluteUrl(route.path);
-
-  return {
-    title: {
-      absolute: route.title
-    },
-    description: route.description,
-    keywords: route.keywords,
-    alternates: {
-      canonical: route.path,
-      languages: {
-        "nl-NL": routeUrl,
-        "x-default": routeUrl
-      }
-    },
-    robots: {
-      index: route.indexable !== false,
-      follow: true,
-      googleBot: {
-        index: route.indexable !== false,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1
-      }
-    },
-    openGraph: {
-      type: "website",
-      locale: "nl_NL",
-      url: absoluteUrl(route.path),
-      siteName,
-      title: route.title,
-      description: route.description,
-      images: [
-        {
-          url: route.image ? absoluteUrl(route.image) : defaultImage,
-          width: route.imageWidth ?? 1200,
-          height: route.imageHeight ?? 630,
-          alt: route.image ? route.title : `${siteName} logo`
-        }
-      ]
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: route.title,
-      description: route.description,
-      images: [route.image ? absoluteUrl(route.image) : defaultImage]
-    }
-  };
+  return route ? buildMetadata(route) : { robots: { index: false, follow: false } };
 }

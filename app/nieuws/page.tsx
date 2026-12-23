@@ -2,16 +2,17 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArticleCard, ArticleImage, ArticleMeta, CategoryLabel, NewsMasthead } from "@/components/nieuws/news-parts";
 import { formatNewsDate, newsArticles, sortedNewsArticles } from "@/content/nieuws";
+import { buildMetadata } from "@/content/seo";
 
 const hasArticles = newsArticles.length > 0;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
+  path: "/nieuws/",
   title: "MagisData Nieuws: AI helder uitgelegd",
   description: "Nieuws en uitleg over AI in gewone taal: nieuwe modellen, slimmer werken, abonnementen en AI in data-werk.",
-  alternates: { canonical: "/nieuws/" },
   // Pas indexeren zodra er echte artikelen staan.
-  robots: { index: hasArticles, follow: true }
-};
+  indexable: hasArticles
+});
 
 export default function NewsFrontPage() {
   const sorted = sortedNewsArticles();
@@ -31,7 +32,6 @@ export default function NewsFrontPage() {
           <h2 className="text-2xl font-semibold tracking-[-0.03em]">Hier komen binnenkort de eerste artikelen</h2>
           <p className="mx-auto mt-3 max-w-xl text-muted">
             MagisData Nieuws legt AI uit in gewone taal. Tot de eerste artikelen er staan, kun je de{" "}
-            <Link className="font-semibold text-blue hover:underline" href="/inzichten/">inzichten</Link> lezen, de{" "}
             <Link className="font-semibold text-blue hover:underline" href="/diensten/">AI-systemen</Link> bekijken of{" "}
             <Link className="font-semibold text-blue hover:underline" href="/contact/">contact opnemen</Link>.
           </p>

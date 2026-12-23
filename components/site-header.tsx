@@ -3,10 +3,11 @@ import { Menu } from "lucide-react";
 import { Logo } from "@/components/logo";
 
 const navigation = [
-  { label: "Systemen", href: "/diensten" },
-  { label: "Werkwijze", href: "/over-ons" },
-  { label: "Kennis", href: "/inzichten" },
-  { label: "Contact", href: "/contact" }
+  { label: "AI-systemen", href: "/diensten/" },
+  { label: "Offerte-assistent", href: "/ai-offerte-assistent/" },
+  { label: "Koppelingen", href: "/ai-koppelen-aan-bedrijfssoftware/" },
+  { label: "Over ons", href: "/over-ons/" },
+  { label: "Kennis", href: "/nieuws/" }
 ];
 
 export function SiteHeader() {
@@ -24,9 +25,8 @@ export function SiteHeader() {
         </div>
 
         <div className="hidden items-center gap-4 lg:flex">
-          <span className="hidden text-xs text-soft xl:inline">AI begint met een goed gesprek</span>
-          <Link className="focus-ring inline-flex items-center gap-2 bg-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-dark" href="/contact">
-            Plan een AI-scan
+          <Link className="focus-ring inline-flex items-center gap-2 bg-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-dark" href="/contact/">
+            Plan een gratis demo
           </Link>
         </div>
 
@@ -42,8 +42,8 @@ export function SiteHeader() {
                   {item.label}
                 </Link>
               ))}
-              <Link className="focus-ring mt-2 bg-blue px-4 py-3 text-center text-sm font-bold text-white" href="/contact">
-                Plan een AI-scan
+              <Link className="focus-ring mt-2 bg-blue px-4 py-3 text-center text-sm font-bold text-white" href="/contact/">
+                Plan een gratis demo
               </Link>
             </div>
           </div>

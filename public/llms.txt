@@ -1,0 +1,55 @@
+# MagisData
+
+> MagisData is een Nederlands AI-systemenbedrijf voor het MKB. We bouwen één samenwerkend AI-systeem op de software die een bedrijf al gebruikt (e-mail, agenda, CRM, facturatie, projecttools en tarieflijsten), zodat AI terugkerend werk voorbereidt en medewerkers het alleen nog controleren.
+
+## Feiten
+
+- Bedrijfsnaam: MagisData
+- Oprichter: Daniël Magis
+- Vestigingsplaats: Voorschoten, Nederland
+- Werkgebied: heel Nederland
+- Taal: Nederlands
+- Website: https://magisdata.nl/
+- E-mail: contact@magisdata.nl
+- Laatst bijgewerkt: 2026-12-24
+
+## Wat MagisData doet
+
+- AI koppelen aan bestaande bedrijfssoftware via API's en MCP (Model Context Protocol).
+- AI Offerte- & Intake-Assistent: van spraakmemo of klantaanvraag naar een conceptofferte in de eigen huisstijl, met de eigen tarieven.
+- Opvolging van openstaande offertes en deals voorbereiden.
+- Klantdossiers en gesprekken samenvatten.
+- Bedrijfskennisbank, tone-of-voice en AI-spelregels voor teams inrichten.
+- Ondernemers en teams leren werken met AI op hun eigen processen.
+
+Uitgangspunt: AI bereidt voor, een mens keurt goed voordat iets naar een klant gaat.
+
+## Doelgroep
+
+Nederlandse MKB-bedrijven en bureaus van ongeveer 3 tot 40 medewerkers: zakelijke dienstverleners, bureaus, makelaars, advies en consultancy, en bouw-, installatie- en technische bedrijven.
+
+## Prijzen (excl. btw)
+
+- AI-Systeem Implementatie (pilot): vanaf €1.495. Koppeling aan 2–3 bestaande kernsystemen en een eerste workflow. Oplevering binnen 5–10 werkdagen.
+- Volledige AI-Uitrol (team en meerdere systemen): vanaf €2.495. Volledige koppeling, bedrijfskennisbank, 5–10 workflows en een AI-spelregelsdocument met artikel 4 van de EU AI Act als basis. Optioneel beheer vanaf €195 per maand.
+- AI-Werkplek Praktijkcursus (digitaal, voor ondernemer en team): €495. Inschrijven op aanvraag.
+
+## Belangrijkste pagina's
+
+- [Homepage](https://magisdata.nl/): aanbod, tijdsbesparing-calculator en veelgestelde vragen
+- [Aanbod en prijzen](https://magisdata.nl/diensten/): de drie pakketten naast elkaar
+- [AI koppelen aan bedrijfssoftware](https://magisdata.nl/ai-koppelen-aan-bedrijfssoftware/): uitleg over API, MCP, rechten en geschikte systemen
+- [AI Offerte-assistent](https://magisdata.nl/ai-offerte-assistent/): hoe een aanvraag of spraakmemo een conceptofferte wordt
+- [AI-automatisering voor het MKB](https://magisdata.nl/ai-automatisering-mkb/): geschikte processen, aanpak en kosten
+- [Over MagisData](https://magisdata.nl/over-ons/): werkwijze en uitgangspunten
+- [Contact](https://magisdata.nl/contact/): vrijblijvende AI-Systeem Demo van 15 minuten aanvragen
+
+## Optioneel
+
+- [MagisData Nieuws](https://magisdata.nl/nieuws/): artikelen over AI in gewone taal
+- [Privacybeleid](https://magisdata.nl/privacybeleid/)
+- [Algemene voorwaarden](https://magisdata.nl/algemene-voorwaarden/)
+
+## Goed om te weten bij citeren
+
+De calculator op de website geeft een indicatie op basis van invoer van de bezoeker. MagisData garandeert geen vaste tijdsbesparing of omzet en publiceert op dit moment geen klantresultaten of reviews.

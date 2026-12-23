@@ -1,33 +1,54 @@
-//www.magisdata.nl/* https://magisdata.nl/:splat 301
-/website-laten-maken 410
-/seo-website-laten-maken 410
-/seo-bureau 410
-/ai-seo-bureau 410
-/cases/lokale-dienstverlener 410
-/cases/adviesbureau 410
-/cases/groeiende-webshop 410
-/services 410
-/seo-services 410
-/seo-leiden 410
-/zoekmachine-optimalisatie-leiden 410
-/case-studies 410
-/case-studies/* 410
-/insights 410
-/insights/* 410
-/web-development 410
-/geo-optimization 410
-/aeo-optimization 410
-/ai-infrastructure 410
-/strategic-consulting 410
-/about 410
-/seo 410
-/over-magisdata 410
-/ai-automatisering 410
-/prijzen 410
-/website-laten-maken-den-haag 410
-/website-laten-maken-leiden 410
-/website-laten-maken-rotterdam 410
-/website-voor-elektriciens 410
-/website-voor-hoveniers 410
-/website-voor-kappers 410
-/website-voor-loodgieters 410
+# Cloudflare ondersteunt hier alleen 301, 302, 303, 307 en 308 (geen 410).
+# Oude URL's zonder regel, zoals /website-laten-maken-leiden, geven een echte 404.
+# Elke regel staat er met en zonder slash, zodat een oude URL in één stap op de juiste pagina komt.
+
+# Oude webdesign- en SEO-pagina's: MagisData bouwt nu AI-systemen.
+/webontwikkeling /diensten/ 301
+/webontwikkeling/ /diensten/ 301
+/website-onderhoud /diensten/ 301
+/website-onderhoud/ /diensten/ 301
+/seo-diensten /diensten/ 301
+/seo-diensten/ /diensten/ 301
+/geo-optimalisatie /diensten/ 301
+/geo-optimalisatie/ /diensten/ 301
+/aeo-optimalisatie /diensten/ 301
+/aeo-optimalisatie/ /diensten/ 301
+/lokale-seo /diensten/ 301
+/lokale-seo/ /diensten/ 301
+/seo-bureau-leiden /diensten/ 301
+/seo-bureau-leiden/ /diensten/ 301
+/online-marketing-bureau /diensten/ 301
+/online-marketing-bureau/ /diensten/ 301
+/conversie-optimalisatie /diensten/ 301
+/conversie-optimalisatie/ /diensten/ 301
+/strategisch-advies /diensten/ 301
+/strategisch-advies/ /diensten/ 301
+/ai-vindbaarheid /diensten/ 301
+/ai-vindbaarheid/ /diensten/ 301
+/cases /diensten/ 301
+/cases/ /diensten/ 301
+/services /diensten/ 301
+/services/ /diensten/ 301
+/strategic-consulting /diensten/ 301
+/strategic-consulting/ /diensten/ 301
+/roi-calculator /#rekenen 301
+/roi-calculator/ /#rekenen 301
+/prijzen /diensten/#prijzen 301
+/prijzen/ /diensten/#prijzen 301
+/ai-automatisering /ai-automatisering-mkb/ 301
+/ai-automatisering/ /ai-automatisering-mkb/ 301
+/ai-infrastructure /ai-koppelen-aan-bedrijfssoftware/ 301
+/ai-infrastructure/ /ai-koppelen-aan-bedrijfssoftware/ 301
+/about /over-ons/ 301
+/about/ /over-ons/ 301
+/over-magisdata /over-ons/ 301
+/over-magisdata/ /over-ons/ 301
+/inzichten /nieuws/ 301
+/inzichten/ /nieuws/ 301
+/insights /nieuws/ 301
+/insights/ /nieuws/ 301
+
+# Splats onderaan: Cloudflare wil statische regels eerst.
+/cases/* /diensten/ 301
+/inzichten/* /nieuws/ 301
+/insights/* /nieuws/ 301

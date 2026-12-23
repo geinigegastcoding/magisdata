@@ -1,27 +1,79 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check, Mail } from "lucide-react";
+import { ArrowRight, Check, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
+import { packages } from "@/content/offer";
+import { getSeoRoute, metadataForPath } from "@/content/seo";
 import { breadcrumbSchema, graphSchema, webPageSchema } from "@/schemas/seo";
 
-export const metadata: Metadata = {
-  title: "Plan een AI-scan voor je bedrijf",
-  description: "Vertel waar je bedrijf tijd laat liggen. MagisData geeft je een eerste richting voor audit, bouw of enablement.",
-  alternates: { canonical: "https://magisdata.nl/contact" }
-};
+export const metadata = metadataForPath("/contact/");
+
+const agenda = [
+  { title: "Je software en werk", text: "Welke programma’s gebruik je en wat komt elke week terug?" },
+  { title: "Een workflow in beeld", text: "We laten zien hoe AI bijvoorbeeld een offerte of intake voorbereidt." },
+  { title: "Een eerlijk advies", text: "Je hoort of een pilot zinvol is, wat die kost en wat een betere eerste stap is als het niet past." }
+];
 
 export default function ContactPage() {
+  const seo = getSeoRoute("/contact/")!;
   const schema = graphSchema([
-    webPageSchema({ path: "/contact", name: "Plan een AI-scan met MagisData", description: metadata.description ?? "" }),
-    breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])
+    { ...webPageSchema({ path: "/contact/", name: seo.title, description: seo.description }), "@type": "ContactPage" },
+    breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact/" }])
   ]);
 
   return (
     <main>
       <JsonLd data={schema} />
-      <section className="bg-blue-soft py-20 md:py-32"><div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Eerste gesprek</p><h1 className="mt-5 max-w-3xl text-balance text-[3.4rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[5.5rem]">Waar laat je bedrijf tijd liggen?</h1><p className="mt-7 max-w-xl text-lg leading-8 text-muted">Vertel kort wat er nu steeds terugkomt. We kijken samen of een audit, build of leertraject de logische volgende stap is.</p><div className="mt-8 grid gap-3 text-sm font-semibold text-navy">{["30 minuten, zonder verkooppraat.", "Een concrete eerste richting.", "Geen verplicht voorstel."].map((item) => <div className="flex items-start gap-3" key={item}><Check aria-hidden="true" className="mt-0.5 shrink-0 text-blue" size={17} />{item}</div>)}</div><div className="mt-8 flex items-center gap-3 text-sm text-muted"><Mail aria-hidden="true" className="text-blue" size={17} /> contact<span>@</span>magisdata.nl</div></div><div className="border border-line-strong bg-white p-6 shadow-card md:p-8"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Plan je AI-scan</p><h2 className="mt-3 text-3xl font-medium tracking-[-0.06em] text-navy">Kort is goed.</h2><p className="mt-3 text-sm leading-7 text-muted">Omschrijf het proces of de taak waar je vanaf wilt. De rest vullen we samen aan.</p></div><ContactForm /></div></div></section>
-      <section className="py-16"><div className="container flex flex-col justify-between gap-5 border-t border-line pt-6 text-sm text-muted sm:flex-row"><span>Lievereerst lezen?</span><Link className="inline-flex items-center gap-2 font-semibold text-blue" href="/">Terug naar de homepage <ArrowUpRight aria-hidden="true" size={15} /></Link></div></section>
+      <section className="bg-blue-soft py-16 md:py-28">
+        <div className="container grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <div>
+            <p className="section-kicker">AI-Systeem Demo / Scan</p>
+            <h1 className="mt-5 max-w-3xl text-balance text-[2.9rem] font-medium leading-[0.96] tracking-[-0.075em] text-navy sm:text-[4.8rem]">
+              Zie in 15 minuten wat AI voor je kan voorbereiden.
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-8 text-muted">
+              Vertel kort welk werk steeds terugkomt en met welke software je werkt. We plannen daarna een
+              gratis en vrijblijvende online demo.
+            </p>
+            <ol className="mt-9 grid max-w-xl border-t border-line-strong">
+              {agenda.map((item, index) => (
+                <li className="grid grid-cols-[2.4rem_1fr] border-b border-line-strong py-4" key={item.title}>
+                  <span aria-hidden="true" className="text-xs font-bold leading-6 text-blue">0{index + 1}</span>
+                  <span>
+                    <strong className="block font-semibold text-navy">{item.title}</strong>
+                    <span className="mt-1 block text-sm leading-6 text-muted">{item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <ul className="check-list text-navy">
+              <li><Check aria-hidden="true" size={17} /> Reactie binnen een werkdag</li>
+              <li><Check aria-hidden="true" size={17} /> Je zit nergens aan vast</li>
+            </ul>
+            <div className="mt-8 grid gap-3 text-sm text-muted">
+              <span className="flex items-center gap-3"><Mail aria-hidden="true" className="text-blue" size={17} /> <span>contact<span>@</span>magisdata.nl</span></span>
+              <span className="flex items-center gap-3"><MapPin aria-hidden="true" className="text-blue" size={17} /> Voorschoten, actief in heel Nederland</span>
+            </div>
+          </div>
+          <div className="relative border border-line-strong bg-white p-6 shadow-card md:p-9">
+            {/* Ankers voor de links uit het prijsoverzicht; het formulier kiest op basis hiervan het onderwerp. */}
+            {packages.map((item) => <span aria-hidden="true" className="absolute top-0 scroll-mt-28" id={item.id} key={item.id} />)}
+            <p className="section-kicker">Vrijblijvend aanvragen</p>
+            <h2 className="mt-3 text-3xl font-medium tracking-[-0.06em] text-navy" id="contact-form-title">Vraag je demo aan.</h2>
+            <p className="mt-3 text-sm leading-7 text-muted">Een paar zinnen is genoeg. Wil je je inschrijven voor de cursus, kies dat dan bij het onderwerp.</p>
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+      <section className="py-14">
+        <div className="container flex flex-col justify-between gap-5 text-sm text-muted sm:flex-row">
+          <span>Liever eerst lezen?</span>
+          <span className="flex flex-wrap gap-x-8 gap-y-3">
+            <Link className="text-link" href="/diensten/">Aanbod en prijzen <ArrowRight aria-hidden="true" size={15} /></Link>
+            <Link className="text-link" href="/ai-offerte-assistent/">AI Offerte-assistent <ArrowRight aria-hidden="true" size={15} /></Link>
+          </span>
+        </div>
+      </section>
     </main>
   );
 }

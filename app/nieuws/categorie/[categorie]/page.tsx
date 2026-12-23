@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArticleCard, NewsMasthead } from "@/components/nieuws/news-parts";
 import { getCategory, sortedNewsArticles, usedCategories } from "@/content/nieuws";
+import { buildMetadata } from "@/content/seo";
 
 export const dynamicParams = false;
 
@@ -20,11 +21,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { categorie } = await params;
   const category = getCategory(categorie);
   if (!category) return {};
-  return {
-    title: `${category.label}: AI-artikelen`,
-    description: `Alle artikelen van MagisData Nieuws in de categorie ${category.label}.`,
-    alternates: { canonical: `/nieuws/categorie/${category.slug}/` }
-  };
+  return buildMetadata({
+    path: `/nieuws/categorie/${category.slug}/`,
+    title: `${category.label}: AI-artikelen | MagisData Nieuws`,
+    description: `Alle artikelen van MagisData Nieuws in de categorie ${category.label}: uitleg over AI in gewone taal, met voorbeelden uit de praktijk.`
+  });
 }
 
 export default async function NewsCategoryPage({ params }: PageProps) {
@@ -46,7 +47,7 @@ export default async function NewsCategoryPage({ params }: PageProps) {
         <p className="mt-12 text-sm text-muted">
           <Link className="font-semibold text-blue hover:underline" href="/nieuws/">Alle artikelen</Link>
           {" · "}
-          <Link className="font-semibold text-blue hover:underline" href="/inzichten/">Inzichten</Link>
+          <Link className="font-semibold text-blue hover:underline" href="/diensten/">AI-systemen</Link>
           {" · "}
           <Link className="font-semibold text-blue hover:underline" href="/contact/">Contact</Link>
         </p>

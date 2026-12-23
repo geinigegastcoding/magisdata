@@ -2,102 +2,87 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useMemo, useState } from "react";
-import { calculateAutomationSavings } from "@/lib/ai-savings.mjs";
+import { useState } from "react";
+import { formatEuro } from "@/content/offer";
+import { calculateMonthlySavings, paybackMonths } from "@/lib/ai-savings.mjs";
 
-const currency = new Intl.NumberFormat("nl-NL", {
-  style: "currency",
-  currency: "EUR",
-  maximumFractionDigits: 0
-});
+const decimal = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 });
 
-export function AiCalculator() {
-  const [people, setPeople] = useState(3);
-  const [hoursPerWeek, setHoursPerWeek] = useState(6);
-  const [hourlyRate, setHourlyRate] = useState(55);
-  const savings = useMemo(
-    () => calculateAutomationSavings({ people, hoursPerWeek, hourlyRate }),
-    [people, hoursPerWeek, hourlyRate]
-  );
+const fields = [
+  { key: "requestsPerWeek", label: "Offertes en aanvragen per week", min: 1, max: 60, step: 1, format: String },
+  { key: "minutesPerRequest", label: "Minuten handwerk per stuk", min: 5, max: 120, step: 5, format: (value: number) => `${value} min` },
+  { key: "hourlyRate", label: "Waarde van een werkuur", min: 25, max: 150, step: 5, format: formatEuro },
+  { key: "aiShare", label: "Deel dat AI voorbereidt (jouw aanname)", min: 10, max: 90, step: 5, format: (value: number) => `${value}%` }
+] as const;
+
+type Values = Record<(typeof fields)[number]["key"], number>;
+
+export function AiCalculator({ pilotPrice }: { pilotPrice: number }) {
+  const [values, setValues] = useState<Values>({
+    requestsPerWeek: 10,
+    minutesPerRequest: 45,
+    hourlyRate: 60,
+    aiShare: 50
+  });
+  const result = calculateMonthlySavings(values);
+  const months = paybackMonths(pilotPrice, result.savedValue);
 
   return (
     <div className="calculator-shell">
       <div className="calculator-inputs">
         <div className="calculator-intro">
-          <p className="section-kicker">Jouw rekensom</p>
-          <h2>Wat kost handwerk dat elke week terugkomt?</h2>
+          <p className="section-kicker">Tijdsbesparing berekenen</p>
+          <h2>Wat kost het handwerk rond je offertes?</h2>
           <p>
-            Schuif met je eigen situatie. Dit is geen belofte, maar een snelle
-            indicatie van de waarde die vrijkomt als een systeem repetitief werk overneemt.
+            Vul je eigen aantallen in. Je ziet hoeveel tijd er per maand vrij kan komen als AI een deel
+            van het werk voorbereidt.
           </p>
         </div>
 
-        <label className="range-field" htmlFor="calculator-people">
-          <span>
-            <strong>Hoeveel mensen?</strong>
-            <output>{people}</output>
-          </span>
-          <input
-            id="calculator-people"
-            max="25"
-            min="1"
-            onChange={(event) => setPeople(Number(event.target.value))}
-            type="range"
-            value={people}
-          />
-        </label>
-
-        <label className="range-field" htmlFor="calculator-hours">
-          <span>
-            <strong>Uren handwerk per persoon, per week</strong>
-            <output>{hoursPerWeek}</output>
-          </span>
-          <input
-            id="calculator-hours"
-            max="20"
-            min="0"
-            onChange={(event) => setHoursPerWeek(Number(event.target.value))}
-            type="range"
-            value={hoursPerWeek}
-          />
-        </label>
-
-        <label className="range-field" htmlFor="calculator-rate">
-          <span>
-            <strong>Gemiddelde uurwaarde</strong>
-            <output>{currency.format(hourlyRate)}</output>
-          </span>
-          <input
-            id="calculator-rate"
-            max="150"
-            min="25"
-            onChange={(event) => setHourlyRate(Number(event.target.value))}
-            step="5"
-            type="range"
-            value={hourlyRate}
-          />
-        </label>
+        {fields.map((field) => (
+          <label className="range-field" htmlFor={`calculator-${field.key}`} key={field.key}>
+            <span>
+              <strong>{field.label}</strong>
+              <output htmlFor={`calculator-${field.key}`}>{field.format(values[field.key])}</output>
+            </span>
+            <input
+              aria-valuetext={field.format(values[field.key])}
+              id={`calculator-${field.key}`}
+              max={field.max}
+              min={field.min}
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                setValues((current) => ({ ...current, [field.key]: next }));
+              }}
+              step={field.step}
+              type="range"
+              value={values[field.key]}
+            />
+          </label>
+        ))}
       </div>
 
       <div aria-live="polite" className="calculator-result">
-        <p className="result-label">Indicatieve jaarlijkse waarde</p>
-        <p className="calculator-total">{currency.format(savings.annualValue)}</p>
+        <p className="result-label">Geschatte waarde per maand</p>
+        <p className="calculator-total">{formatEuro(Math.round(result.savedValue))}</p>
         <div className="calculator-breakdown">
           <div>
-            <span>Uren per week</span>
-            <strong>{savings.weeklyHours}</strong>
+            <span>Uren terug per maand</span>
+            <strong>{decimal.format(result.savedHours)} uur</strong>
           </div>
           <div>
-            <span>Waarde per week</span>
-            <strong>{currency.format(savings.weeklyValue)}</strong>
+            <span>Handwerk nu per maand</span>
+            <strong>{decimal.format(result.currentHours)} uur</strong>
           </div>
         </div>
         <p className="calculator-note">
-          Als je één werkdag per week terugwint, ontstaat er ruimte voor klanten,
-          strategie en werk dat niet te automatiseren is.
+          {months !== null && months <= 24
+            ? `Een pilot vanaf ${formatEuro(pilotPrice)} is bij deze invoer ${months <= 1 ? "binnen een maand" : `na ongeveer ${decimal.format(months)} maanden`} terugverdiend in vrijgekomen tijd. `
+            : "Bij deze aantallen is een pilot waarschijnlijk niet de beste eerste stap. "}
+          Dit is een indicatie op basis van je eigen aannames, geen garantie.
         </p>
-        <Link className="text-link" href="/contact">
-          Laat je grootste tijdlek onderzoeken <ArrowRight aria-hidden="true" size={17} />
+        <Link className="text-link" data-track-cta="calculator" href="/contact/">
+          Toets dit in een gratis demo <ArrowRight aria-hidden="true" size={17} />
         </Link>
       </div>
     </div>

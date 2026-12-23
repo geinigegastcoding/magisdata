@@ -74,7 +74,7 @@ export function ConsentManager() {
       <h2 className="text-lg font-extrabold text-navy">Cookies en analytics</h2>
       <p className="mt-2 text-sm leading-6 text-muted">
         We laden Google Analytics alleen na jouw toestemming. Formulieren werken ook zonder analytics. Lees meer in het{" "}
-        <Link className="focus-ring rounded font-bold text-orange hover:text-orange-dark" href="/privacybeleid">
+        <Link className="focus-ring rounded font-bold text-orange hover:text-orange-dark" href="/privacybeleid/">
           privacybeleid
         </Link>
         .

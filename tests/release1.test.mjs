@@ -14,37 +14,25 @@ function listFiles(url) {
   });
 }
 
-test("retired intent and legacy case URLs return 410 gone", () => {
-  const redirects = read("public/_redirects");
+test("legacy webdesign and SEO URLs redirect in one hop, with and without slash", () => {
+  const rules = read("public/_redirects").split("\n").filter((line) => line && !line.startsWith("#")).map((line) => line.split(" "));
+  // Cloudflare negeert regels zonder doel en andere statuscodes dan deze.
+  rules.forEach((rule) => {
+    assert.equal(rule.length, 3, rule.join(" "));
+    assert.equal(rule[2], "301", rule.join(" "));
+    assert.match(rule[1], /^\/([a-z0-9-]+\/)*(#[a-z]+)?$/, `${rule[1]} heeft een trailing slash`);
+  });
 
+  const sources = new Set(rules.map(([source]) => source));
   [
-    "/website-laten-maken 410",
-    "/seo-website-laten-maken 410",
-    "/seo-bureau 410",
-    "/seo-services 410",
-    "/ai-seo-bureau 410",
-    "/cases/lokale-dienstverlener 410",
-    "/cases/adviesbureau 410",
-    "/cases/groeiende-webshop 410",
-    "/prijzen 410",
-    "/website-voor-loodgieters 410"
-  ].forEach((rule) => assert.match(redirects, new RegExp(rule.replaceAll("/", "\\/"))));
-
-  const landingPages = read("content/landing-pages.ts");
-  ["website-laten-maken", "seo-website-laten-maken", "seo-bureau", "seo-services", "ai-seo-bureau"].forEach(
-    (slug) => assert.doesNotMatch(landingPages, new RegExp(`slug: "${slug}"`))
-  );
-});
-
-test("legacy English SEO slug is not exposed as an indexable route", () => {
-  const seo = read("content/seo.ts");
-  assert.doesNotMatch(seo, /path: "\/seo-services"/);
-
-  const sitemap = read("app/sitemap.ts");
-  assert.match(sitemap, /sitemapRoutes/);
-
-  const redirects = read("public/_redirects");
-  assert.match(redirects, /\/seo-services 410/);
+    "webontwikkeling", "website-onderhoud", "seo-diensten", "geo-optimalisatie", "aeo-optimalisatie", "lokale-seo",
+    "seo-bureau-leiden", "online-marketing-bureau", "conversie-optimalisatie", "strategisch-advies", "ai-vindbaarheid",
+    "roi-calculator", "cases", "inzichten"
+  ].forEach((slug) => {
+    assert.ok(sources.has(`/${slug}`) && sources.has(`/${slug}/`), slug);
+    assert.ok(!existsSync(new URL(`../app/${slug}/page.tsx`, import.meta.url)), `${slug} is geen route meer`);
+  });
+  rules.forEach(([source, target]) => assert.ok(!sources.has(target.split("#")[0]), `${source} geeft een redirectketen`));
 });
 
 test("analytics is gated by consent and has no automatic layout loader", async () => {
@@ -92,9 +80,11 @@ test("source image assets stay out of public while required compatibility images
 
   assert.deepEqual(nonWebpImages.sort(), [
     "public/assets/logo-icon.png",
+    "public/assets/logo-magisdata.png",
     "public/assets/logo.png",
-    "public/assets/magisdata-hero.png", // alleen og:image; de pagina laadt magisdata-hero.webp
-    "public/assets/og-image.png"
+    "public/assets/magisdata-hero.png", // bron voor magisdata-hero.webp en de hero-preview
+    "public/assets/og-image.png",
+    "public/assets/og-magisdata.png" // og:image, 1200x630
   ]);
 
   ["1443730e4f0c44769884d4ba3fc7351f"].forEach((key) => {

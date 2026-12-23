@@ -370,20 +370,20 @@ export function ContentPage({
   const breadcrumbItems = pathname
     ? [
         { name: "Home", path: "/" },
-        { name: content.eyebrow, path: pathname }
+        { name: content.eyebrow, path: `${pathname}/` }
       ]
     : [];
   const visibleFaqs = [...content.faqs, ...(content.objections ?? [])];
   const schemaNodes = pathname
     ? [
         webPageSchema({
-          path: pathname,
+          path: `${pathname}/`,
           name: content.title,
           description: content.description
         }),
         breadcrumbSchema(breadcrumbItems),
-        ...(schemaKind === "service" && visibleFaqs.length >= 2 ? [faqSchema(visibleFaqs, pathname)] : []),
-        ...(schemaKind === "service" ? [serviceSchema(content, pathname)] : [])
+        ...(schemaKind === "service" && visibleFaqs.length >= 2 ? [faqSchema(visibleFaqs, `${pathname}/`)] : []),
+        ...(schemaKind === "service" ? [serviceSchema(content, `${pathname}/`)] : [])
       ]
     : null;
   const schema = schemaNodes
@@ -408,7 +408,7 @@ export function ContentPage({
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <PrimaryLink href={primaryHref ?? "/contact"}>
-                {content.primaryCta ?? "Vraag gratis websiteplan aan"}
+                {content.primaryCta ?? "Plan een gratis demo"}
               </PrimaryLink>
               <SecondaryLink href={secondaryHref}>
                 {content.secondaryCta ?? "Bekijk diensten"}
@@ -657,7 +657,7 @@ export function ContentPage({
               </p>
             </div>
             <div className="grid gap-4">
-              <PrimaryLink href="/contact">Vraag gratis websiteplan aan</PrimaryLink>
+              <PrimaryLink href="/contact">Plan een gratis demo</PrimaryLink>
               <TrustProofRow compact />
             </div>
           </div>
