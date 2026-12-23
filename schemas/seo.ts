@@ -1,5 +1,4 @@
-import type { PageContent } from "@/content/pages";
-import { packages, type OfferPackage } from "@/content/offer";
+import { packages, type Faq, type OfferPackage } from "@/content/offer";
 
 export const siteUrl = "https://magisdata.nl";
 export const siteName = "MagisData";
@@ -255,7 +254,7 @@ export function webPageSchema(page: {
   };
 }
 
-export function faqSchema(faqs: PageContent["faqs"], path: string) {
+export function faqSchema(faqs: Faq[], path: string) {
   return {
     "@type": "FAQPage",
     "@id": `${absoluteUrl(path)}#faq`,
@@ -267,74 +266,6 @@ export function faqSchema(faqs: PageContent["faqs"], path: string) {
         text: faq.answer
       }
     }))
-  };
-}
-
-export function serviceSchema(content: PageContent, path: string) {
-  const cityServiceAreas = new Set(["Leiden", "Voorschoten", "Den Haag", "Rotterdam"]);
-  const areaServed =
-    content.serviceArea && cityServiceAreas.has(content.serviceArea)
-      ? {
-          "@type": "City",
-          name: content.serviceArea
-        }
-      : content.serviceArea ?? "Nederland";
-
-  return {
-    "@type": "Service",
-    "@id": `${absoluteUrl(path)}#service`,
-    name: content.title,
-    description: content.description,
-    serviceType: content.eyebrow,
-    areaServed,
-    provider: {
-      "@id": `${siteUrl}/#organization`
-    },
-    url: absoluteUrl(path)
-  };
-}
-
-
-export function caseStudySchema(caseStudy: {
-  title: string;
-  summary: string;
-  slug: string;
-  image: string;
-  sector: string;
-  focus: string;
-  datePublished: string;
-  dateModified: string;
-}) {
-  const path = `/cases/${caseStudy.slug}/`;
-
-  return {
-    "@type": "Article",
-    "@id": `${absoluteUrl(path)}#case-study`,
-    headline: caseStudy.title,
-    description: caseStudy.summary,
-    image: absoluteUrl(caseStudy.image),
-    datePublished: caseStudy.datePublished,
-    dateModified: caseStudy.dateModified,
-    inLanguage: "nl-NL",
-    articleSection: "Ontwerpportfolio",
-    genre: "Webdesign ontwerp",
-    about: [
-      {
-        "@type": "Thing",
-        name: caseStudy.sector
-      },
-      {
-        "@type": "Thing",
-        name: caseStudy.focus
-      }
-    ],
-    author: {
-      "@id": `${siteUrl}/#founder`
-    },
-    publisher: {
-      "@id": `${siteUrl}/#organization`
-    },
-    mainEntityOfPage: absoluteUrl(path)
   };
 }
 

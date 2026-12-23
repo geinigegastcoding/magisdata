@@ -13,7 +13,8 @@ import { usePathname } from "next/navigation";
 
 export function ConsentManager() {
   const pathname = usePathname();
-  const [choice, setChoice] = useState<ConsentState>("unset");
+  // null = nog niet uitgelezen; zo flitst de melding niet voorbij bij wie al gekozen heeft.
+  const [choice, setChoice] = useState<ConsentState | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
@@ -69,40 +70,28 @@ export function ConsentManager() {
     return null;
   }
 
+  const choose = (state: Exclude<ConsentState, "unset">) => {
+    setConsent(state);
+    setChoice(state);
+    setSettingsOpen(false);
+  };
+
   return (
-    <div aria-label="Cookievoorkeuren" aria-modal="true" className="fixed inset-x-4 bottom-4 z-[80] mx-auto max-w-3xl rounded-2xl border border-line bg-white p-5 shadow-card md:p-6" role="dialog">
-      <h2 className="text-lg font-extrabold text-navy">Cookies en analytics</h2>
-      <p className="mt-2 text-sm leading-6 text-muted">
-        We laden Google Analytics alleen na jouw toestemming. Formulieren werken ook zonder analytics. Lees meer in het{" "}
-        <Link className="focus-ring rounded font-bold text-orange hover:text-orange-dark" href="/privacybeleid/">
-          privacybeleid
+    <section aria-label="Cookievoorkeuren" className="fixed inset-x-3 bottom-3 z-[80] border border-line-strong bg-white p-4 shadow-card sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[25rem] sm:p-5">
+      <h2 className="text-base font-semibold text-navy">Mogen we bezoeken meten?</h2>
+      <p className="mt-1.5 text-sm leading-6 text-muted">
+        Google Analytics laadt alleen als jij dat goed vindt.{" "}
+        <Link className="focus-ring font-semibold text-blue hover:text-orange-dark" href="/privacybeleid/">
+          Privacybeleid
         </Link>
-        .
       </p>
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <button
-          className="focus-ring rounded-xl bg-orange px-5 py-3 text-sm font-bold text-white hover:bg-orange-dark"
-          onClick={() => {
-            setConsent("analytics_granted");
-            setChoice("analytics_granted");
-            setSettingsOpen(false);
-          }}
-          type="button"
-        >
-          Accepteren
-        </button>
-        <button
-          className="focus-ring rounded-xl border border-line bg-white px-5 py-3 text-sm font-bold text-navy hover:border-orange-soft hover:text-orange"
-          onClick={() => {
-            setConsent("denied");
-            setChoice("denied");
-            setSettingsOpen(false);
-          }}
-          type="button"
-        >
-          Weigeren
-        </button>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        {([["denied", "Weigeren"], ["analytics_granted", "Accepteren"]] as const).map(([state, label]) => (
+          <button className="button-secondary focus-ring !min-h-11" key={state} onClick={() => choose(state)} type="button">
+            {label}
+          </button>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }

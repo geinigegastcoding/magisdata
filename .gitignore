@@ -7,3 +7,8 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 Buildtools/
+
+# Tijdelijke uitvoer in de hoofdmap
+/*.log
+/screenshot*.png
+__pycache__/

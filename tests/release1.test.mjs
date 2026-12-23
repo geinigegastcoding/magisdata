@@ -27,7 +27,7 @@ test("legacy webdesign and SEO URLs redirect in one hop, with and without slash"
   [
     "webontwikkeling", "website-onderhoud", "seo-diensten", "geo-optimalisatie", "aeo-optimalisatie", "lokale-seo",
     "seo-bureau-leiden", "online-marketing-bureau", "conversie-optimalisatie", "strategisch-advies", "ai-vindbaarheid",
-    "roi-calculator", "cases", "inzichten"
+    "roi-calculator", "cases", "inzichten", "status"
   ].forEach((slug) => {
     assert.ok(sources.has(`/${slug}`) && sources.has(`/${slug}/`), slug);
     assert.ok(!existsSync(new URL(`../app/${slug}/page.tsx`, import.meta.url)), `${slug} is geen route meer`);
@@ -37,7 +37,8 @@ test("legacy webdesign and SEO URLs redirect in one hop, with and without slash"
 
 test("analytics is gated by consent and has no automatic layout loader", async () => {
   const layout = read("app/layout.tsx");
-  assert.doesNotMatch(layout, /analyticsLoader/);
+  // De tag van Google staat nergens vast in de pagina; analytics-consent.ts laadt hem na toestemming.
+  assert.doesNotMatch(layout, /googletagmanager|GoogleAnalytics|gtag/);
   assert.match(layout, /ConsentManager/);
 
   const analytics = await import("../lib/analytics-consent.ts");
@@ -47,26 +48,14 @@ test("analytics is gated by consent and has no automatic layout loader", async (
   assert.equal(analytics.mayTrack("analytics_granted"), true);
 });
 
-test("status and privacy expose factual user-facing information", () => {
-  assert.ok(existsSync(new URL("../app/status/page.tsx", import.meta.url)));
-  assert.match(read("content/status.ts"), /Beschikbaar voor gesprek/);
-
-  const privacy = read("content/landing-pages.ts");
+test("privacy page describes what really happens", () => {
+  const privacy = read("content/legal.ts");
   assert.match(privacy, /Formspree/);
   assert.match(privacy, /12 maanden/);
   assert.match(privacy, /toestemming/);
 });
 
-test("homepage no longer presents invented customer proof", () => {
-  const homepage = read("components/homepage-sections.tsx");
-  assert.doesNotMatch(homepage, /man-review|Tevreden klant|Vijf sterren/);
-  assert.doesNotMatch(read("content/homepage.ts"), /trustLogos|Meetbaar resultaat/);
-});
-
-test("optimized assets and security headers are shipped", () => {
-  ["case1-1122.webp", "case2-1086.webp", "case3-935.webp", "case4-748.webp", "founder-672.webp"].forEach(
-    (asset) => assert.ok(existsSync(new URL(`../public/assets/${asset}`, import.meta.url)), asset)
-  );
+test("security headers are shipped", () => {
   const headers = read("public/_headers");
   assert.match(headers, /Strict-Transport-Security/);
   assert.match(headers, /Content-Security-Policy/);
@@ -79,11 +68,7 @@ test("source image assets stay out of public while required compatibility images
     .map((fileUrl) => decodeURIComponent(fileUrl.pathname).replace(/^.*\/public\//, "public/"));
 
   assert.deepEqual(nonWebpImages.sort(), [
-    "public/assets/logo-icon.png",
     "public/assets/logo-magisdata.png",
-    "public/assets/logo.png",
-    "public/assets/magisdata-hero.png", // bron voor magisdata-hero.webp en de hero-preview
-    "public/assets/og-image.png",
     "public/assets/og-magisdata.png" // og:image, 1200x630
   ]);
 
@@ -95,18 +80,4 @@ test("source image assets stay out of public while required compatibility images
 test("email contact UI avoids Cloudflare email-protection crawl links", () => {
   assert.doesNotMatch(read("components/site-footer.tsx"), /mailto:/);
   assert.doesNotMatch(read("app/contact/page.tsx"), /mailto:/);
-});
-
-test("top-level landing pages are concrete static routes for export-safe 404s", () => {
-  assert.equal(existsSync(new URL("../app/[slug]/page.tsx", import.meta.url)), false);
-
-  const landingPages = read("content/landing-pages.ts");
-  // Bewust uitgezette pagina's (filter onderaan landing-pages.ts) hebben geen route; die geven 410.
-  const retired = [...(landingPages.match(/\.filter\(p => !\[([^\]]*)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  const slugs = [...landingPages.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]).filter((slug) => !retired.includes(slug));
-  assert.ok(retired.includes("website-voor-loodgieters"), "filterlijst gevonden");
-
-  slugs.forEach((slug) => {
-    assert.ok(existsSync(new URL(`../app/${slug}/page.tsx`, import.meta.url)), `${slug} has static route`);
-  });
 });

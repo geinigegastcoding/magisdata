@@ -80,13 +80,6 @@ export const seoRoutes: SeoRoute[] = [
     description: "Bedankt voor je bericht aan MagisData. We reageren meestal binnen een werkdag.",
     lastModified,
     indexable: false
-  },
-  {
-    path: "/status/",
-    title: "Bereikbaarheid | MagisData",
-    description: "Bekijk de actuele bereikbaarheid van MagisData en neem contact op voor een vrijblijvend eerste gesprek.",
-    lastModified,
-    indexable: false
   }
 ];
 

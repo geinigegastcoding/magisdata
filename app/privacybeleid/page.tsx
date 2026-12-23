@@ -1,7 +1,9 @@
-import { LandingRoutePage, landingRouteMetadata } from "@/components/landing-route-page";
+import { LegalPage } from "@/components/legal-page";
+import { privacyPolicy } from "@/content/legal";
+import { metadataForPath } from "@/content/seo";
 
-export const metadata = landingRouteMetadata("privacybeleid");
+export const metadata = metadataForPath("/privacybeleid/");
 
-export default function Page() {
-  return <LandingRoutePage slug="privacybeleid" />;
+export default function PrivacyPage() {
+  return <LegalPage content={privacyPolicy} other={{ label: "Algemene voorwaarden", href: "/algemene-voorwaarden/" }} path="/privacybeleid/" />;
 }

@@ -7,8 +7,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    magisAnalyticsLoaded?: boolean;
-    magisAnalyticsConfigured?: boolean;
+    [key: `ga-disable-${string}`]: boolean | undefined;
   }
 }
 
@@ -36,13 +35,29 @@ export function readConsent(): ConsentState {
   }
 }
 
+// Google Analytics komt pas van Google binnen nadat iemand toestemming geeft, zoals het privacybeleid belooft.
 function ensureGtag() {
-  window.dataLayer = window.dataLayer ?? [];
-  if (!window.gtag) {
-    window.gtag = function gtag() {
-      window.dataLayer?.push(arguments);
-    };
+  if (window.gtag) {
+    return;
   }
+
+  window.dataLayer = window.dataLayer ?? [];
+  window.gtag = function gtag() {
+    window.dataLayer?.push(arguments);
+  };
+  window.gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied"
+  });
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID);
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.append(script);
 }
 
 export function clearAnalyticsCookies() {
@@ -66,14 +81,9 @@ export function loadAnalytics(consent: ConsentState = readConsent()) {
     return;
   }
 
+  window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
   ensureGtag();
-
-  window.gtag?.("consent", "update", {
-    analytics_storage: "granted",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied"
-  });
+  window.gtag?.("consent", "update", { analytics_storage: "granted" });
 }
 
 export function setConsent(state: Exclude<ConsentState, "unset">) {
@@ -86,16 +96,10 @@ export function setConsent(state: Exclude<ConsentState, "unset">) {
   if (state === "analytics_granted") {
     loadAnalytics(state);
   } else {
-    if (window.gtag) {
-      window.gtag("consent", "update", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied"
-      });
-    }
+    // Ook als de tag eerder op deze pagina is geladen, stuurt hij hierna niets meer.
+    window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+    window.gtag?.("consent", "update", { analytics_storage: "denied" });
     clearAnalyticsCookies();
-    window.magisAnalyticsConfigured = false;
   }
 
   window.dispatchEvent(new CustomEvent("magisdata:consent", { detail: state }));
