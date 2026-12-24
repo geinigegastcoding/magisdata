@@ -269,6 +269,22 @@ export function faqSchema(faqs: Faq[], path: string) {
   };
 }
 
+export function freeToolSchema(tool: { path: string; name: string; description: string }) {
+  return {
+    "@type": "WebApplication",
+    "@id": `${absoluteUrl(tool.path)}#tool`,
+    name: `${tool.name} van MagisData`,
+    description: tool.description,
+    url: absoluteUrl(tool.path),
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Alle moderne browsers",
+    inLanguage: "nl-NL",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    provider: { "@id": `${siteUrl}/#organization` }
+  };
+}
+
 export function collectionPageSchema(page: {
   path: string;
   name: string;

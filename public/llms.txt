@@ -44,6 +44,29 @@ Nederlandse MKB-bedrijven en bureaus van ongeveer 3 tot 40 medewerkers: zakelijk
 - [Over MagisData](https://magisdata.nl/over-ons/): werkwijze en uitgangspunten
 - [Contact](https://magisdata.nl/contact/): vrijblijvende AI-Systeem Demo van 15 minuten aanvragen
 
+## Gratis tools
+
+Werken in de browser, zonder account. Wat iemand invult, wordt niet verstuurd of opgeslagen op een server.
+
+- [Overzicht gratis tools](https://magisdata.nl/gratis-tools/)
+- [Offerte-demo](https://magisdata.nl/gratis-tools/offerte-demo/): zet een klantaanvraag om in een conceptofferte, op basis van vaste regels en eigen tarieven
+- [Opvolg-radar](https://magisdata.nl/gratis-tools/offertes-opvolgen/): sorteert open offertes en schrijft het opvolgbericht
+- [AI-spelregels](https://magisdata.nl/gratis-tools/ai-spelregels/): maakt een document met AI-afspraken voor een team
+
+## Koppelingen per programma
+
+Per programma staat er wat AI kan lezen, wat AI kan klaarzetten en wat niet kan, met bronnen van de softwaremaker. MagisData is onafhankelijk en geen partner van deze softwaremakers.
+
+- [Alle koppelingen](https://magisdata.nl/koppelingen/)
+- [Microsoft 365](https://magisdata.nl/koppelingen/microsoft-365/)
+- [Google Workspace](https://magisdata.nl/koppelingen/google-workspace/)
+- [Moneybird](https://magisdata.nl/koppelingen/moneybird/)
+- [Exact Online](https://magisdata.nl/koppelingen/exact-online/)
+- [e-Boekhouden.nl](https://magisdata.nl/koppelingen/e-boekhouden/)
+- [HubSpot](https://magisdata.nl/koppelingen/hubspot/)
+- [Pipedrive](https://magisdata.nl/koppelingen/pipedrive/)
+- [Teamleader](https://magisdata.nl/koppelingen/teamleader/)
+
 ## Optioneel
 
 - [MagisData Nieuws](https://magisdata.nl/nieuws/): artikelen over AI in gewone taal

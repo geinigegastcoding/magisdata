@@ -5,7 +5,6 @@ const config: Config = {
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./content/**/*.{ts,tsx}",
-    "./Keywoard-pages/**/*.{ts,tsx}",
     "./lib/**/*.{ts,tsx}"
   ],
   theme: {
@@ -30,16 +29,18 @@ const config: Config = {
         "green-soft": "#E7F5F1",
         yellow: "#B17C22",
         "yellow-soft": "#FFF6DF",
-        pink: "#B55279",
+        pink: "#A3446A",
         "pink-soft": "#FBEAF1",
         purple: "#726BDF",
         "purple-soft": "#EFEEFF",
         mist: "#F2F5FF",
         muted: "#5F6880",
-        soft: "#8B93A7",
+        soft: "#687086",
         line: "#DFE4F0",
         "line-strong": "#CBD3E4"
       },
+      // Tekst iets dieper dan vlakken, voor voldoende contrast op lichtblauw.
+      textColor: { blue: "#444CEF", orange: "#444CEF" },
       borderRadius: { "4xl": "2rem", "5xl": "2.5rem" },
       boxShadow: {
         soft: "0 20px 60px rgba(65, 75, 125, 0.1)",

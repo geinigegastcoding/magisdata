@@ -1,15 +1,24 @@
-import Link from "next/link";
-import { ArrowUpRight, Check, Compass, Network, SquareStack } from "lucide-react";
+import { Compass, Network, SquareStack, UserRound } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
+import { ScrollObserver } from "@/components/scroll-observer";
+import { DemoLink, FinalCta, StepList, TileGrid } from "@/components/site-sections";
+import { Orbit } from "@/components/visuals";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
 import { breadcrumbSchema, graphSchema, webPageSchema } from "@/schemas/seo";
 
 export const metadata = metadataForPath("/over-ons/");
 
 const principles = [
-  { icon: Compass, title: "Eerst begrijpen", text: "Eerst je werk, dan pas de techniek." },
-  { icon: Network, title: "Systemen boven losse prompts", text: "Je ziet wat er binnenkomt, wat AI doet en waar jij controleert." },
-  { icon: SquareStack, title: "Zelf kunnen uitbreiden", text: "Je kunt later zelf bronnen en workflows toevoegen." }
+  { icon: Compass, title: "Eerst je werk", text: "Dan pas de techniek." },
+  { icon: Network, title: "Eén systeem", text: "In plaats van tien losse AI-tools." },
+  { icon: UserRound, title: "Eén contactpersoon", text: "Je spreekt met wie het bouwt." },
+  { icon: SquareStack, title: "Van jou", text: "Je kunt later zelf verder bouwen." }
+];
+
+const control = [
+  { title: "Klaargezet", text: "AI maakt het concept." },
+  { title: "Nagekeken", text: "Jij leest en past aan." },
+  { title: "Verstuurd", text: "Pas na jouw akkoord." }
 ];
 
 export default function AboutPage() {
@@ -22,10 +31,40 @@ export default function AboutPage() {
   return (
     <main>
       <JsonLd data={schema} />
-      <section className="bg-blue-soft py-20 md:py-32"><div className="container grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Over MagisData</p><h1 className="mt-5 max-w-4xl text-balance text-[3.4rem] font-medium leading-[0.94] tracking-[-0.08em] text-navy sm:text-[5.5rem]">AI begrijpelijk maken. En bruikbaar.</h1></div><div className="max-w-xl"><p className="text-lg leading-8 text-muted">MagisData is de AI-studio van Daniël Magis uit Voorschoten. We bouwen AI-systemen op de software die MKB-bedrijven al gebruiken.</p><p className="mt-5 text-sm leading-7 text-muted">Je hebt direct contact met de persoon die je systeem bouwt.</p></div></div></section>
-      <section className="py-20 md:py-32"><div className="container"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Waar we in geloven</p><h2 className="mt-4 text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Rust is een voordeel als de techniek complex wordt.</h2></div><div className="mt-14 grid gap-10 border-t border-line-strong pt-8 md:grid-cols-3">{principles.map(({ icon: Icon, ...principle }) => <article className="grid gap-4" key={principle.title}><Icon aria-hidden="true" className="text-blue" size={24} /><h3 className="text-2xl font-medium tracking-[-0.05em] text-navy">{principle.title}</h3><p className="text-sm leading-7 text-muted">{principle.text}</p></article>)}</div></div></section>
-      <section className="border-y border-line bg-blue-soft py-20 md:py-28"><div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Waar je op kunt rekenen</p><h2 className="mt-4 max-w-xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Je houdt de regie.</h2></div><div className="grid gap-4">{["Je weet waarom een systeem iets doet.", "Je ziet waar menselijke controle nodig blijft.", "Je kunt de werkwijze later zelf verder bouwen.", "Je krijgt geen belofte die niet te testen is."].map((item) => <div className="flex items-start gap-3 border-b border-line py-4 text-sm font-semibold text-navy" key={item}><Check aria-hidden="true" className="mt-0.5 shrink-0 text-blue" size={17} />{item}</div>)}</div></div></section>
-      <section className="py-20 md:py-28"><div className="container flex flex-col justify-between gap-8 border-t border-line-strong pt-8 md:flex-row md:items-end"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue">Volgende stap</p><h2 className="mt-4 max-w-2xl text-4xl font-medium leading-none tracking-[-0.07em] text-navy md:text-6xl">Vertel waar je nu nog op vastloopt.</h2></div><Link className="inline-flex shrink-0 items-center gap-2 bg-blue px-5 py-3.5 text-sm font-bold text-white" href="/contact/">Plan een gratis demo <ArrowUpRight aria-hidden="true" size={17} /></Link></div></section>
+      <ScrollObserver />
+      <section className="bg-blue-soft">
+        <div className="container orbit-grid services-hero">
+          <div>
+            <p className="section-kicker">Over MagisData</p>
+            <h1>AI begrijpelijk maken. En bruikbaar.</h1>
+            <p>MagisData is de AI-studio van Daniël Magis uit Voorschoten. We bouwen AI-systemen op de software die MKB-bedrijven al gebruiken.</p>
+            <div className="mt-8"><DemoLink location="over-ons-hero">Maak kennis in 15 minuten</DemoLink></div>
+          </div>
+          <Orbit variant="software" />
+        </div>
+      </section>
+
+      <section className="ai-section tiles-section">
+        <div className="container">
+          <div className="section-heading">
+            <p className="section-kicker">Zo werken we</p>
+            <h2>Rust in plaats van nog meer tools.</h2>
+          </div>
+          <TileGrid items={principles} />
+        </div>
+      </section>
+
+      <section className="ai-section steps-section">
+        <div className="container">
+          <div className="section-heading is-centered">
+            <p className="section-kicker">Jij houdt de regie</p>
+            <h2>Niets gaat de deur uit zonder jou.</h2>
+          </div>
+          <StepList items={control} />
+        </div>
+      </section>
+
+      <FinalCta location="over-ons-slot" title="Vertel waar je nu nog op vastloopt." />
     </main>
   );
 }

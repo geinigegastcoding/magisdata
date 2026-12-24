@@ -38,9 +38,23 @@ export function ArticleMeta({ article, showDate = true }: { article: NewsArticle
 }
 
 export function ArticleImage({ article, sizes, priority = false }: { article: NewsArticle; sizes: string; priority?: boolean }) {
-  const category = getCategory(article.category);
   if (!article.image) {
-    return <div aria-hidden="true" className={`aspect-[16/9] w-full ${category ? toneClass[category.tone] : "bg-mist"}`} />;
+    // Elk artikel krijgt een eigen stand van de cirkelbanen, afgeleid van de slug.
+    const seed = [...article.slug].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
+    const dots = [22, 36, 50].map((radius, index) => {
+      const angle = (seed * (index + 3)) % 360 * (Math.PI / 180);
+      return { radius, x: (80 + radius * Math.cos(angle)).toFixed(1), y: (45 + radius * Math.sin(angle)).toFixed(1) };
+    });
+    return (
+      <div aria-hidden="true" className="news-orbit">
+        <svg viewBox="0 0 160 90">
+          {[...dots.map((dot) => dot.radius), 68].map((radius) => <circle cx="80" cy="45" key={radius} r={radius} />)}
+          {dots.map((dot, index) => <circle className="is-dot" cx={dot.x} cy={dot.y} key={dot.radius} r={2.4 - index * 0.5} />)}
+          <rect height="18" width="18" x="71" y="36" />
+          <text x="80" y="48.3">M</text>
+        </svg>
+      </div>
+    );
   }
   return (
     <div className="relative aspect-[16/9] w-full overflow-hidden bg-mist">
@@ -49,18 +63,18 @@ export function ArticleImage({ article, sizes, priority = false }: { article: Ne
   );
 }
 
-export function ArticleCard({ article }: { article: NewsArticle }) {
+export function ArticleCard({ article, heading: Heading = "h3" }: { article: NewsArticle; heading?: "h2" | "h3" }) {
   return (
     <article className="border-b border-line pb-6 last:border-b-0 last:pb-0">
-      <Link className="group block" href={`/nieuws/${article.slug}/`}>
+      <Link aria-hidden="true" className="group block" tabIndex={-1} href={`/nieuws/${article.slug}/`}>
         <ArticleImage article={article} sizes="(min-width: 1024px) 25vw, 100vw" />
       </Link>
       <div className="mt-4">
         <ArticleMeta article={article} showDate={false} />
       </div>
-      <h3 className="mt-2 text-xl font-semibold leading-snug tracking-[-0.03em]">
+      <Heading className="mt-2 text-xl font-semibold leading-snug tracking-[-0.03em]">
         <Link className="hover:text-blue" href={`/nieuws/${article.slug}/`}>{article.title}</Link>
-      </h3>
+      </Heading>
       <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{article.summary}</p>
     </article>
   );

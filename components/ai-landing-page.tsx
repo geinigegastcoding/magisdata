@@ -73,7 +73,7 @@ export function AiLandingRoute({ slug }: { slug: string }) {
           <p>{page.lede}</p>
           <div className="center-hero-actions">
             <DemoLink location={`${page.slug}-hero`}>Gratis demo van 15 minuten</DemoLink>
-            <Link className="text-link" href="/diensten/#prijzen">
+            <Link className="button-secondary focus-ring" href="/diensten/#prijzen">
               Bekijk de prijzen <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </div>
@@ -152,6 +152,9 @@ export function AiLandingRoute({ slug }: { slug: string }) {
       <FaqSection faqs={page.faqs} title={page.faqTitle} />
       <div className="bg-white">
         <nav aria-label="Lees ook" className="container section-links is-row">
+          <Link className="text-link" href={page.tryLink.href}>
+            {page.tryLink.label} <ArrowRight aria-hidden="true" size={17} />
+          </Link>
           {aiLandingPages.filter((item) => item.slug !== page.slug).map((item) => (
             <Link className="text-link" href={`/${item.slug}/`} key={item.slug}>
               {item.navLabel} <ArrowRight aria-hidden="true" size={17} />

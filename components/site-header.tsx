@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { MobileMenu } from "@/components/mobile-menu";
 
 const navigation = [
   { label: "AI-systemen", href: "/diensten/" },
   { label: "Offerte-assistent", href: "/ai-offerte-assistent/" },
-  { label: "Koppelingen", href: "/ai-koppelen-aan-bedrijfssoftware/" },
+  { label: "Koppelingen", href: "/koppelingen/" },
+  { label: "Gratis tools", href: "/gratis-tools/" },
   { label: "Over ons", href: "/over-ons/" },
   { label: "Kennis", href: "/nieuws/" }
 ];
@@ -18,7 +20,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-8 lg:flex">
           {navigation.map((item) => (
-            <Link className="focus-ring rounded-sm px-1 py-2 text-sm font-semibold text-muted transition hover:text-blue" href={item.href} key={item.href}>
+            <Link className="focus-ring px-1 py-2 text-sm font-semibold text-muted transition hover:text-blue" href={item.href} key={item.href}>
               {item.label}
             </Link>
           ))}
@@ -30,7 +32,7 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        <details className="relative lg:hidden">
+        <MobileMenu>
           <summary className="focus-ring grid h-11 w-11 cursor-pointer list-none place-items-center border border-line bg-white text-navy [&::-webkit-details-marker]:hidden">
             <span className="sr-only">Navigatie openen</span>
             <Menu aria-hidden="true" className="h-5 w-5" />
@@ -47,7 +49,7 @@ export function SiteHeader() {
               </Link>
             </div>
           </div>
-        </details>
+        </MobileMenu>
       </nav>
     </header>
   );

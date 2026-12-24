@@ -41,7 +41,7 @@ export default async function NewsCategoryPage({ params }: PageProps) {
         <h1 className="border-b-2 border-navy pb-2 text-3xl font-semibold tracking-[-0.03em]">{category.label}</h1>
         <div className="mt-6 grid gap-8 md:grid-cols-3">
           {articles.map((article) => (
-            <ArticleCard article={article} key={article.slug} />
+            <ArticleCard article={article} heading="h2" key={article.slug} />
           ))}
         </div>
         <p className="mt-12 text-sm text-muted">

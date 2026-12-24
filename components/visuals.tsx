@@ -1,12 +1,16 @@
 import {
+  Cable,
   CalendarDays,
   Check,
+  Clock3,
   FileText,
   FolderOpen,
   KanbanSquare,
   Mail,
   Mic,
+  Radar,
   ReceiptText,
+  ScrollText,
   Send,
   Table2,
   Users,
@@ -36,6 +40,16 @@ const orbits = {
       { label: "Opvolging", icon: Send },
       { label: "Dossiers", icon: FolderOpen },
       { label: "Administratie", icon: ReceiptText }
+    ]
+  },
+  tools: {
+    label: "Vijf gratis tools: offerte-demo, opvolg-radar, AI-spelregels, koppelingen en tijdsbesparing",
+    items: [
+      { label: "Offerte", icon: FileText },
+      { label: "Opvolgen", icon: Radar },
+      { label: "Spelregels", icon: ScrollText },
+      { label: "Koppelen", icon: Cable },
+      { label: "Rekenen", icon: Clock3 }
     ]
   }
 } satisfies Record<string, { label: string; items: { label: string; icon: LucideIcon }[] }>;

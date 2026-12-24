@@ -9,6 +9,13 @@ const solutionLinks = [
   { label: "AI-automatisering voor het MKB", href: "/ai-automatisering-mkb/" }
 ];
 
+const toolLinks = [
+  { label: "Offerte-demo", href: "/gratis-tools/offerte-demo/" },
+  { label: "Opvolg-radar", href: "/gratis-tools/offertes-opvolgen/" },
+  { label: "AI-spelregels", href: "/gratis-tools/ai-spelregels/" },
+  { label: "Koppelingen", href: "/koppelingen/" }
+];
+
 const companyLinks = [
   { label: "Over ons", href: "/over-ons/" },
   { label: "MagisData Nieuws", href: "/nieuws/" },
@@ -20,25 +27,26 @@ const companyLinks = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-white">
-      <div className="container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.8fr_0.9fr] md:py-16">
+      <div className="container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.7fr_0.8fr_0.9fr] md:py-16">
         <div>
           <Logo />
           <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
             MagisData bouwt één AI-systeem op de software die je bedrijf al gebruikt, voor offertes, aanvragen, opvolging en administratie.
           </p>
-          <Link className="focus-ring mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue hover:text-orange-dark" href="/contact/">
+          <Link className="focus-ring mt-5 inline-flex items-center gap-2 py-1.5 text-sm font-bold text-blue hover:text-orange-dark" href="/contact/">
             Plan een gratis demo <ArrowUpRight aria-hidden="true" size={15} />
           </Link>
         </div>
 
         {[
           { title: "AI-systemen", links: solutionLinks },
+          { title: "Gratis tools", links: toolLinks },
           { title: "MagisData", links: companyLinks }
         ].map((group) => (
           <div key={group.title}>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue">{group.title}</p>
-            <nav aria-label={`Footer: ${group.title}`} className="mt-4 grid gap-2 text-sm text-muted">
-              {group.links.map((link) => <Link className="focus-ring w-fit hover:text-blue" href={link.href} key={link.href}>{link.label}</Link>)}
+            <nav aria-label={`Footer: ${group.title}`} className="mt-3 grid text-sm text-muted">
+              {group.links.map((link) => <Link className="focus-ring w-fit py-1.5 hover:text-blue" href={link.href} key={link.href}>{link.label}</Link>)}
             </nav>
           </div>
         ))}
@@ -54,7 +62,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="border-t border-line py-5 text-center text-xs text-soft">© 2026 MagisData. Alle rechten voorbehouden.</div>
+      <div className="border-t border-line py-5 text-center text-xs text-soft">© {new Date().getFullYear()} MagisData. Alle rechten voorbehouden.</div>
     </footer>
   );
 }

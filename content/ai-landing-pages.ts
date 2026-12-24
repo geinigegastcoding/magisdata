@@ -17,6 +17,7 @@ export type AiLandingPage = {
   faqTitle: string;
   faqs: Faq[];
   ctaTitle: string;
+  tryLink: { label: string; href: string };
 };
 
 export type TileIcon = "mail" | "users" | "receipt" | "table" | "file" | "send" | "folder" | "gauge";
@@ -86,7 +87,8 @@ export const aiLandingPages: AiLandingPage[] = [
           "Een AI-Systeem Implementatie begint vanaf €1.495 excl. btw. Daarin zitten een koppeling aan 2–3 bestaande kernsystemen en een eerste workflow, met oplevering binnen 5–10 werkdagen. Meer systemen en workflows vallen onder de volledige uitrol vanaf €2.495 excl. btw."
       }
     ],
-    ctaTitle: "Is jouw software te koppelen?"
+    ctaTitle: "Is jouw software te koppelen?",
+    tryLink: { label: "Kies je eigen software", href: "/koppelingen/" }
   },
   {
     slug: "ai-offerte-assistent",
@@ -153,7 +155,8 @@ export const aiLandingPages: AiLandingPage[] = [
           "De assistent is te bouwen als eerste workflow binnen de AI-Systeem Implementatie, vanaf €1.495 excl. btw. Dat is inclusief de koppeling aan 2–3 bestaande kernsystemen."
       }
     ],
-    ctaTitle: "Zien hoe jouw offerte eruitziet?"
+    ctaTitle: "Zien hoe jouw offerte eruitziet?",
+    tryLink: { label: "Probeer de offerte-demo", href: "/gratis-tools/offerte-demo/" }
   },
   {
     slug: "ai-automatisering-mkb",
@@ -220,7 +223,8 @@ export const aiLandingPages: AiLandingPage[] = [
           "Artikel 4 vraagt organisaties die AI gebruiken om maatregelen te nemen die de AI-geletterdheid van medewerkers ondersteunen. Een AI-spelregelsdocument en uitleg aan het team zijn daarvoor een praktische basis. Voor toepassingen met een hoger risico gelden meer regels. Vraag in dat geval juridisch advies."
       }
     ],
-    ctaTitle: "Welk werk kost jouw team de meeste tijd?"
+    ctaTitle: "Welk werk kost jouw team de meeste tijd?",
+    tryLink: { label: "Bekijk de gratis tools", href: "/gratis-tools/" }
   }
 ];
 

@@ -1,0 +1,220 @@
+// Regels achter de offerte-demo. Alles draait in de browser van de bezoeker: geen AI-model, geen server.
+
+export type PriceItem = { id: string; name: string; unit: string; price: number; keywords: string[]; always?: boolean };
+export type QuoteLine = { item: PriceItem; quantity: number; assumed: boolean; total: number; start: number };
+export type Mark = { start: number; end: number; kind: "item" | "customer" | "deadline" };
+export type Quote = {
+  customer: string | null;
+  deadline: string | null;
+  lines: QuoteLine[];
+  subtotal: number;
+  questions: string[];
+  marks: Mark[];
+};
+
+const numberWords: Record<string, number> = {
+  een: 1, één: 1, twee: 2, drie: 3, vier: 4, vijf: 5, zes: 6, zeven: 7, acht: 8, negen: 9, tien: 10,
+  elf: 11, twaalf: 12, dertien: 13, veertien: 14, vijftien: 15, twintig: 20, dertig: 30, veertig: 40, vijftig: 50
+};
+// "een groepenkast" en "de keuken" noemen geen aantal; alleen "één" doet dat wel.
+const articles = new Set(["een"]);
+const units = new Set(["m2", "m²", "m", "meter", "vierkante", "uur", "uren", "stuks", "stuk", "x", "dagen", "dag"]);
+const months = "januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december";
+const deadlinePattern = new RegExp(
+  `(?:v[oó]{2}r|uiterlijk|vanaf|rond|begin|eind|half)\\s+(?:(?:begin|eind|half)\\s+)?(?:\\d{1,2}\\s+)?(?:${months})(?:\\s+20\\d\\d)?` +
+    "|(?:begin|eind|in de loop van)?\\s*(?:volgende|komende|deze)\\s+(?:week|maand)|zo snel mogelijk|z\\.?s\\.?m\\.?|met spoed",
+  "i"
+);
+const titles = "familie|fam\\.?|mevrouw|mevr\\.?|mw\\.?|meneer|dhr\\.?|de heer|bakkerij|garage|praktijk|restaurant|hotel|stichting|firma|bureau|advocatenkantoor";
+const nameTail = "(?:(?:van|de|der|den|het|ten|ter|'t|&|en)\\s+)*[A-ZÀ-Ý][\\p{L}'&.-]*(?:\\s+(?:(?:van|de|der|den|&)\\s+)*[A-ZÀ-Ý][\\p{L}'&-]*)*";
+const customerPattern = new RegExp(`\\b(?:[Bb]ij|[Vv]oor|[Vv]an|[Nn]amens|[Mm]et|[Kk]lant:?)\\s+((?:(?:${titles})\\s+)?${nameTail})`, "u");
+const signaturePattern = new RegExp(`(?:groet(?:en|jes)?|gr\\.|mvg)[,.!\\s]+(${nameTail})`, "iu");
+
+type Token = { text: string; start: number; end: number };
+
+function tokenize(text: string): Token[] {
+  return [...text.matchAll(/\d+(?:[.,]\d+)?|[\p{L}²'-]+\d?/gu)].map((match) => ({
+    text: match[0].toLowerCase(),
+    start: match.index,
+    end: match.index + match[0].length
+  }));
+}
+
+function toNumber(token: string): number | null {
+  if (/^\d/.test(token)) {
+    // 1.200 is een duizendtal, 2,5 en 2.5 zijn decimalen.
+    const value = Number(/^\d{1,3}\.\d{3}$/.test(token) ? token.replace(".", "") : token.replace(",", "."));
+    return Number.isFinite(value) ? value : null;
+  }
+  return articles.has(token) ? null : (numberWords[token] ?? null);
+}
+
+// Zoekwoorden uit een zelf ingevulde regel: "Stopcontact plaatsen" -> "stopcontact".
+const stopWords = new Set(["plaatsen", "vervangen", "maken", "leveren", "inclusief", "incl", "excl", "per", "van", "voor", "met", "het", "een", "aanleggen", "nieuw", "nieuwe", "extra"]);
+export function keywordsFor(name: string): string[] {
+  const words = tokenize(name).map((token) => token.text).filter((word) => word.length > 3 && !stopWords.has(word));
+  return words.length ? words.slice(0, 1) : [];
+}
+
+// Brengt enkelvoud en meervoud op dezelfde vorm: laadpaal/laadpalen, muur/muren, doos/dozen.
+function stem(word: string) {
+  const base = word.toLowerCase().replace(/'s$/, "").replace(/(aa|ee|oo|uu)/g, (pair) => pair[0]);
+  const singular = base.length > 4 ? base.replace(/(?:en|s)$/, "").replace(/e$/, "") : base;
+  return singular.replace(/([bdfgklmnprst])\1$/, "$1").replace(/v$/, "f").replace(/[sz]$/, "");
+}
+
+// Het hoofdwoord staat in een samenstelling achteraan: "buitenkozijnen" hoort bij "kozijn", "postcode" niet bij "post".
+function matches(word: string, keyword: string) {
+  const end = stem(keyword);
+  return end.length < 3 ? stem(word) === end : stem(word).endsWith(end);
+}
+
+export function buildQuote(text: string, priceList: PriceItem[]): Quote {
+  const tokens = tokenize(text);
+  const claimed = new Set<number>();
+  const lines: QuoteLine[] = [];
+  const marks: Mark[] = [];
+
+  const customerMatch = text.match(customerPattern) ?? text.match(signaturePattern);
+  const customer = customerMatch?.[1].replace(/[.,]+$/, "").trim() ?? null;
+  if (customerMatch && customer) {
+    const start = text.indexOf(customer, customerMatch.index);
+    marks.push({ start, end: start + customer.length, kind: "customer" });
+  }
+
+  const deadlineMatch = text.match(deadlinePattern);
+  const deadline = deadlineMatch?.[0].trim() ?? null;
+  if (deadlineMatch && deadline) {
+    const start = text.indexOf(deadline, deadlineMatch.index);
+    marks.push({ start, end: start + deadline.length, kind: "deadline" });
+  }
+  const taken = (token: Token) => marks.some((mark) => mark.kind !== "item" && token.start < mark.end && token.end > mark.start);
+
+  // Een getal hoort bij het dichtstbijzijnde woord erna, binnen hetzelfde zinsdeel.
+  const quantityBefore = (index: number) => {
+    for (let i = index - 1; i >= Math.max(0, index - 4); i -= 1) {
+      if (/[,.;:\n]/.test(text.slice(tokens[i].end, tokens[i + 1].start)) || claimed.has(i) || taken(tokens[i])) return null;
+      const value = toNumber(tokens[i].text);
+      if (value !== null) return { value, index: i };
+    }
+    return null;
+  };
+  // Of erna, als er een eenheid achter staat: "schilderwerk, 40 m2" of "workshop van 2 dagen".
+  const quantityAfter = (index: number) => {
+    for (let i = index + 1; i <= Math.min(tokens.length - 2, index + 3); i += 1) {
+      const value = toNumber(tokens[i].text);
+      if (value !== null) return units.has(tokens[i + 1].text) && !claimed.has(i) && !taken(tokens[i]) ? { value, index: i } : null;
+    }
+    return null;
+  };
+
+  priceList.forEach((item) => {
+    const index = tokens.findIndex((token, i) => !claimed.has(i) && !taken(token) && item.keywords.some((keyword) => matches(token.text, keyword)));
+    if (index === -1) return;
+    const found = quantityBefore(index) ?? quantityAfter(index);
+    claimed.add(index);
+    if (found) claimed.add(found.index);
+    const quantity = found?.value ?? 1;
+    const start = found ? Math.min(tokens[found.index].start, tokens[index].start) : tokens[index].start;
+    const end = found ? Math.max(tokens[found.index].end, tokens[index].end) : tokens[index].end;
+    marks.push({ start, end, kind: "item" });
+    lines.push({ item, quantity, assumed: !found && !item.always, total: Math.round(quantity * item.price * 100) / 100, start });
+  });
+
+  lines.sort((a, b) => a.start - b.start);
+
+  if (lines.length) {
+    priceList.filter((item) => item.always && !lines.some((line) => line.item.id === item.id))
+      .forEach((item) => lines.push({ item, quantity: 1, assumed: false, total: item.price, start: text.length }));
+  }
+
+  const questions: string[] = [];
+  // Een los getal met een onbekend woord erachter: daar bestaat geen tarief voor. Niet gokken, maar melden.
+  tokens.forEach((token, i) => {
+    const next = tokens[i + 1];
+    if (claimed.has(i) || !next || claimed.has(i + 1) || taken(token) || taken(next)) return;
+    const value = toNumber(token.text);
+    if (value === null || value > 9999 || toNumber(next.text) !== null) return;
+    if (/[,.;:\n]/.test(text.slice(token.end, next.start))) return;
+    const isUnit = units.has(next.text);
+    const last = isUnit && tokens[i + 2] && !claimed.has(i + 2) && !/[,.;:\n]/.test(text.slice(next.end, tokens[i + 2].start)) ? tokens[i + 2] : next;
+    if (!isUnit && next.text.length < 4) return;
+    if (new RegExp(`^(?:${months}|weken|maanden|jaar|procent)$`).test(next.text)) return;
+    questions.push(`Geen tarief gevonden voor “${text.slice(token.start, last.end)}”.`);
+  });
+  lines.filter((line) => line.assumed).forEach((line) => questions.push(`Aantal niet genoemd bij “${line.item.name}”. Nu 1 ingevuld.`));
+  if (!customer) questions.push("Voor welke klant is deze offerte?");
+  if (!deadline) questions.push("Wanneer moet het werk klaar zijn?");
+  if (!/\b\d{4}\s?[A-Z]{2}\b/.test(text) && !/\b(?:straat|laan|weg|plein|kade|gracht)\b|(?:straat|laan|weg|plein|kade|gracht)\s+\d/i.test(text)) {
+    questions.push("Wat is het adres van de klant?");
+  }
+
+  return {
+    customer,
+    deadline,
+    lines,
+    subtotal: Math.round(lines.reduce((sum, line) => sum + line.total, 0) * 100) / 100,
+    questions,
+    marks: marks.sort((a, b) => a.start - b.start)
+  };
+}
+
+export type Preset = { id: string; label: string; company: string; request: string; items: PriceItem[] };
+
+const item = (id: string, name: string, unit: string, price: number, keywords: string[], always?: boolean): PriceItem => ({ id, name, unit, price, keywords, always });
+
+// Voorbeeldtarieven zijn verzonnen en dienen alleen om de demo te laten zien.
+export const presets: Preset[] = [
+  {
+    id: "installatie",
+    label: "Installateur",
+    company: "Jouw installatiebedrijf",
+    request: "Groepenkast vervangen bij mevrouw De Vries, en zes stopcontacten erbij. Ze wil ook 2 laadpalen. Graag voor eind januari.",
+    items: [
+      item("groepenkast", "Groepenkast vervangen", "stuk", 780, ["groepenkast", "meterkast"]),
+      item("stopcontact", "Stopcontact plaatsen", "stuk", 70, ["stopcontact", "wandcontactdoos"]),
+      item("lichtpunt", "Lichtpunt aanleggen", "stuk", 95, ["lichtpunt", "lamp", "spot"]),
+      item("schakelaar", "Schakelaar vervangen", "stuk", 45, ["schakelaar"]),
+      item("voorrijden", "Voorrijkosten", "keer", 45, ["voorrijkosten", "voorrijden"], true)
+    ]
+  },
+  {
+    id: "schilder",
+    label: "Schilder",
+    company: "Jouw schildersbedrijf",
+    request: "Bij familie Jansen 8 kozijnen schilderen en 45 m2 muur sauzen. De voordeur ook graag. Liefst volgende maand.",
+    items: [
+      item("kozijn", "Kozijn schilderen", "stuk", 145, ["kozijn"]),
+      item("muur", "Muur sauzen", "m²", 14, ["muur", "muren", "wand", "sauzen"]),
+      item("plafond", "Plafond sauzen", "m²", 16, ["plafond"]),
+      item("deur", "Deur lakken", "stuk", 165, ["deur"]),
+      item("opstart", "Afdekken en opruimen", "keer", 120, ["afdekken"], true)
+    ]
+  },
+  {
+    id: "bureau",
+    label: "Bureau",
+    company: "Jouw bureau",
+    request: "Gesproken met Studio Noordzij: ze willen 3 campagnes, 12 posts per maand en een landingspagina. Start begin maart.",
+    items: [
+      item("campagne", "Campagne opzetten", "stuk", 950, ["campagne"]),
+      item("post", "Socialpost maken", "stuk", 65, ["post", "bericht"]),
+      item("landing", "Landingspagina", "stuk", 1250, ["landingspagina"]),
+      item("rapport", "Maandrapport", "stuk", 225, ["rapport"]),
+      item("overleg", "Kick-off en afstemming", "keer", 180, ["kick-off", "kickoff"], true)
+    ]
+  },
+  {
+    id: "advies",
+    label: "Adviseur",
+    company: "Jouw adviesbureau",
+    request: "Voor Hotel Waterland een analyse van de inkoop, vier interviews en een workshop van 2 dagen. Uiterlijk 15 april.",
+    items: [
+      item("analyse", "Analyse", "stuk", 1450, ["analyse", "onderzoek"]),
+      item("interview", "Interview met verslag", "stuk", 210, ["interview"]),
+      item("workshop", "Workshop", "dag", 1100, ["workshop", "training"]),
+      item("rapport", "Adviesrapport", "stuk", 1650, ["rapport", "adviesrapport"]),
+      item("project", "Projectcoördinatie", "keer", 350, ["coördinatie"], true)
+    ]
+  }
+];

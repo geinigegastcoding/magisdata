@@ -25,7 +25,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                   {item.name}
                 </span>
               ) : (
-                <Link className="focus-ring rounded-full hover:text-orange" href={item.path}>
+                <Link className="focus-ring py-1 hover:text-blue" href={item.path}>
                   {item.name}
                 </Link>
               )}

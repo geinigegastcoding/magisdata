@@ -4,6 +4,7 @@ import { ArrowRight, FileText, FolderOpen, Gauge, Send } from "lucide-react";
 import { AiCalculator } from "@/components/ai-calculator";
 import { ScrollObserver } from "@/components/scroll-observer";
 import { DemoLink, FaqSection, FinalCta, PricingSection, StepList, TileGrid } from "@/components/site-sections";
+import { ToolTiles } from "@/components/tools/tool-tiles";
 import { OfferDemo, Orbit } from "@/components/visuals";
 import { getPackage, homepageFaqs } from "@/content/offer";
 
@@ -43,7 +44,7 @@ export function AiHomepage() {
           </p>
           <div className="center-hero-actions">
             <DemoLink location="hero">Gratis demo van 15 minuten</DemoLink>
-            <a className="text-link" href="#rekenen">
+            <a className="button-secondary focus-ring" href="#rekenen">
               Bereken je tijdsbesparing <ArrowRight aria-hidden="true" size={17} />
             </a>
           </div>
@@ -65,6 +66,9 @@ export function AiHomepage() {
           </div>
           <OfferDemo />
           <p className="section-more">
+            <Link className="button-primary focus-ring" data-track-cta="home-offerte-demo" href="/gratis-tools/offerte-demo/">
+              Probeer het met je eigen aanvraag <ArrowRight aria-hidden="true" size={17} />
+            </Link>
             <Link className="text-link" href="/ai-offerte-assistent/">
               Zo werkt de assistent <ArrowRight aria-hidden="true" size={17} />
             </Link>
@@ -79,8 +83,8 @@ export function AiHomepage() {
             <p className="section-kicker">Wat we bouwen</p>
             <h2>Je eigen software. Nu met AI erin.</h2>
             <p>AI bereidt het werk voor in de programma’s die je al kent. Jij houdt het laatste woord.</p>
-            <Link className="text-link" href="/ai-koppelen-aan-bedrijfssoftware/">
-              Bekijk wat je kunt koppelen <ArrowRight aria-hidden="true" size={17} />
+            <Link className="text-link" href="/koppelingen/">
+              Kies je eigen software <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </div>
         </div>
@@ -89,6 +93,9 @@ export function AiHomepage() {
           <p className="section-more">
             <Link className="text-link" href="/ai-automatisering-mkb/">
               AI-automatisering voor het MKB <ArrowRight aria-hidden="true" size={17} />
+            </Link>
+            <Link className="text-link" href="/ai-koppelen-aan-bedrijfssoftware/">
+              Zo werkt AI koppelen <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </p>
         </div>
@@ -101,6 +108,16 @@ export function AiHomepage() {
       </section>
 
       <PricingSection />
+
+      <section className="ai-section tools-section" id="gratis-tools">
+        <div className="container">
+          <div className="section-heading">
+            <p className="section-kicker">Gratis tools</p>
+            <h2>Probeer het eerst zelf.</h2>
+          </div>
+          <ToolTiles compact />
+        </div>
+      </section>
 
       <section className="ai-section steps-section" id="werkwijze">
         <div className="container">

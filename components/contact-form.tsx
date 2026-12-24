@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics-consent";
+import { takePrefill } from "@/lib/prefill";
 
 type SubmissionState = "idle" | "submitting" | "success" | "error";
 
@@ -23,6 +24,15 @@ type Interest = keyof typeof interests;
 export function ContactForm() {
   const [state, setState] = useState<SubmissionState>("idle");
   const [interest, setInterest] = useState<Interest>("demo");
+  const softwareRef = useRef<HTMLInputElement>(null);
+  const questionRef = useRef<HTMLTextAreaElement>(null);
+
+  // Resultaat van een gratis tool, als de bezoeker dat zelf heeft meegenomen.
+  useEffect(() => {
+    const prefill = takePrefill();
+    if (prefill?.software && softwareRef.current) softwareRef.current.value = prefill.software;
+    if (prefill?.question && questionRef.current) questionRef.current.value = prefill.question;
+  }, []);
 
   useEffect(() => {
     const applyHash = () => {
@@ -105,11 +115,11 @@ export function ContactForm() {
       </div>
       <label className={labelClass} htmlFor="contact-software">
         <span>Welke software gebruik je nu? <span className="font-medium text-muted">(optioneel)</span></span>
-        <input className={fieldClass} id="contact-software" name="software" placeholder="Bijv. Outlook, Moneybird, HubSpot, Excel" type="text" />
+        <input className={fieldClass} id="contact-software" name="software" ref={softwareRef} placeholder="Bijv. Outlook, Moneybird, HubSpot, Excel" type="text" />
       </label>
       <label className={labelClass} htmlFor="contact-question">
         Welk werk komt elke week terug?
-        <textarea className={`${fieldClass} min-h-32`} id="contact-question" name="vraag" placeholder="Bijv. zo’n 10 offertes per week, uitgetypt vanuit notities" required />
+        <textarea className={`${fieldClass} min-h-32`} id="contact-question" name="vraag" ref={questionRef} placeholder="Bijv. zo’n 10 offertes per week, uitgetypt vanuit notities" required />
       </label>
       {state === "error" ? (
         <p aria-live="assertive" className="border border-line-strong bg-peach px-4 py-3 text-sm font-semibold text-navy" role="alert">

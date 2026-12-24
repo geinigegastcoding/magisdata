@@ -45,13 +45,13 @@ export default function NewsFrontPage() {
             {side.length > 0 && (
               <div className="order-2 grid content-start gap-6 lg:order-1 lg:border-r lg:border-line lg:pr-8">
                 {side.map((article) => (
-                  <ArticleCard article={article} key={article.slug} />
+                  <ArticleCard article={article} heading="h2" key={article.slug} />
                 ))}
               </div>
             )}
 
             <article className="order-1 lg:order-2">
-              <Link href={`/nieuws/${lead.slug}/`}>
+              <Link aria-hidden="true" href={`/nieuws/${lead.slug}/`} tabIndex={-1}>
                 <ArticleImage article={lead} priority sizes="(min-width: 1024px) 50vw, 100vw" />
               </Link>
               <div className="mt-5">

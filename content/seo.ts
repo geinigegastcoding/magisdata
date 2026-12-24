@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { aiLandingPages } from "@/content/ai-landing-pages";
+import { integrationPages, integrationPath } from "@/content/integrations";
+import { toolPath, tools } from "@/content/tools";
 import { absoluteUrl, defaultImage, lastModified, siteName } from "@/schemas/seo";
 
 export type SeoRoute = {
@@ -48,6 +50,27 @@ export const seoRoutes: SeoRoute[] = [
     ...landingSeo[page.slug],
     lastModified
   })),
+  {
+    path: "/koppelingen/",
+    title: "AI koppelen aan Outlook, Moneybird, HubSpot en meer",
+    description:
+      "Kies de programma's die je gebruikt en zie direct welke AI-workflows mogelijk worden. Van Outlook en Exact Online tot HubSpot, Pipedrive en Teamleader.",
+    lastModified
+  },
+  ...integrationPages.map((item) => ({
+    path: integrationPath(item.id),
+    title: item.page.seoTitle,
+    description: item.page.seoDescription,
+    lastModified
+  })),
+  {
+    path: "/gratis-tools/",
+    title: "Gratis AI-tools voor het MKB, zonder account | MagisData",
+    description:
+      "Probeer direct een offerte-demo, een radar voor open offertes en een generator voor AI-spelregels. Gratis, zonder account en alles blijft in je eigen browser.",
+    lastModified
+  },
+  ...tools.map((tool) => ({ path: toolPath(tool.slug), title: tool.seoTitle, description: tool.seoDescription, lastModified })),
   {
     path: "/over-ons/",
     title: "Over MagisData: AI-systemen die in je werk passen",
