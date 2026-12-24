@@ -3,6 +3,7 @@
 Gebruik (vanuit de hoofdmap van de repo):
   video/.venv/Scripts/python video/film.py still 5.2 12.7        losse beelden in video/work/
   video/.venv/Scripts/python video/film.py sheet 0 28 0.5        overzicht
+  FORMAAT=staand ervoor geeft de staande versie (1080x1920).
   video/.venv/Scripts/python video/film.py render beeld 0 1710   beeld zonder geluid (geluid: zie score.py)
 
 Regel van de film: alles draait om de blauwe M en zijn cirkelbaan. Wat erin gaat, komt er klaar uit.
@@ -22,7 +23,8 @@ import skia as sk
 import lettering as lt
 import stage as st
 
-W, H, FPS = 1920, 1080, 60
+TALL = os.environ.get("FORMAAT") == "staand"  # 1080x1920 voor telefoon en social, zelfde timing en geluid
+W, H, FPS = (1080, 1920, 60) if TALL else (1920, 1080, 60)
 SECONDS = 28.5
 BEAT = 60 / 123
 FONT = str(HERE / "fonts/Inter.ttf")
@@ -84,7 +86,7 @@ def width(value, size, weight=500, track=-0.045):
     return line(value, weight, track).width(size)
 
 
-def headline(c, value, t, start, stop, y=146, size=76, color=INK, shared=0):
+def headline(c, value, t, start, stop, y=400 if TALL else 146, size=84 if TALL else 76, color=INK, shared=0):
     """Eén regel boven het beeld. Komt snel scherp in positie, vertrekt zonder te zweven."""
     if not start <= t < stop + 0.2:
         return
@@ -169,24 +171,29 @@ def euro(value):
 
 
 # ---------- 1. de memo ----------
-CX, CY = 960, 604
+CX, CY = (540, 980) if TALL else (960, 604)
 MEMO = [  # tekst, begintijd, regel, sleutel
     ("Groepenkast", -0.14, 0, "item"), ("vervangen", 0.42, 0, "item"), ("bij", 0.94, 0, None), ("De", 1.14, 0, "who"), ("Vries,", 1.38, 0, "who"),
     ("en", 1.98, 1, None), ("zes", 2.18, 1, "count"), ("stopcontacten", 2.46, 1, "count"), ("erbij.", 3.12, 1, None),
 ]
-MEMO_SIZE, MEMO_Y = 104, (356, 480)
+MEMO_SIZE, MEMO_Y = (96, (540, 682, 824, 966)) if TALL else (104, (356, 480))
+if TALL:  # vier korte regels
+    MEMO = [(word, start, next(i for i, row in enumerate((("Groepenkast", "vervangen"), ("bij", "De", "Vries,"), ("en", "zes", "stopcontacten"), ("erbij.",))) if word in row), key) for word, start, _, key in MEMO]
+MIC_Y, WAVE_Y, WAVE_X = (384, 1270, 720) if TALL else (208, 742, 1310)
 CHIPS = {  # sleutel: tekst, markering, hoek op de ring, antwoord, bron, icoon
     "item": ("Groepenkast vervangen", TINT, -152, "€ 780", "Tarieven", "table-2"),
     "who": ("De Vries", YELLOW, -28, "Fam. De Vries", "CRM", "users"),
     "count": ("zes stopcontacten", TINT, 90, "6 × € 70", "Tarieven", "table-2"),
 }
+# Plek op de baan: hoek, afstand, verschuiving opzij.
+SPOTS = {"item": (-122, 440, 0), "who": (-44, 400, 0), "count": (87, 340, 0)} if TALL else {"item": (-152, 330, -150), "who": (-28, 330, 130), "count": (90, 300, 0)}
 
 
 @lru_cache(maxsize=None)
 def memo_layout():
     out = []
     space = width("a b", MEMO_SIZE, track=-0.055) - width("a", MEMO_SIZE, track=-0.055) - width("b", MEMO_SIZE, track=-0.055)
-    for row in (0, 1):
+    for row in range(len(MEMO_Y)):
         words = [w for w in MEMO if w[2] == row]
         total = sum(width(w[0], MEMO_SIZE, track=-0.055) for w in words) + space * (len(words) - 1)
         x = W / 2 - total / 2
@@ -219,7 +226,7 @@ def scene_voice(c, t):
     thin = travel(t, B(2.8), B(3.05))
     now = min(t, 3.9)
     first = math.floor(now / BAR_DT) - 82
-    head_x, y0, gap = 1310, 742, 15.6
+    head_x, y0, gap = WAVE_X, WAVE_Y, 15.6
     for n in range(BAR_COUNT):
         k = first + n
         s = k * BAR_DT
@@ -247,25 +254,26 @@ def scene_voice(c, t):
         c.drawRect(sk.Rect.MakeXYWH(head_x + 5, y0 - 150, 2, 300), fill(INK, 0.55 * head))
         label = f"Spraakmemo  0:0{min(9, int(3 + t))}"
         wide = width(label, 30, 600, -0.01) + 44
-        draw_icon(c, "mic", W / 2 - wide / 2 + 15, 197, 34, head)
-        text(c, label, W / 2 - wide / 2 + 44, 208, 30, MUTED, head, 600, -0.01)
+        draw_icon(c, "mic", W / 2 - wide / 2 + 15, MIC_Y - 11, 34, head)
+        text(c, label, W / 2 - wide / 2 + 44, MIC_Y, 30, MUTED, head, 600, -0.01)
     return curl
 
 
 def chip_pose(key, t):
     """Waar het gemarkeerde woord is: eerst in de zin, dan op de ring, dan in de M."""
-    label, _, degrees, *_ = CHIPS[key]
+    degrees, radius, aside = SPOTS[key]
     words = [w for w in memo_layout() if w[3] == key]
     x0, y0 = words[0][4], words[0][5]
     w0 = words[-1][4] + words[-1][6] - x0
     order = list(CHIPS).index(key)
     go = travel(t, B(2.3) + order * 0.09, B(2.86) + order * 0.09, 2.3)
-    orbit = degrees + 14 * phase(t, B(2.8), B(4))
-    radius = 330 if key != "count" else 300
+    orbit = degrees + (6 if TALL else 14) * phase(t, B(2.8), B(4))
     tx, ty = polar(CX, CY, radius, orbit)
-    tx += {"item": -150, "who": 130, "count": 0}[key]
+    tx += aside
     sx, sy = x0 + w0 / 2, y0 - 34
-    mx, my = st.arc(go, (sx, sy), ((sx + tx) / 2, min(sy, ty) - 120), (tx, ty)) if go > 0 else (sx, sy)
+    # Staand moet het derde woord om de M heen.
+    via = (CX + 620, CY - 40) if TALL and key == "count" else ((sx + tx) / 2, min(sy, ty) - 120)
+    mx, my = st.arc(go, (sx, sy), via, (tx, ty)) if go > 0 else (sx, sy)
     back = phase(t, B(3.76) + order * 0.045, B(3.97) + order * 0.012) ** 2.4
     return mix(mx, CX, back), mix(my, CY, back), mix(1.0, 0.54, go) * (1 - 0.86 * back), go, back, w0
 
@@ -331,7 +339,9 @@ def scene_lookup(c, t):
 
 
 # ---------- 2. de offerte ----------
-CARD_W, CARD_H, CARD_Y = 900, 640, 606
+CARD_W, CARD_H, CARD_Y = 900, 640, 980 if TALL else 606
+CARD_TOP = CARD_Y - CARD_H / 2
+ZOOM = 1.08 if TALL else 1.42
 ROWS = [("Groepenkast vervangen", 780), ("6 stopcontacten plaatsen", 420), ("Arbeid", 390)]
 ROW_AT = [B(4) + BEAT * (i + 1) for i in range(3)]
 TOTAL_AT = B(5)
@@ -341,7 +351,7 @@ PRESS = B(7.75)
 
 
 def card_camera(t):
-    z = mix(1.0, 1.42, travel(t, B(4) + 0.05, B(4.35))) if t < B(5) else mix(1.42, 1.0, travel(t, B(5.12), B(5.62)))
+    z = mix(1.0, ZOOM, travel(t, B(4) + 0.05, B(4.35))) if t < B(5) else mix(ZOOM, 1.0, travel(t, B(5.12), B(5.62)))
     follow = st.track(t, [(B(4), CARD_Y, 0), (ROW_AT[0], CARD_Y - 96, 0), (ROW_AT[2], CARD_Y + 20, 0), (B(5.1), CARD_Y + 106, 0), (B(5.62), CARD_Y, 0)]) if B(4) < t < B(5.62) else CARD_Y
     return z, follow
 
@@ -428,10 +438,10 @@ def scene_card(c, t):
     c.save()
     near = 1 + 0.12 * travel(t, B(6.2), B(6.62), 1.8)
     if near > 1:
-        c.translate(W / 2, 286)
+        c.translate(W / 2, CARD_TOP)
         c.scale(near, near)
-        c.translate(-W / 2, -286)
-    c.translate(W / 2, mix(CY, 606, grow))
+        c.translate(-W / 2, -CARD_TOP)
+    c.translate(W / 2, mix(CY, CARD_Y, grow))
     c.scale(z, z)
     c.translate(-W / 2, -focus)
     x, y = W / 2 - w / 2, CARD_Y - h / 2
@@ -451,12 +461,12 @@ def scene_card(c, t):
         bx, by = W / 2 + 190, CARD_Y - CARD_H / 2 + 562
         a = travel(t, B(6.1), B(6.45))
         b = travel(t, B(7.08), B(7.52))
-        px, py = st.arc(a, (1590, 1130), (1300, 760), (hx, hy))
+        px, py = st.arc(a, (W / 2 + 630, CARD_Y + 524), (W / 2 + 340, CARD_Y + 154), (hx, hy))
         if b > 0:
-            px, py = st.arc(b, (hx, hy), (870, 860), (bx, by))
+            px, py = st.arc(b, (hx, hy), (W / 2 - 90, CARD_Y + 254), (bx, by))
         push = max(phase(t, B(6.44), B(6.5)) * (1 - phase(t, B(6.52), B(6.6))), phase(t, PRESS - 0.07, PRESS) * (1 - phase(t, PRESS + 0.05, PRESS + 0.18)))
         near = 1 + 0.12 * travel(t, B(6.2), B(6.62), 1.8)
-        px, py = W / 2 + (px - W / 2) * near, 286 + (py - 286) * near
+        px, py = W / 2 + (px - W / 2) * near, CARD_TOP + (py - CARD_TOP) * near
         pointer(c, px, py, push, phase(t, B(6.1), B(6.16)) * (1 - phase(t, B(7.9), B(7.98))))
 
 
@@ -468,20 +478,21 @@ NODES = [
 NODE_ORDER = [5, 1, 4, 2, 3]
 ORBIT_R = 344
 NODE_W, NODE_H = 372, 142
+WIDE, HIGH, NODE_SCALE = (0.96, 1.28, 0.9) if TALL else (1.32, 1.0, 1.0)  # vorm van de baan
 
 
 def node_pose(i, t):
-    spin = -90 + i * 60 + 10 * (t - B(8.4)) * phase(t, B(8), B(8.6))
+    spin = -90 + i * 60 + (3 if TALL else 10) * (t - B(8.4)) * phase(t, B(8), B(8.6))
     out = settle(t, B(8) + 0.04 + 0.035 * i, B(8) + 0.62 + 0.035 * i)
     x, y = polar(CX, CY + 6, ORBIT_R * out, spin - 70 * (1 - out))
-    return CX + (x - CX) * 1.32, y, out
+    return CX + (x - CX) * WIDE, CY + 6 + (y - CY - 6) * HIGH, out
 
 
 def scene_orbit(c, t):
     back = travel(t, B(9.36), B(9.72))
     grow = settle(t, B(8), B(8) + 0.6)
     for r, a in ((ORBIT_R, 0.5), (222, 0.3)):
-        c.drawOval(sk.Rect.MakeLTRB(CX - r * 1.32 * grow, CY + 6 - r * grow, CX + r * 1.32 * grow, CY + 6 + r * grow), stroke(BLUE, 1.8, a * (1 - back)))
+        c.drawOval(sk.Rect.MakeLTRB(CX - r * WIDE * grow, CY + 6 - r * HIGH * grow, CX + r * WIDE * grow, CY + 6 + r * HIGH * grow), stroke(BLUE, 1.8, a * (1 - back)))
     poses = [node_pose(i, t) for i in range(6)]
     for beat, i in enumerate(NODE_ORDER):
         x, y, out = poses[i]
@@ -493,7 +504,7 @@ def scene_orbit(c, t):
     core(c, CX, CY + 6, 168 * settle(t, B(8) + 0.05, B(8) + 0.5) * (1 - back))
     for i, (name, glyph, result) in enumerate(NODES):
         x, y, out = poses[i]
-        s = (0.5 + 0.5 * out) * (1 - back)
+        s = (0.5 + 0.5 * out) * (1 - back) * NODE_SCALE
         if i == 0:
             continue
         at = B(8.25) + NODE_ORDER.index(i) * BEAT * 0.75
@@ -502,8 +513,8 @@ def scene_orbit(c, t):
     x, y, out = poses[0]
     shrink = travel(t, B(8), B(8) + 0.5, 2.0)
     if shrink < 1:
-        w, h = mix(CARD_W * 1.12, NODE_W, shrink), mix(CARD_H * 1.12, NODE_H, shrink)
-        mx, my = mix(W / 2, x, shrink), mix(286 + CARD_H * 0.56, y, shrink)
+        w, h = mix(CARD_W * 1.12, NODE_W * NODE_SCALE, shrink), mix(CARD_H * 1.12, NODE_H * NODE_SCALE, shrink)
+        mx, my = mix(W / 2, x, shrink), mix(CARD_TOP + CARD_H * 0.56, y, shrink)
         box(c, mx - w / 2, my - h / 2, w, h, WHITE, LINE, 1, 1.5, 1)
         c.drawRect(sk.Rect.MakeXYWH(mx - w / 2, my - h / 2, w, mix(10, 4, shrink)), fill(BLUE))
         fade = 1 - phase(shrink, 0.35, 0.7)
@@ -518,9 +529,13 @@ def scene_orbit(c, t):
             c.restore()
             c.restore()
         if shrink > 0.6:
-            node_text(c, mx, my, "Offerte", "file-text", "Verstuurd", 1, phase(shrink, 0.6, 1))
+            c.save()
+            c.translate(mx, my)
+            c.scale(NODE_SCALE, NODE_SCALE)
+            node_text(c, 0, 0, "Offerte", "file-text", "Verstuurd", 1, phase(shrink, 0.6, 1))
+            c.restore()
     else:
-        draw_node(c, x, y, 1 - back, *NODES[0], 1)
+        draw_node(c, x, y, (1 - back) * NODE_SCALE, *NODES[0], 1)
 
 
 def node_text(c, x, y, name, glyph, result, done, alpha=1.0):
@@ -545,7 +560,8 @@ def draw_node(c, x, y, s, name, glyph, result, done):
 
 # ---------- 4. opvolgen ----------
 QUOTES = [("Hotel Waterland", 205, 0.66, 20), ("Familie Jansen", 322, 0.7, 12), ("Garage De Kom", 268, 0.93, 9), ("Bakkerij Zonneveld", 132, 0.62, 13), ("Praktijk Linde", 78, 0.95, 11)]
-RADAR = (596, 606, 322)
+RADAR = (540, 800, 322) if TALL else (596, 606, 322)
+MESSAGE = (160, 1210, 760, 500) if TALL else (1016, 356, 760, 500)
 LETTER = ["Hoi Sanne,", "Twee weken terug stuurde ik je de offerte.", "Heb je nog vragen? Ik loop hem graag", "even met je door."]
 
 
@@ -563,7 +579,7 @@ def scene_radar(c, t):
     p = settle(t, B(9.5) - 0.06, B(9.5) + 0.5)
     leave = travel(t, B(10.86), B(11.12), 2.0)
     shift = travel(t, B(9.82), B(10.12))
-    rx, ry, r = mix(CX, RADAR[0], shift), RADAR[1], RADAR[2] * p
+    rx, ry, r = mix(CX, RADAR[0], shift), mix(CY if TALL else RADAR[1], RADAR[1], shift), RADAR[2] * p
     keep = 1 - leave
     for k in (1.0, 0.68, 0.36):
         ring(c, rx, ry, r * k, 0.5 * keep, 1.8)
@@ -595,9 +611,9 @@ def scene_radar(c, t):
                 ring(c, x, y, 24 + 58 * q, 0.8 * (1 - q) * keep, 3)
     s = arrive(t, hit - 0.12, hit + 0.26)
     if s > 0:
-        bx, by, bw, bh = 1016, 356, 760, 500
+        bx, by, bw, bh = MESSAGE
         link = arrive(t, hit - 0.2, hit + 0.1)
-        c.drawLine(x, y, mix(x, bx, link), y, stroke(BLUE, 2.6, keep))
+        c.drawLine(x, y, x if TALL else mix(x, bx, link), mix(y, by, link) if TALL else y, stroke(BLUE, 2.6, keep))
         c.save()
         c.translate(60 * (1 - s) + 40 * leave, 0)
         c.saveLayerAlpha(None, round(255 * phase(t, hit - 0.12, hit) * (1 - phase(leave, 0, 0.6))))
@@ -619,16 +635,22 @@ def scene_radar(c, t):
 
 
 # ---------- 5. slot ----------
+HERO_WIDE = 2720 if TALL else 2010
+
+
 @lru_cache(maxsize=1)
 def statue():
     """Eenmalig vergroot met een scherp filter, daarna goedkoop te tekenen."""
     import cv2
     raw = np.fromfile(HERE.parent / "scripts/source-assets/public-originals/magisdata-hero.png", np.uint8)
-    big = cv2.resize(cv2.imdecode(raw, cv2.IMREAD_COLOR), (2010, round(2010 * 941 / 1672)), interpolation=cv2.INTER_CUBIC)
+    big = cv2.resize(cv2.imdecode(raw, cv2.IMREAD_COLOR), (HERO_WIDE, round(HERO_WIDE * 941 / 1672)), interpolation=cv2.INTER_CUBIC)
     return cv2.cvtColor(big, cv2.COLOR_BGR2RGBA)
 
 
-HERO = (960, 482, 442)  # de cirkel die al in het beeld zit
+HERO = (540, 860, 598) if TALL else (960, 482, 442)  # de cirkel die al in het beeld zit
+
+
+LOGO_Y, FULL = (860, 1330) if TALL else (470, 1240)
 
 
 def scene_statue(c, t):
@@ -638,8 +660,8 @@ def scene_statue(c, t):
     if swept <= 0 or closing >= 1:
         return
     x0, y0 = mix(RADAR[0], HERO[0], opening), mix(RADAR[1], HERO[1], opening)
-    r = mix(RADAR[2], 1240, opening) if closing <= 0 else mix(1240, 60, closing)
-    y0 = mix(y0, 470, closing)
+    r = mix(RADAR[2], FULL, opening) if closing <= 0 else mix(FULL, 60, closing)
+    y0 = mix(y0, LOGO_Y, closing)
     c.save()
     clip = sk.Path()
     if swept < 360:
@@ -651,9 +673,16 @@ def scene_statue(c, t):
     c.clipPath(clip, sk.ClipOp.kIntersect, True)
     import cv2
     source = statue()
-    s = W / source.shape[1] * (1.0 + 0.045 * phase(t, B(11), B(13.2)))
+    s = (2600 if TALL else W) / source.shape[1] * (1.0 + 0.045 * phase(t, B(11), B(13.2)))
     left, top = HERO[0] - source.shape[1] * s / 2, HERO[1] - source.shape[0] * s * (419 / 941)
     plate = cv2.warpAffine(source, np.float32([[s, 0, left], [0, s, top]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    if TALL:
+        # Boven en onder het beeld loopt het papier rustig door in een egale kleur.
+        rows = np.arange(H, dtype=np.float32)
+        inside = np.clip(np.minimum(rows - top, top + source.shape[0] * s - rows) / 170, 0, 1)
+        inside = (inside * inside * (3 - 2 * inside))[:, None, None]
+        paper = source[[0, -1]].mean((0, 1), dtype=np.float32)
+        plate = np.ascontiguousarray(plate * inside + paper * (1 - inside), dtype=np.uint8)
     c.drawImage(sk.Image.fromarray(plate, colorType=sk.kRGBA_8888_ColorType, copy=False), 0, 0)
     c.drawRect(sk.Rect.MakeWH(W, H), fill(0xEFF2FF, 0.42 * phase(t, B(11.1), B(11.35))))
     c.restore()
@@ -674,7 +703,9 @@ def scene_tasks(c, t):
             continue
         pull = phase(t, B(12.9) + 0.05 * k, B(13.12) + 0.04 * k) ** 2.2
         x, y = polar(HERO[0], HERO[1], (HERO[2] + 30) * mix(0.86, 1, p), degrees + 5 * phase(t, B(11.7), B(13)))
-        x, y = mix(x, W / 2, pull), mix(y, 470, pull)
+        if TALL:
+            x = HERO[0] + (x - HERO[0]) * 0.58
+        x, y = mix(x, W / 2, pull), mix(y, LOGO_Y, pull)
         s = mix(0.6, 1, p) * (1 - 0.85 * pull)
         if pull >= 1:
             continue
@@ -695,7 +726,7 @@ def scene_logo(c, t):
     ww = width("MagisData", word_size, 600, -0.055)
     total = size + gap + ww
     left = W / 2 - total / 2
-    y = 470
+    y = LOGO_Y
     slide = travel(t, B(13.36), B(13.62), 2.2)
     x = mix(W / 2, left + size / 2, slide)
     s = settle(t, start, start + 0.36)
@@ -707,9 +738,9 @@ def scene_logo(c, t):
     core(c, x, y, size * s)
     p = arrive(t, B(13.6), B(13.6) + 0.34)
     a = phase(t, B(13.6), B(13.6) + 0.14)
-    text(c, "Gratis demo van 15 minuten", W / 2, 642 + 18 * (1 - p), 44, MUTED, a, 500, -0.03, 0.5)
+    text(c, "Gratis demo van 15 minuten", W / 2, LOGO_Y + 172 + 18 * (1 - p), 44, MUTED, a, 500, -0.03, 0.5)
     q = arrive(t, B(13.75), B(13.75) + 0.34)
-    text(c, "magisdata.nl", W / 2, 712 + 18 * (1 - q), 44, BLUE, phase(t, B(13.75), B(13.75) + 0.14), 600, -0.03, 0.5)
+    text(c, "magisdata.nl", W / 2, LOGO_Y + 242 + 18 * (1 - q), 44, BLUE, phase(t, B(13.75), B(13.75) + 0.14), 600, -0.03, 0.5)
 
 
 # ---------- film ----------
@@ -761,10 +792,14 @@ def scene(t, frame):
     headline(c, "Op de software die je al hebt.", t, B(8.2), B(9.4))
     headline(c, "Blijft het stil?", t, B(9.5), B(10.06))
     headline(c, "Je bericht staat klaar.", t, B(10.16), B(10.86))
-    headline(c, "Haal terugkerend werk uit je bedrijf.", t, B(11.22), B(12.92), y=512, size=104)
+    if TALL:
+        headline(c, "Haal terugkerend werk", t, B(11.22), B(12.92), y=900, size=100)
+        headline(c, "uit je bedrijf.", t, B(11.22) + 0.06, B(12.92), y=1014, size=100)
+    else:
+        headline(c, "Haal terugkerend werk uit je bedrijf.", t, B(11.22), B(12.92), y=512, size=104)
 
     note = phase(t, B(4.3), B(4.5)) * (1 - phase(t, B(10.8), B(10.95)))
-    text(c, "Voorbeeld met fictieve gegevens", 56, 1034, 24, MUTED, note, 500, -0.01)
+    text(c, "Voorbeeld met fictieve gegevens", W / 2 if TALL else 56, H - (120 if TALL else 46), 28 if TALL else 24, MUTED, note, 500, -0.01, 0.5 if TALL else 0.0)
     import cv2
     return cv2.cvtColor(PIXELS, cv2.COLOR_RGBA2RGB)
 
@@ -816,7 +851,7 @@ if __name__ == "__main__":
         save([float(x) for x in rest], "still")
     elif mode == "sheet":
         a, b, step = map(float, rest[:3])
-        save(list(np.arange(a, b, step)), rest[3] if len(rest) > 3 else "sheet", 5, 380)
+        save(list(np.arange(a, b, step)), rest[3] if len(rest) > 3 else "sheet", *((9, 230) if TALL else (5, 380)))
     elif mode == "render":
         name, first, last = rest[0], int(rest[1]), int(rest[2])
-        st.render(lambda t, i: expose(i), HERE / "work" / f"{name}.mp4", SECONDS, fps=FPS, samples=1, start=first, stop=last, threads=2, crf=14)
+        st.render(lambda t, i: expose(i), HERE / "work" / f"{name}.mp4", SECONDS, width=W, height=H, fps=FPS, samples=1, start=first, stop=last, threads=2, crf=14)
