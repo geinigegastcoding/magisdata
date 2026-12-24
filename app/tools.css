@@ -266,6 +266,8 @@
   margin-bottom: 0.5rem;
 }
 
+.price-always { display: flex; min-height: 2.2rem; align-items: center; grid-column: 1 / -1; gap: 0.6rem; color: var(--text-muted); font-size: 0.86rem; }
+.price-always input { width: 1.15rem; height: 1.15rem; accent-color: var(--blue); }
 .price-row.is-head { margin-bottom: 0.35rem; color: var(--text-muted); font-size: 0.82rem; }
 .price-row button, .radar-list li > button:last-child { display: grid; min-height: 2.75rem; place-items: center; color: var(--text-muted); }
 .price-row button:hover, .radar-list li > button:last-child:hover { color: var(--blue); }
@@ -514,8 +516,9 @@
   .rules-options label { flex: 1; }
   .rules-options span { min-height: 2.75rem; padding: 0 0.4rem; }
   .tool-actions > * { width: 100%; }
-  .price-row { grid-template-columns: minmax(0, 1fr) 4.2rem 5rem 2.2rem; gap: 0.3rem; }
-  .price-row input { padding-right: 0.5rem; padding-left: 0.5rem; }
+  .price-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.75rem; margin-bottom: 1.2rem; }
+  .price-row > input:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .price-row.is-head { display: none; }
   .radar-list li > button:first-child { align-items: flex-start; flex-direction: column; gap: 0.45rem; }
   .radar-dot span { font-size: 0.68rem; }
   .integration-list { grid-template-columns: minmax(0, 1fr); }

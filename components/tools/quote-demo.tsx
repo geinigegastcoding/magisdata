@@ -161,7 +161,7 @@ export function QuoteDemo() {
             <div className="price-row" key={entry.id}>
               <input
                 aria-label="Dienst"
-                onChange={(event) => updateItem(entry.id, { name: event.target.value, keywords: keywordsFor(event.target.value) })}
+                onChange={(event) => updateItem(entry.id, { name: event.target.value, keywords: keywordsFor(event.target.value), verbs: [] })}
                 value={entry.name}
               />
               <input aria-label={`Eenheid van ${entry.name}`} onChange={(event) => updateItem(entry.id, { unit: event.target.value })} value={entry.unit} />
@@ -173,6 +173,11 @@ export function QuoteDemo() {
                 value={entry.price}
               />
               <button aria-label={`Verwijder ${entry.name}`} onClick={() => setItems((current) => current.filter((row) => row.id !== entry.id))} type="button"><X aria-hidden="true" size={17} /></button>
+              {entry.always === undefined ? null : (
+                <label className="price-always">
+                  <input checked={entry.always} onChange={(event) => updateItem(entry.id, { always: event.target.checked })} type="checkbox" /> Komt op elke offerte
+                </label>
+              )}
             </div>
           ))}
           <div className="price-foot">

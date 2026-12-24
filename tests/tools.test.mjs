@@ -57,6 +57,14 @@ test("offerte-demo geeft een aantal aan de juiste dienst, ook in een andere volg
   assert.deepEqual(read("advies", "een workshop en 3 interviews"), { workshop: 1, interview: 3, project: 1 });
   assert.deepEqual(read("installatie", "2 stopcontacten boven en 3 stopcontacten beneden"), { stopcontact: 5, voorrijden: 1 });
   assert.deepEqual(read("schilder", "0 deuren en 40 m2 muur"), { muur: 40, opstart: 1 });
+  assert.deepEqual(read("schilder", "0 m2 muur sauzen en 2 deuren"), { deur: 2, opstart: 1 });
+  assert.deepEqual(read("installatie", "2 stopcontacten, 0 voorrijkosten"), { stopcontact: 2 });
+  // Een uitsplitsing telt niet dubbel, een losse optelling wordt nagevraagd.
+  assert.deepEqual(read("schilder", "8 kozijnen: 3 kozijnen boven en 5 kozijnen beneden"), { kozijn: 8, opstart: 1 });
+  assert.ok(buildQuote("2 stopcontacten boven en 3 stopcontacten beneden", list("installatie").items).questions.some((question) => question.includes("Klopt 5 als totaal")));
+  // "Sauzen" hoort bij wat ernaast staat.
+  assert.deepEqual(read("schilder", "40 m2 plafond sauzen"), { plafond: 40, opstart: 1 });
+  assert.deepEqual(read("schilder", "Slaapkamer sauzen en 2 deuren lakken"), { muur: 1, deur: 2, opstart: 1 });
   assert.deepEqual(read("schilder", "Deur en 40 m2 muur"), { deur: 1, muur: 40, opstart: 1 });
 });
 
@@ -66,7 +74,7 @@ test("offerte-demo leest namen netjes en houdt datum en klant uit elkaar", () =>
   assert.equal(march.customer, null);
   assert.equal(march.deadline, "voor Maart");
   assert.ok(march.questions.some((question) => question.includes("Voor welke klant")));
-  [["2 stopcontacten bij Jansen. Bel even", "Jansen"], ["2 stopcontacten bij De Vries\nGraag snel", "De Vries"], ["Lamp voor J.P. de Boer", "J.P. de Boer"], ["Lamp bij Bakker B.V. in maart", "Bakker B.V."], ["1 lamp. Groet, Piet Smit", "Piet Smit"]]
+  [["2 stopcontacten bij Jansen. Bel even", "Jansen"], ["2 stopcontacten bij De Vries\nGraag snel", "De Vries"], ["2 stopcontacten voor Meijer", "Meijer"], ["2 stopcontacten bij Dhr. Jansen", "Dhr. Jansen"], ["Lamp bij Fam. De Vries", "Fam. De Vries"], ["Lamp bij Dr. Smit in mei", "Dr. Smit"], ["Lamp voor J.P. de Boer", "J.P. de Boer"], ["Lamp bij Bakker B.V. in maart", "Bakker B.V."], ["1 lamp. Groet, Piet Smit", "Piet Smit"]]
     .forEach(([text, name]) => assert.equal(read(text).customer, name, text));
 });
 
@@ -120,6 +128,10 @@ test("opvolg-radar leest geplakte rijen uit Excel en CSV", () => {
     assert.equal(quote?.amount, 1250, row);
     assert.match(quote.customer, /^Bakker/);
   }
+  assert.equal(parseRows("Bakker BV,1.250,50,3-12-2026").quotes[0].amount, 1250.5);
+  assert.deepEqual(parseRows('Jansen 19" rack;1250;3-12-2026').quotes, [{ customer: 'Jansen 19" rack', amount: 1250, sentOn: "2026-12-03" }]);
+  assert.equal(parseRows('"De ""Kom"" BV";1250;3-12-2026').quotes[0].customer, 'De "Kom" BV');
+  assert.deepEqual(parseRows("2026114;Jansen;0,00;3-12-2026").quotes, []);
   assert.deepEqual(parseRows("Jansen;0,00;3-12-2026"), { quotes: [], skipped: ["Jansen;0,00;3-12-2026"] });
 });
 

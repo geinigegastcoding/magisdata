@@ -1,6 +1,6 @@
 // Regels achter de offerte-demo. Alles draait in de browser van de bezoeker: geen AI-model, geen server.
 
-export type PriceItem = { id: string; name: string; unit: string; price: number; keywords: string[]; always?: boolean };
+export type PriceItem = { id: string; name: string; unit: string; price: number; keywords: string[]; always?: boolean; /** Werkwoorden die bij meer diensten passen; tellen alleen als er geen andere dienst naast staat. */ verbs?: string[] };
 export type QuoteLine = { item: PriceItem; quantity: number; assumed: boolean; total: number; start: number };
 export type Mark = { start: number; end: number; kind: "item" | "customer" | "deadline" };
 export type Quote = {
@@ -21,11 +21,12 @@ const articles = new Set(["een"]);
 const units = new Set(["m2", "m²", "m", "meter", "vierkante", "uur", "uren", "stuks", "stuk", "x", "dagen", "dag"]);
 const months = "januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december";
 const deadlinePattern = new RegExp(
-  `(?:v[oó]{2}r|uiterlijk|vanaf|rond|begin|eind|half)\\s+(?:(?:begin|eind|half)\\s+)?(?:\\d{1,2}\\s+)?(?:${months})(?:\\s+20\\d\\d)?` +
+  `(?:v[oó]{2}r|uiterlijk|vanaf|rond|begin|eind|half)\\s+(?:(?:begin|eind|half)\\s+)?(?:\\d{1,2}\\s+)?(?:${months})(?![\\p{L}])(?:\\s+20\\d\\d)?` +
     "|(?:begin|eind|in de loop van)?\\s*(?:volgende|komende|deze)\\s+(?:week|maand)|zo snel mogelijk|z\\.?s\\.?m\\.?|met spoed",
-  "i"
+  "iu"
 );
-const titles = "familie|fam\\.?|mevrouw|mevr\\.?|mw\\.?|meneer|dhr\\.?|de heer|bakkerij|garage|praktijk|restaurant|hotel|stichting|firma|bureau|advocatenkantoor";
+const titles = "familie|fam\\.?|mevrouw|mevr\\.?|mw\\.?|meneer|dhr\\.?|de heer|dr\\.?|drs\\.?|ir\\.?|ing\\.?|bakkerij|garage|praktijk|restaurant|hotel|stichting|firma|bureau|advocatenkantoor"
+  .split("|").map((title) => `[${title[0]}${title[0].toUpperCase()}]${title.slice(1)}`).join("|");
 // Een punt hoort alleen bij initialen ("J.P. de Boer", "Bakker B.V."), en een naam loopt niet door op de volgende regel.
 const nameWord = "(?:(?:[A-ZÀ-Ý]\\.)+|[A-ZÀ-Ý][\\p{L}'&-]*)";
 const nameTail = `(?:(?:van|de|der|den|het|ten|ter|'t|&|en)[ \\t]+)*${nameWord}(?:[ \\t]+(?:(?:van|de|der|den|&)[ \\t]+)*${nameWord})*`;
@@ -106,6 +107,19 @@ export function buildQuote(text: string, priceList: PriceItem[]): Quote {
     return hits.sort((a, b) => b.length - a.length)[0]?.item ?? null;
   });
   const breaks = (from: number, to: number) => /[,.;:\n]/.test(text.slice(tokens[from].end, tokens[to].start));
+  // "40 m2 plafond sauzen" gaat over het plafond, ook al hoort sauzen bij de muur.
+  tokens.forEach((token, index) => {
+    const item = priceList.find((entry) => entry.verbs?.some((verb) => matches(token.text, verb)));
+    if (!item || itemAt[index] || taken(token)) return;
+    const near = [-1, 1].some((step) => {
+      for (let i = index + step; tokens[i] && Math.abs(i - index) <= 4; i += step) {
+        if (tokens[i].text === "en" || breaks(Math.min(i, i - step), Math.max(i, i - step))) return false;
+        if (itemAt[i]) return true;
+      }
+      return false;
+    });
+    if (!near) itemAt[index] = item;
+  });
 
   // Een getal hoort bij het eerste diensten-woord erna, binnen hetzelfde zinsdeel.
   const quantityBefore = (index: number) => {
@@ -129,39 +143,54 @@ export function buildQuote(text: string, priceList: PriceItem[]): Quote {
     return null;
   };
 
+  const mentions = new Map<string, number[]>();
+  const declined = new Set<string>(); // "0 deuren" is geen regel
+
   // In de volgorde van de tekst, zodat een aantal nooit bij de buurman terechtkomt.
   tokens.forEach((token, index) => {
     const item = itemAt[index];
     if (!item) return;
     const existing = lines.find((line) => line.item.id === item.id);
     const found = quantityBefore(index) ?? (existing ? null : quantityAfter(index));
-    if (existing && !found) return;
+    if ((existing || declined.has(item.id)) && !found) return;
     claimed.add(index);
     if (found) claimed.add(found.index);
-    if (found?.value === 0) return; // "0 deuren" is geen regel
+    if (found?.value === 0) {
+      if (!existing) declined.add(item.id);
+      return;
+    }
+    if (found) mentions.set(item.id, [...(mentions.get(item.id) ?? []), found.value]);
     marks.push({
       start: found ? Math.min(tokens[found.index].start, token.start) : token.start,
       end: found ? Math.max(tokens[found.index].end, token.end) : token.end,
       kind: "item"
     });
     if (existing) {
-      // "2 stopcontacten boven en 3 stopcontacten beneden" zijn er samen vijf.
-      existing.quantity = existing.assumed ? found!.value : existing.quantity + found!.value;
       existing.assumed = false;
     } else {
       lines.push({ item, quantity: found?.value ?? 1, assumed: !found && !item.always, total: 0, start: marks.at(-1)!.start });
     }
+  });
+  const repeated: string[] = [];
+  lines.forEach((line) => {
+    const amounts = mentions.get(line.item.id);
+    if (!amounts) return;
+    const sum = amounts.reduce((total, amount) => total + amount, 0);
+    // "8 kozijnen: 3 kozijnen boven en 5 kozijnen beneden" zijn er acht; zonder die acht zijn het er samen ook acht.
+    const whole = amounts.length > 2 ? [amounts[0], amounts.at(-1)!].find((amount) => amount * 2 === sum) : undefined;
+    line.quantity = whole ?? sum;
+    if (amounts.length > 1 && whole === undefined) repeated.push(`“${line.item.name}” staat er ${amounts.length} keer in. Klopt ${sum.toLocaleString("nl-NL")} als totaal?`);
   });
   lines.forEach((line) => { line.total = Math.round(line.quantity * line.item.price * 100) / 100; });
 
   lines.sort((a, b) => a.start - b.start);
 
   if (lines.length) {
-    priceList.filter((item) => item.always && !lines.some((line) => line.item.id === item.id))
+    priceList.filter((item) => item.always && !declined.has(item.id) && !lines.some((line) => line.item.id === item.id))
       .forEach((item) => lines.push({ item, quantity: 1, assumed: false, total: item.price, start: text.length }));
   }
 
-  const questions: string[] = [];
+  const questions: string[] = [...repeated];
   // Een los getal met een onbekend woord erachter: daar bestaat geen tarief voor. Niet gokken, maar melden.
   tokens.forEach((token, i) => {
     const next = tokens[i + 1];
@@ -218,7 +247,7 @@ export const presets: Preset[] = [
     request: "Bij familie Jansen 8 kozijnen schilderen en 45 m2 muur sauzen. De voordeur ook graag. Liefst volgende maand.",
     items: [
       item("kozijn", "Kozijn schilderen", "stuk", 145, ["kozijn"]),
-      item("muur", "Muur sauzen", "m²", 14, ["muur", "muren", "wand", "sauzen"]),
+      { ...item("muur", "Muur sauzen", "m²", 14, ["muur", "muren", "wand"]), verbs: ["sauzen"] },
       item("plafond", "Plafond sauzen", "m²", 16, ["plafond"]),
       item("deur", "Deur lakken", "stuk", 165, ["deur"]),
       item("opstart", "Afdekken en opruimen", "keer", 120, ["afdekken"], true)

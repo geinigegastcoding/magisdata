@@ -77,12 +77,27 @@ function splitRow(line: string): string[] {
   if (separator === "," && !line.includes('"') && /,\s/.test(line)) return line.split(/,\s+/);
   const cells = [""];
   let quoted = false;
-  for (const letter of line) {
-    if (letter === '"') quoted = !quoted;
+  for (let i = 0; i < line.length; i += 1) {
+    const letter = line[i];
+    const last = cells.length - 1;
+    if (letter === '"' && quoted && line[i + 1] === '"') {
+      cells[last] += letter;
+      i += 1;
+    } else if (letter === '"' && quoted) quoted = false;
+    // Alleen aan het begin van een cel opent dit teken een citaat; in 19" rack is het gewoon tekst.
+    else if (letter === '"' && !cells[last].trim()) quoted = true;
     else if (letter === separator && !quoted) cells.push("");
-    else cells[cells.length - 1] += letter;
+    else cells[last] += letter;
   }
-  return cells;
+  if (quoted) return line.replaceAll('"', "").split(separator);
+  if (separator !== ",") return cells;
+  // 1.250,50 zonder aanhalingstekens valt in twee cellen uiteen: weer aan elkaar.
+  return cells.reduce<string[]>((joined, cell) => {
+    const before = joined.at(-1) ?? "";
+    if (/^\d{2}$/.test(cell) && /^\s*€?\s*(?:\d{3,}|\d{1,3}(?:\.\d{3})+)$/.test(before)) joined[joined.length - 1] = `${before},${cell}`;
+    else joined.push(cell);
+    return joined;
+  }, []);
 }
 
 /** Leest rijen die uit Excel, Google Sheets of een CSV zijn geplakt. De volgorde van de kolommen maakt niet uit. */
@@ -93,11 +108,12 @@ export function parseRows(text: string): { quotes: Omit<OpenQuote, "id">[]; skip
     const cells = splitRow(line).map((cell) => cell.trim()).filter(Boolean);
     const dateIndex = cells.findIndex((cell) => parseDate(cell));
     // Zoek het bedrag bij voorkeur in een cel met euroteken of decimalen; een offertenummer lijkt anders ook een bedrag.
-    const amounts = cells.map((cell, i) => (i === dateIndex ? null : parseAmount(cell) || null)); // € 0 is geen offerte
+    const amounts = cells.map((cell, i) => (i === dateIndex ? null : parseAmount(cell)));
     const marked = cells.findIndex((cell, i) => amounts[i] !== null && /€|EUR|[.,]\d{2}$/i.test(cell));
     const amountIndex = marked !== -1 ? marked : amounts.findLastIndex((amount) => amount !== null);
     const customer = cells.find((cell, i) => i !== dateIndex && i !== amountIndex && /\p{L}{2}/u.test(cell));
-    if (dateIndex === -1 || amountIndex === -1 || !customer) {
+    // Een bedrag van € 0 is geen offerte.
+    if (dateIndex === -1 || !amounts[amountIndex] || !customer) {
       if (index > 0 || /\d/.test(line)) skipped.push(line.trim()); // de kopregel tellen we niet als fout
       return;
     }

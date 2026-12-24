@@ -12,7 +12,7 @@ export type Fact = {
   opening?: string;
   original?: { title: string; body: string };
 };
-export type Customer = { id: string; name: string; contact: string; initials: string; facts: Fact[] };
+export type Customer = { id: string; name: string; initials: string; facts: Fact[] };
 export type Dossier = { lead: Fact | null; links: Fact[]; facts: Fact[]; missing: SourceId[] };
 
 export const sources: Record<SourceId, { label: string; missing: string }> = {
@@ -28,7 +28,6 @@ export const customers: Customer[] = [
   {
     id: "noordzij",
     name: "Studio Noordzij",
-    contact: "Sanne",
     initials: "SN",
     facts: [
       {
@@ -73,7 +72,6 @@ export const customers: Customer[] = [
   {
     id: "jansen",
     name: "Familie Jansen",
-    contact: "meneer Jansen",
     initials: "FJ",
     facts: [
       {
@@ -119,7 +117,6 @@ export const customers: Customer[] = [
   {
     id: "waterland",
     name: "Hotel Waterland",
-    contact: "Lotte",
     initials: "HW",
     facts: [
       {
@@ -181,7 +178,7 @@ export function buildDossier(customer: Customer, active: readonly SourceId[]): D
 export function dossierToText(customer: Customer, dossier: Dossier): string {
   const block = (title: string, facts: Fact[]) => (facts.length ? [title, ...facts.map((fact) => `- ${fact.text}`), ""] : []);
   return [
-    `${customer.name} (${customer.contact})`,
+    customer.name,
     "",
     ...(dossier.lead?.opening ? ["Begin zo:", `“${dossier.lead.opening}”`, ""] : []),
     ...block("Let op:", dossier.links),
