@@ -55,6 +55,7 @@ test("offerte-demo geeft een aantal aan de juiste dienst, ook in een andere volg
   assert.deepEqual(read("schilder", "40 m2 plafond en muur sauzen"), { plafond: 40, muur: 1, opstart: 1 });
   assert.deepEqual(read("advies", "een workshop en 3 interviews"), { workshop: 1, interview: 3, project: 1 });
   assert.deepEqual(read("installatie", "2 stopcontacten boven en 3 stopcontacten beneden"), { stopcontact: 5, voorrijden: 1 });
+  assert.deepEqual(read("schilder", "0 deuren en 40 m2 muur"), { muur: 40, opstart: 1 });
   assert.deepEqual(read("schilder", "Deur en 40 m2 muur"), { deur: 1, muur: 40, opstart: 1 });
 });
 

@@ -138,6 +138,7 @@ export function buildQuote(text: string, priceList: PriceItem[]): Quote {
     if (existing && !found) return;
     claimed.add(index);
     if (found) claimed.add(found.index);
+    if (found?.value === 0) return; // "0 deuren" is geen regel
     marks.push({
       start: found ? Math.min(tokens[found.index].start, token.start) : token.start,
       end: found ? Math.max(tokens[found.index].end, token.end) : token.end,
