@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { buildQuote, keywordsFor, presets } from "../lib/quote-demo.ts";
 import { buildRadar, daysBetween, parseAmount, parseDate, parseRows, stageFor } from "../lib/follow-up.ts";
+import { contactOf, estimate, followUpMail, getScenario, isFormal, openQuestions, quoteMail, scenarios } from "../lib/system-demo.ts";
 import { buildDossier, customers, dossierToText, sourceIds } from "../lib/dossier.ts";
 import { alwaysForbidden, buildRules, defaultRules, rulesToText } from "../lib/ai-rules.ts";
 
@@ -164,4 +165,40 @@ test("klantdossier toont alleen wat uit aangesloten bronnen komt", () => {
     assert.ok(full.lead.needs.length > 1, `${customer.id}: het belangrijkste punt komt uit meerdere bronnen`);
   }
   assert.deepEqual(buildDossier(customers[0], []), { lead: null, links: [], facts: [], missing: sourceIds });
+});
+
+test("live demo rekent beide voorbeelden goed uit en spreekt de klant goed aan", () => {
+  const run = (id, text) => {
+    const scenario = getScenario(id);
+    const request = text ?? scenario.request;
+    const quote = buildQuote(request, scenario.items);
+    const contact = contactOf(request, quote.customer);
+    return { quote, totals: estimate(quote, scenario), contact, formal: isFormal(contact), mail: followUpMail(quote, scenario, contact, isFormal(contact)), first: quoteMail(quote, scenario, contact, isFormal(contact)) };
+  };
+  const agency = run("bureau");
+  assert.deepEqual(summary(agency.quote), { sessie: 1, campagne: 1, landing: 1, advertentie: 8, nieuwsbrief: 1, project: 1 });
+  assert.equal(agency.quote.customer, "Studio Noordzij");
+  assert.equal(agency.quote.subtotal, 660 + 1760 + 1330 + 1020 + 340 + 360);
+  assert.deepEqual(openQuestions(getScenario("bureau").request, agency.quote, getScenario("bureau")), ["Aantal niet genoemd bij “Nieuwsbrief”. Nu 1 ingevuld."]);
+  assert.equal(agency.totals.labour, agency.quote.subtotal);
+  assert.match(agency.mail.body, /^Hoi Sanne,/);
+  assert.match(agency.mail.body, /Vijf dagen geleden stuurde ik je/);
+
+  const site = run("bouw");
+  assert.deepEqual(summary(site.quote), { groepenkast: 1, warmtepomp: 1, stopcontact: 3, kabel: 12, voorrijden: 1 });
+  assert.equal(site.totals.labour + site.totals.material, site.quote.subtotal);
+  assert.deepEqual(openQuestions(getScenario("bouw").request, site.quote, getScenario("bouw")), []);
+  assert.equal(site.formal, true);
+  assert.match(site.mail.body, /^Beste familie De Boer,/);
+  assert.match(site.mail.body, /wilt u nog iets aanpassen/);
+  assert.match(site.first.body, /vindt u onze offerte/);
+  assert.ok(!site.quote.questions.some((question) => question.includes("adres")));
+
+  // Eigen tekst: zonder naam geen verzonnen aanhef.
+  assert.match(run("bouw", "2 stopcontacten bij Dhr. Visser").mail.body, /^Beste meneer Visser,/);
+  assert.match(run("bouw", "2 stopcontacten bij mevr. Visser").mail.body, /^Beste mevrouw Visser,/);
+  assert.match(run("bureau", "een landingspagina").mail.body, /^Hoi,/);
+  for (const text of ["een landingspagina", "0 advertenties", "hallo", "3 sessies voor maandag"]) {
+    for (const { id } of scenarios) assert.ok(!/undefined|null|NaN/.test(JSON.stringify(Object.values(run(id, text).mail))), text);
+  }
 });

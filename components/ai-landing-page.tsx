@@ -73,9 +73,15 @@ export function AiLandingRoute({ slug }: { slug: string }) {
           <p>{page.lede}</p>
           <div className="center-hero-actions">
             <DemoLink location={`${page.slug}-hero`}>Gratis demo van 15 minuten</DemoLink>
-            <Link className="button-secondary focus-ring" href="/diensten/#prijzen">
-              Bekijk de prijzen <ArrowRight aria-hidden="true" size={17} />
-            </Link>
+            {page.visual === "offerte" ? (
+              <Link className="button-secondary focus-ring" data-track-cta={`${page.slug}-hero-demo`} href="/demo/">
+                Probeer de 60-sec demo <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+            ) : (
+              <Link className="button-secondary focus-ring" href="/diensten/#prijzen">
+                Bekijk de prijzen <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+            )}
           </div>
         </div>
       </section>

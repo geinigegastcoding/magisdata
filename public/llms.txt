@@ -39,6 +39,7 @@ Nederlandse MKB-bedrijven en bureaus van ongeveer 3 tot 40 medewerkers: zakelijk
 - [Homepage](https://magisdata.nl/): aanbod, tijdsbesparing-calculator en veelgestelde vragen
 - [Aanbod en prijzen](https://magisdata.nl/diensten/): de drie pakketten naast elkaar
 - [AI koppelen aan bedrijfssoftware](https://magisdata.nl/ai-koppelen-aan-bedrijfssoftware/): uitleg over API, MCP, rechten en geschikte systemen
+- [Live demo](https://magisdata.nl/demo/): interactieve demo zonder account; van klantmail of spraakmemo naar conceptofferte, klaargezette acties in e-mail, CRM en boekhouding, en een opvolgmail op dag 5. Vaste regels en voorbeeldgegevens, geen echte koppeling
 - [AI Offerte-assistent](https://magisdata.nl/ai-offerte-assistent/): hoe een aanvraag of spraakmemo een conceptofferte wordt
 - [AI-automatisering voor het MKB](https://magisdata.nl/ai-automatisering-mkb/): geschikte processen, aanpak en kosten
 - [Over MagisData](https://magisdata.nl/over-ons/): werkwijze en uitgangspunten

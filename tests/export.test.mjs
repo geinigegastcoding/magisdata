@@ -118,6 +118,21 @@ test("gratis tools en koppelingen zijn compleet en vindbaar", { skip }, () => {
   [...tools, ...integrations].forEach((page) => assert.ok(llms.includes(site + page.path), `llms.txt mist ${page.path}`));
 });
 
+test("de live demo is vindbaar, gelinkt en eerlijk over wat hij is", { skip }, () => {
+  const demo = indexable.find((page) => page.path === "/demo/");
+  assert.equal(demo.canonical, `${site}/demo/`);
+  assert.equal(demo.ogUrl, `${site}/demo/`);
+  const types = nodes(demo).map((node) => node["@type"]);
+  ["WebPage", "BreadcrumbList", "WebApplication", "FAQPage"].forEach((type) => assert.ok(types.includes(type), type));
+  assert.ok(read("sitemap.xml").includes(`<loc>${site}/demo/</loc>`));
+  assert.ok(read("llms.txt").includes(`${site}/demo/`));
+  assert.match(demo.html, /zonder echte AI of koppeling/);
+  assert.match(demo.html, /Wil je dit op jouw eigen software en tarieflijst\?[\s\S]*href="\/contact\/"[^>]*>[^<]*Plan een gratis 15-min scan/);
+  ["/", "/ai-offerte-assistent/"].forEach((path) => {
+    assert.match(pages.find((page) => page.path === path).html, /href="\/demo\/"[^>]*>[^<]*Probeer de 60-sec demo/, path);
+  });
+});
+
 test("de film en zijn poster bestaan en staan met de juiste gegevens in de JSON-LD", { skip }, () => {
   const page = pages.find((item) => item.path === "/ai-offerte-assistent/");
   const video = nodes(page).find((node) => node["@type"] === "VideoObject");

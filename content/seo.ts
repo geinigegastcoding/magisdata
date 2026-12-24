@@ -45,6 +45,13 @@ export const seoRoutes: SeoRoute[] = [
       "Bekijk het aanbod: AI-Systeem Implementatie vanaf €1.495, Volledige AI-Uitrol vanaf €2.495 en de AI-Werkplek Praktijkcursus voor €495. Prijzen excl. btw.",
     lastModified
   },
+  {
+    path: "/demo/",
+    title: "Live demo: zie een AI-systeem voor je werken | MagisData",
+    description:
+      "Kies een klantmail of spraakmemo en zie de conceptofferte, de acties in je software en de opvolgmail ontstaan. Gratis live demo, zonder account of gesprek.",
+    lastModified
+  },
   ...aiLandingPages.map((page) => ({
     path: `/${page.slug}/`,
     ...landingSeo[page.slug],

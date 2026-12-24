@@ -42,9 +42,9 @@ export function AiHomepage() {
           </p>
           <div className="center-hero-actions">
             <DemoLink location="hero">Gratis demo van 15 minuten</DemoLink>
-            <a className="button-secondary focus-ring" href="#rekenen">
-              Bereken je tijdsbesparing <ArrowRight aria-hidden="true" size={17} />
-            </a>
+            <Link className="button-secondary focus-ring" data-track-cta="home-hero-demo" href="/demo/">
+              Probeer de 60-sec demo <ArrowRight aria-hidden="true" size={17} />
+            </Link>
           </div>
           <div className="hero-tools center-hero-tools" aria-label="Voorbeelden van AI-platforms waarmee we werken">
             <span className="hero-tools-label">Onder meer met</span>
@@ -64,7 +64,7 @@ export function AiHomepage() {
           </div>
           <OfferDemo />
           <p className="section-more">
-            <Link className="button-primary focus-ring" data-track-cta="home-offerte-demo" href="/gratis-tools/offerte-demo/">
+            <Link className="button-primary focus-ring" data-track-cta="home-live-demo" href="/demo/">
               Probeer het met je eigen aanvraag <ArrowRight aria-hidden="true" size={17} />
             </Link>
             <Link className="text-link" href="/ai-offerte-assistent/#film">

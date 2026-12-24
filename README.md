@@ -19,6 +19,7 @@ npm test           # logica + controle van out/ (draai eerst build)
 | Koppelingen per programma, met bronnen | `content/integrations.ts` |
 | Gratis tools (teksten) | `content/tools.ts` |
 | Gratis tools (rekenregels) | `lib/quote-demo.ts`, `lib/follow-up.ts`, `lib/dossier.ts`, `lib/ai-rules.ts` |
+| Live demo (`/demo/`, ook `?voorbeeld=bouw`) | `lib/system-demo.ts`, `components/tools/system-demo.tsx` |
 | Promovideo (breed en staand) | `video/`, gegevens voor de site in `content/film.ts` |
 | Titels, omschrijvingen, sitemap | `content/seo.ts` |
 | Structured data | `schemas/seo.ts` |

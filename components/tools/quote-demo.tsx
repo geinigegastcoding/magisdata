@@ -2,34 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { ChevronDown, CircleHelp, PencilLine, Plus, Sparkles, X } from "lucide-react";
+import { euro, MarkedText } from "@/components/tools/quote-parts";
 import { CopyButton, PrintButton, TakeAlongButton } from "@/components/tools/tool-actions";
 import { trackEvent } from "@/lib/analytics-consent";
 import { formatAmount } from "@/lib/follow-up";
-import { buildQuote, keywordsFor, presets, type Mark, type PriceItem, type Quote } from "@/lib/quote-demo";
+import { buildQuote, keywordsFor, presets, type PriceItem, type Quote } from "@/lib/quote-demo";
 
-const euro = (amount: number) => `€ ${formatAmount(Math.round(amount * 100) / 100)}`;
 const plainUnits = new Set(["stuk", "keer", ""]);
 const quantityLabel = (quantity: number, item: PriceItem) =>
   `${formatAmount(quantity)}${plainUnits.has(item.unit) ? "" : ` ${item.unit}`} × ${euro(item.price)}`;
-
-function MarkedText({ text, marks }: { text: string; marks: Mark[] }) {
-  let cursor = 0;
-  return (
-    <p className="quote-read">
-      {marks.map((mark, index) => {
-        const before = text.slice(cursor, mark.start);
-        cursor = mark.end;
-        return (
-          <span key={mark.start}>
-            {before}
-            <mark className={`is-${mark.kind}`} style={{ animationDelay: `${index * 140}ms` }}>{text.slice(mark.start, mark.end)}</mark>
-          </span>
-        );
-      })}
-      {text.slice(cursor)}
-    </p>
-  );
-}
 
 function quoteToText(quote: Quote, vat: number) {
   const tax = (quote.subtotal * vat) / 100;

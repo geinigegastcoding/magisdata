@@ -104,7 +104,7 @@ export function FaqSection({ title, faqs }: { title: string; faqs: Faq[] }) {
   );
 }
 
-export function FinalCta({ title, location }: { title: string; location: string }) {
+export function FinalCta({ title, location, label }: { title: string; location: string; label?: string }) {
   return (
     <section className="ai-final-cta">
       <div className="container final-cta-inner" data-scroll-reveal>
@@ -113,7 +113,7 @@ export function FinalCta({ title, location }: { title: string; location: string 
           <h2>{title}</h2>
           <p>15 minuten, gratis en vrijblijvend.</p>
         </div>
-        <DemoLink location={location} />
+        <DemoLink location={location}>{label}</DemoLink>
       </div>
     </section>
   );

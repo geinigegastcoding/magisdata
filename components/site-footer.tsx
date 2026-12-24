@@ -10,6 +10,7 @@ const solutionLinks = [
 ];
 
 const toolLinks = [
+  { label: "Live demo", href: "/demo/" },
   { label: "Offerte-demo", href: "/gratis-tools/offerte-demo/" },
   { label: "Opvolg-radar", href: "/gratis-tools/offertes-opvolgen/" },
   { label: "Klantdossier-demo", href: "/gratis-tools/klantdossier/" },
