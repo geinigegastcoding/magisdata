@@ -13,7 +13,7 @@ export function ToolTiles({ compact = false }: { compact?: boolean }) {
   const items = [
     // Op de homepage alleen de drie delen van het systeem; de calculator staat daar al.
     ...(compact ? tiles.slice(0, 3) : tiles),
-    { icon: Cable, title: "Koppelingen", text: "Kies je programma’s en zie wat er mogelijk wordt.", href: "/koppelingen/" },
+    { icon: Cable, title: "Koppelingen", text: "Zie wat AI doet in de software die je al hebt.", href: "/koppelingen/" },
     ...(compact ? [] : [{ icon: Clock3, title: "Tijdsbesparing", text: "Reken uit wat terugkerend werk je kost.", href: "/#rekenen" }])
   ];
 

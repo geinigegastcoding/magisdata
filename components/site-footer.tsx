@@ -11,6 +11,7 @@ const solutionLinks = [
 
 const toolLinks = [
   { label: "Live demo", href: "/demo/" },
+  { label: "Alle gratis tools", href: "/gratis-tools/" },
   { label: "Offerte-demo", href: "/gratis-tools/offerte-demo/" },
   { label: "Opvolg-radar", href: "/gratis-tools/offertes-opvolgen/" },
   { label: "Klantdossier-demo", href: "/gratis-tools/klantdossier/" },
@@ -20,7 +21,6 @@ const toolLinks = [
 
 const companyLinks = [
   { label: "Over ons", href: "/over-ons/" },
-  { label: "MagisData Nieuws", href: "/nieuws/" },
   { label: "Contact", href: "/contact/" },
   { label: "Privacybeleid", href: "/privacybeleid/" },
   { label: "Algemene voorwaarden", href: "/algemene-voorwaarden/" }

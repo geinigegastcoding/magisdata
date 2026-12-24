@@ -5,7 +5,7 @@
 ## Feiten
 
 - Bedrijfsnaam: MagisData
-- Oprichter: Daniël Magis
+- Oprichter: Daniël Magis (15), bouwt sinds ongeveer zijn tiende websites en software, werkt ruim 3,5 jaar intensief met AI en maakt de Nederlandse AI-podcast Morgen Begint Nu
 - Vestigingsplaats: Voorschoten, Nederland
 - Werkgebied: heel Nederland
 - Taal: Nederlands
@@ -42,7 +42,7 @@ Nederlandse MKB-bedrijven en bureaus van ongeveer 3 tot 40 medewerkers: zakelijk
 - [Live demo](https://magisdata.nl/demo/): interactieve demo zonder account; van klantmail of spraakmemo naar conceptofferte, klaargezette acties in e-mail, CRM en boekhouding, en een opvolgmail op dag 5. Vaste regels en voorbeeldgegevens, geen echte koppeling
 - [AI Offerte-assistent](https://magisdata.nl/ai-offerte-assistent/): hoe een aanvraag of spraakmemo een conceptofferte wordt
 - [AI-automatisering voor het MKB](https://magisdata.nl/ai-automatisering-mkb/): geschikte processen, aanpak en kosten
-- [Over MagisData](https://magisdata.nl/over-ons/): werkwijze en uitgangspunten
+- [Over MagisData](https://magisdata.nl/over-ons/): wie Daniël Magis is en waarom je direct met de bouwer schakelt
 - [Contact](https://magisdata.nl/contact/): vrijblijvende AI-Systeem Demo van 15 minuten aanvragen
 
 ## Gratis tools
@@ -71,7 +71,6 @@ Per programma staat er wat AI kan lezen, wat AI kan klaarzetten en wat niet kan,
 
 ## Optioneel
 
-- [MagisData Nieuws](https://magisdata.nl/nieuws/): artikelen over AI in gewone taal
 - [Privacybeleid](https://magisdata.nl/privacybeleid/)
 - [Algemene voorwaarden](https://magisdata.nl/algemene-voorwaarden/)
 

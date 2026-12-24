@@ -27,7 +27,7 @@ test("legacy webdesign and SEO URLs redirect in one hop, with and without slash"
   [
     "webontwikkeling", "website-onderhoud", "seo-diensten", "geo-optimalisatie", "aeo-optimalisatie", "lokale-seo",
     "seo-bureau-leiden", "online-marketing-bureau", "conversie-optimalisatie", "strategisch-advies", "ai-vindbaarheid",
-    "roi-calculator", "cases", "inzichten", "status"
+    "roi-calculator", "cases", "inzichten", "nieuws", "status"
   ].forEach((slug) => {
     assert.ok(sources.has(`/${slug}`) && sources.has(`/${slug}/`), slug);
     assert.ok(!existsSync(new URL(`../app/${slug}/page.tsx`, import.meta.url)), `${slug} is geen route meer`);

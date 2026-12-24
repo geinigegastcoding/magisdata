@@ -45,12 +45,15 @@
 /over-magisdata/ /over-ons/ 301
 /status /contact/ 301
 /status/ /contact/ 301
-/inzichten /nieuws/ 301
-/inzichten/ /nieuws/ 301
-/insights /nieuws/ 301
-/insights/ /nieuws/ 301
+/inzichten /diensten/ 301
+/inzichten/ /diensten/ 301
+/insights /diensten/ 301
+/insights/ /diensten/ 301
+/nieuws /diensten/ 301
+/nieuws/ /diensten/ 301
 
 # Splats onderaan: Cloudflare wil statische regels eerst.
 /cases/* /diensten/ 301
-/inzichten/* /nieuws/ 301
-/insights/* /nieuws/ 301
+/inzichten/* /diensten/ 301
+/insights/* /diensten/ 301
+/nieuws/* /diensten/ 301

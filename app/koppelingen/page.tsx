@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { FaqSection, FinalCta } from "@/components/site-sections";
-import { IntegrationPicker } from "@/components/tools/integration-picker";
+import { WorkflowShowcase } from "@/components/workflow-showcase";
 import { integrationPages, integrationPath, integrations } from "@/content/integrations";
 import type { Faq } from "@/content/offer";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
@@ -54,9 +54,10 @@ export default function IntegrationsPage() {
         <Breadcrumbs items={crumbs} />
         <div className="container">
           <header className="tool-header">
-            <h1>Kies je software. Zie wat AI ermee doet.</h1>
+            <h1>Zo werkt AI in jouw software.</h1>
+            <p>Je programma’s blijven staan. AI zet het werk klaar, jij keurt goed.</p>
           </header>
-          <IntegrationPicker />
+          <WorkflowShowcase />
         </div>
       </section>
 

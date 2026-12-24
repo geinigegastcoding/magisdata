@@ -76,7 +76,7 @@ export const tools: ToolPage[] = [
     name: "Klantdossier-demo",
     tile: "Zie wat je weet voordat je opneemt.",
     title: "Je klant belt. Wat weet je al?",
-    lede: "Klik op een bron en zie het dossier groeien.",
+    lede: "Alles uit je programma’s op één pagina. Zet een bron uit en zie wat je mist.",
     seoTitle: "Klantdossier met AI: gratis demo voor het MKB | MagisData",
     seoDescription:
       "Zie hoe AI losse informatie uit e-mail, offertes, facturen, agenda en CRM samenvat tot één klantdossier. Interactieve demo met voorbeeldklanten, zonder account.",

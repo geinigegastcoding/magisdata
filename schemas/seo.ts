@@ -63,6 +63,7 @@ export function personSchema() {
     alternateName: "Daniel Magis",
     url: absoluteUrl("/over-ons/"),
     jobTitle: "Oprichter van MagisData",
+    description: "Bouwt AI-systemen op bestaande bedrijfssoftware en maakt de Nederlandse AI-podcast Morgen Begint Nu.",
     worksFor: {
       "@id": `${siteUrl}/#organization`
     },
@@ -124,28 +125,6 @@ export function packageServiceSchemas() {
       offer: item
     })
   );
-}
-
-export function newsArticleSchema(article: {
-  path: string;
-  title: string;
-  summary: string;
-  datePublished: string;
-  image?: string;
-}) {
-  return {
-    "@type": "BlogPosting",
-    "@id": `${absoluteUrl(article.path)}#article`,
-    headline: article.title,
-    description: article.summary,
-    image: article.image ? absoluteUrl(article.image) : defaultImage,
-    datePublished: article.datePublished,
-    dateModified: article.datePublished,
-    inLanguage: "nl-NL",
-    author: { "@id": `${siteUrl}/#founder` },
-    publisher: { "@id": `${siteUrl}/#organization` },
-    mainEntityOfPage: absoluteUrl(article.path)
-  };
 }
 
 export function professionalServiceSchema() {

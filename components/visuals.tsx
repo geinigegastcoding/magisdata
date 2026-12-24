@@ -1,93 +1,55 @@
-import {
-  Cable,
-  CalendarDays,
-  Check,
-  Clock3,
-  FileText,
-  FolderOpen,
-  KanbanSquare,
-  Mail,
-  Mic,
-  Radar,
-  ReceiptText,
-  ScrollText,
-  Send,
-  Table2,
-  Users,
-  type LucideIcon
-} from "lucide-react";
+import { Check, FileText, Mail, Mic, ReceiptText, Send, Table2, UserCheck, Users, X, type LucideIcon } from "lucide-react";
 
-// Beelden in de stijl van de hero: dunne cirkelbanen met satellieten, vlak en zonder glow.
-// De animaties spelen één keer af zodra het beeld in zicht komt (ScrollObserver) en eindigen in de rusttoestand.
+// Vlakke, concrete beelden zonder glow. Animaties spelen één keer af zodra het beeld in zicht komt (ScrollObserver).
 
-const orbits = {
-  software: {
-    label: "Eén AI-systeem in het midden, verbonden met e-mail, agenda, CRM, facturatie, projecten en tarieven",
-    items: [
-      { label: "E-mail", icon: Mail },
-      { label: "Agenda", icon: CalendarDays },
-      { label: "CRM", icon: Users },
-      { label: "Facturatie", icon: ReceiptText },
-      { label: "Projecten", icon: KanbanSquare },
-      { label: "Tarieven", icon: Table2 }
-    ]
-  },
-  work: {
-    label: "Eén AI-systeem in het midden, dat aanvragen, offertes, opvolging, dossiers en administratie voorbereidt",
-    items: [
-      { label: "Aanvragen", icon: Mail },
-      { label: "Offertes", icon: FileText },
-      { label: "Opvolging", icon: Send },
-      { label: "Dossiers", icon: FolderOpen },
-      { label: "Administratie", icon: ReceiptText }
-    ]
-  },
-  tools: {
-    label: "Zes gratis tools: offerte-demo, opvolg-radar, klantdossier, AI-spelregels, koppelingen en tijdsbesparing",
-    items: [
-      { label: "Offerte", icon: FileText },
-      { label: "Opvolgen", icon: Radar },
-      { label: "Dossier", icon: FolderOpen },
-      { label: "Spelregels", icon: ScrollText },
-      { label: "Koppelen", icon: Cable },
-      { label: "Rekenen", icon: Clock3 }
-    ]
-  }
-} satisfies Record<string, { label: string; items: { label: string; icon: LucideIcon }[] }>;
+type FlowRow = { icon: LucideIcon; title: string; text: string; tag: string };
+const flows: Record<"work" | "software", FlowRow[]> = {
+  work: [
+    { icon: Mail, title: "Aanvraag", text: "Uit je mailbox of een spraakmemo", tag: "Binnen" },
+    { icon: FileText, title: "Conceptofferte", text: "Je eigen tarieven en huisstijl", tag: "Concept" },
+    { icon: Send, title: "Opvolging", text: "Bericht klaar als het stil blijft", tag: "Concept" }
+  ],
+  software: [
+    { icon: Mail, title: "Outlook of Gmail", text: "De aanvraag", tag: "Lezen" },
+    { icon: Users, title: "Je CRM", text: "De klant en eerdere afspraken", tag: "Lezen" },
+    { icon: Table2, title: "Je tarieflijst", text: "Actuele prijzen", tag: "Lezen" },
+    { icon: ReceiptText, title: "Je boekhouding", text: "De offerte", tag: "Concept" }
+  ]
+};
 
-export type OrbitVariant = keyof typeof orbits;
-
-export function Orbit({ variant }: { variant: OrbitVariant }) {
-  const { label, items } = orbits[variant];
-  const nodes = items.map((item, index) => {
-    const angle = (index / items.length) * 2 * Math.PI - Math.PI / 2;
-    // Afgerond, zodat server en browser exact dezelfde waarde schrijven.
-    return { ...item, x: (50 + 39 * Math.cos(angle)).toFixed(2), y: (50 + 39 * Math.sin(angle)).toFixed(2) };
-  });
-
+/** Vaste stappenkaart: in één blik leesbaar, zonder klikken. */
+export function FlowCard({ variant }: { variant: keyof typeof flows }) {
   return (
-    <div aria-label={label} className="orbit" data-scroll-reveal role="img">
-      <svg aria-hidden="true" className="orbit-lines" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="39" />
-        <circle className="is-inner" cx="50" cy="50" r="24" />
-        {nodes.map((node) => <line key={node.label} x1="50" x2={node.x} y1="50" y2={node.y} />)}
-        <g className="orbit-dots">
-          <circle cx="50" cy="26" r="0.9" />
-          <circle cx="29.2" cy="62" r="0.6" />
-          <circle cx="70.8" cy="62" r="0.6" />
-        </g>
-      </svg>
-      <div className="orbit-core"><strong>M</strong><span>AI-systeem</span></div>
-      {nodes.map(({ icon: Icon, ...node }, index) => (
-        <div
-          className="orbit-node"
-          key={node.label}
-          style={{ left: `${node.x}%`, top: `${node.y}%`, animationDelay: `${250 + index * 110}ms` }}
-        >
-          <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
-          <span>{node.label}</span>
-        </div>
+    <ol className="flow-card" data-scroll-reveal>
+      {flows[variant].map(({ icon: Icon, ...row }) => (
+        <li key={row.title}>
+          <span aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>
+          <div><strong>{row.title}</strong><small>{row.text}</small></div>
+          <em>{row.tag}</em>
+        </li>
       ))}
+      <li className="is-you">
+        <span aria-hidden="true"><UserCheck size={22} strokeWidth={1.7} /></span>
+        <div><strong>Jij keurt goed</strong><small>Pas daarna gaat er iets de deur uit</small></div>
+      </li>
+    </ol>
+  );
+}
+
+const before = ["Aanvraag lezen", "Klant en tarieven opzoeken", "Alles overtypen", "Offerte opmaken", "Zelf aan opvolgen denken"];
+const after = ["Concept nakijken", "Aanpassen waar nodig", "Versturen"];
+
+export function BeforeAfter() {
+  return (
+    <div className="before-after" data-scroll-reveal>
+      <div>
+        <p>Nu doe je zelf</p>
+        <ul>{before.map((item) => <li key={item}><X aria-hidden="true" size={17} /> {item}</li>)}</ul>
+      </div>
+      <div className="is-after">
+        <p>Met AI blijft over</p>
+        <ul>{after.map((item) => <li key={item}><Check aria-hidden="true" size={17} strokeWidth={2.6} /> {item}</li>)}</ul>
+      </div>
     </div>
   );
 }

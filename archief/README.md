@@ -5,7 +5,7 @@ gebouwd, niet gecontroleerd door TypeScript en niet meegeleverd aan bezoekers.
 
 - `app/`: het webdesignportfolio (`cases`), de oude kennisbank (`inzichten`), de statuspagina en een
   losse hero-variant.
-- `content/`: de teksten van de oude webdesign- en SEO-pagina's.
+- `content/`: de teksten van de oude webdesign- en SEO-pagina's, en `nieuws.ts` van MagisData Nieuws (weg sinds december 2026).
 - `docs/`: SEO-plannen, audits en zoekwoordenlijsten uit de webdesignperiode.
 
 De beeldbestanden van het portfolio staan in `scripts/source-assets/public-originals`. De oude URL's

@@ -7,15 +7,11 @@ import { trackEvent } from "@/lib/analytics-consent";
 import { buildDossier, customers, dossierToText, sourceIds, sources, type SourceId } from "@/lib/dossier";
 
 const icons: Record<SourceId, LucideIcon> = { mail: Mail, offertes: FileText, facturen: ReceiptText, agenda: CalendarDays, crm: Users };
-const nodes = sourceIds.map((id, index) => {
-  const angle = (index / sourceIds.length) * 2 * Math.PI - Math.PI / 2;
-  return { id, icon: icons[id], x: (50 + 38 * Math.cos(angle)).toFixed(2), y: (50 + 38 * Math.sin(angle)).toFixed(2) };
-});
 
 export function DossierDemo() {
   const [customerId, setCustomerId] = useState(customers[0].id);
-  // Begin met één bron: zo zie je het dossier groeien bij elke bron die je aanzet.
-  const [active, setActive] = useState<SourceId[]>(["offertes"]);
+  // Begin compleet: het dossier is meteen leesbaar, uitzetten laat zien wat je dan mist.
+  const [active, setActive] = useState<SourceId[]>([...sourceIds]);
   const customer = customers.find((item) => item.id === customerId)!;
   const dossier = buildDossier(customer, active);
   const all = active.length === sourceIds.length;
@@ -35,17 +31,13 @@ export function DossierDemo() {
             ))}
           </div>
 
-          <div aria-label="Bronnen" className="orbit is-visible dossier-orbit" role="group">
-            <svg aria-hidden="true" className="orbit-lines" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="38" /><circle className="is-inner" cx="50" cy="50" r="24" />
-              {nodes.map((node) => <line className={active.includes(node.id) ? "is-on" : undefined} key={node.id} x1="50" x2={node.x} y1="50" y2={node.y} />)}
-            </svg>
-            <div aria-hidden="true" className="orbit-core"><strong>{customer.initials}</strong><span>belt je</span></div>
-            {nodes.map(({ id, icon: Icon, x, y }) => {
+          <div aria-label="Bronnen" className="dossier-list" role="group">
+            {sourceIds.map((id) => {
+              const Icon = icons[id];
               const on = active.includes(id);
               return (
-                <button aria-pressed={on} className="orbit-node" key={id} onClick={() => change(on ? active.filter((item) => item !== id) : [...active, id])} style={{ left: `${x}%`, top: `${y}%` }} type="button">
-                  <Icon aria-hidden="true" size={20} strokeWidth={1.8} /><span>{sources[id].label}</span>
+                <button aria-pressed={on} key={id} onClick={() => change(on ? active.filter((item) => item !== id) : [...active, id])} type="button">
+                  <Icon aria-hidden="true" size={20} strokeWidth={1.8} /><span>{sources[id].label}</span><em aria-hidden="true">{on ? "Aangesloten" : "Uit"}</em>
                 </button>
               );
             })}

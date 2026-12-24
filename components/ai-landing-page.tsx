@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FilmSection } from "@/components/film-section";
 import { JsonLd } from "@/components/json-ld";
 import { DemoLink, FaqSection, FinalCta, StepList, TileGrid } from "@/components/site-sections";
-import { OfferDemo, Orbit } from "@/components/visuals";
+import { BeforeAfter, FlowCard, OfferDemo } from "@/components/visuals";
 import { aiLandingPages, getAiLandingPage, type TileIcon } from "@/content/ai-landing-pages";
 import { getPackage, priceLabel } from "@/content/offer";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
@@ -75,7 +75,7 @@ export function AiLandingRoute({ slug }: { slug: string }) {
             <DemoLink location={`${page.slug}-hero`}>Gratis demo van 15 minuten</DemoLink>
             {page.visual === "offerte" ? (
               <Link className="button-secondary focus-ring" data-track-cta={`${page.slug}-hero-demo`} href="/demo/">
-                Probeer de 60-sec demo <ArrowRight aria-hidden="true" size={17} />
+                Probeer de live demo <ArrowRight aria-hidden="true" size={17} />
               </Link>
             ) : (
               <Link className="button-secondary focus-ring" href="/diensten/#prijzen">
@@ -99,9 +99,9 @@ export function AiLandingRoute({ slug }: { slug: string }) {
           </div>
         </section>
       ) : (
-        <section className="ai-section orbit-section">
-          <div className="container orbit-grid">
-            <Orbit variant={page.visual} />
+        <section className="ai-section split-section">
+          <div className="container split-grid">
+            {page.visual === "work" ? <BeforeAfter /> : <FlowCard variant="software" />}
             <div data-scroll-reveal>
               <p className="section-kicker">Kort antwoord</p>
               <h2>{page.answer.question}</h2>

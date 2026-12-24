@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { DemoLink, FaqSection, FinalCta, PricingSection } from "@/components/site-sections";
-import { Orbit } from "@/components/visuals";
+import { FlowCard } from "@/components/visuals";
 import type { Faq } from "@/content/offer";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
 import { breadcrumbSchema, faqSchema, graphSchema, packageServiceSchemas, webPageSchema } from "@/schemas/seo";
@@ -50,7 +50,7 @@ export default function ServicesPage() {
     <main>
       <JsonLd data={schema} />
       <section className="bg-blue-soft">
-        <div className="container orbit-grid services-hero">
+        <div className="container split-grid services-hero">
           <div>
             <p className="section-kicker">AI-systemen en prijzen</p>
             <h1>Eén AI-systeem op je eigen software.</h1>
@@ -60,7 +60,7 @@ export default function ServicesPage() {
               <Link className="text-link" href="/#rekenen">Bereken je tijdsbesparing <ArrowRight aria-hidden="true" size={17} /></Link>
             </div>
           </div>
-          <Orbit variant="work" />
+          <FlowCard variant="work" />
         </div>
       </section>
 

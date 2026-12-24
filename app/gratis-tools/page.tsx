@@ -3,7 +3,6 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { FinalCta } from "@/components/site-sections";
 import { ToolTiles } from "@/components/tools/tool-tiles";
-import { Orbit } from "@/components/visuals";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
 import { toolPath, tools } from "@/content/tools";
 import { breadcrumbSchema, collectionPageSchema, graphSchema } from "@/schemas/seo";
@@ -31,13 +30,12 @@ export default function ToolsPage() {
       />
       <section className="bg-blue-soft">
         <Breadcrumbs items={crumbs} />
-        <div className="container orbit-grid services-hero">
+        <div className="container split-grid is-single services-hero">
           <div>
             <p className="section-kicker">Gratis tools</p>
             <h1>Eerst proberen. Dan pas praten.</h1>
             <p>Geen account en geen e-mailadres nodig. Wat je invult, blijft in je browser.</p>
           </div>
-          <Orbit variant="tools" />
         </div>
       </section>
       <section className="ai-section tiles-section">

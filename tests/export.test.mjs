@@ -129,7 +129,7 @@ test("de live demo is vindbaar, gelinkt en eerlijk over wat hij is", { skip }, (
   assert.match(demo.html, /zonder echte AI of koppeling/);
   assert.match(demo.html, /Wil je dit op jouw eigen software en tarieflijst\?[\s\S]*href="\/contact\/"[^>]*>[^<]*Plan een gratis 15-min scan/);
   ["/", "/ai-offerte-assistent/"].forEach((path) => {
-    assert.match(pages.find((page) => page.path === path).html, /href="\/demo\/"[^>]*>[^<]*Probeer de 60-sec demo/, path);
+    assert.match(pages.find((page) => page.path === path).html, /href="\/demo\/"[^>]*>[^<]*Probeer de live demo/, path);
   });
 });
 
@@ -149,6 +149,15 @@ test("robots.txt en llms.txt staan goed", { skip }, () => {
 
   const paths = new Set(indexable.map((page) => site + page.path));
   [...read("llms.txt").matchAll(/\]\((https:[^)]*)\)/g)].forEach((match) => assert.ok(paths.has(match[1]), match[1]));
+});
+
+test("korte navigatie, geen Kennis meer en geen ongemeten tijdsclaim", { skip }, () => {
+  pages.forEach((page) => {
+    assert.doesNotMatch(page.html, /href="\/nieuws|60[- ]sec/, page.path);
+    const nav = page.html.match(/<nav aria-label="Primaire navigatie"[\s\S]*?<\/details>/)[0];
+    const links = new Set([...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]));
+    assert.deepEqual([...links].sort(), ["/", "/contact/", "/demo/", "/diensten/", "/koppelingen/", "/over-ons/"], page.path);
+  });
 });
 
 test("geen oude bureauteksten of verzonnen klanten op de site", { skip }, () => {

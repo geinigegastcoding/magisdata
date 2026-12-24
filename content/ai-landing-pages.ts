@@ -88,13 +88,13 @@ export const aiLandingPages: AiLandingPage[] = [
       }
     ],
     ctaTitle: "Is jouw software te koppelen?",
-    tryLink: { label: "Kies je eigen software", href: "/koppelingen/" }
+    tryLink: { label: "Bekijk alle koppelingen", href: "/koppelingen/" }
   },
   {
     slug: "ai-offerte-assistent",
     navLabel: "AI Offerte-assistent",
     eyebrow: "AI Offerte- & Intake-Assistent",
-    title: "Van klantaanvraag naar conceptofferte in 60 seconden.",
+    title: "Van klantaanvraag naar conceptofferte, zonder overtypen.",
     lede: "Spreek een memo in of stuur de aanvraag door. Jij controleert en verstuurt.",
     serviceName: "AI Offerte- & Intake-Assistent",
     packageId: "pilot",
@@ -102,7 +102,7 @@ export const aiLandingPages: AiLandingPage[] = [
     answer: {
       question: "Wat is een AI offerte-assistent?",
       text:
-        "Een AI offerte-assistent zet een klantaanvraag, e-mail of spraakmemo om in een conceptofferte. Hij gebruikt je eigen tarieven en sjabloon en markeert wat nog ontbreekt. Na de inrichting staat een concept in ongeveer 60 seconden klaar."
+        "Een AI offerte-assistent zet een klantaanvraag, e-mail of spraakmemo om in een conceptofferte. Hij gebruikt je eigen tarieven en sjabloon en markeert wat nog ontbreekt. Jij hoeft niets over te typen: je leest het concept na en verstuurt het."
     },
     tiles: {
       kicker: "Wat hij overneemt",

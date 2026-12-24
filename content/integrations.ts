@@ -320,29 +320,3 @@ export const integrations: Integration[] = [
 export const integrationPages = integrations.filter((item): item is Integration & { page: NonNullable<Integration["page"]> } => Boolean(item.page));
 
 export const integrationPath = (id: string) => `/koppelingen/${id}/`;
-
-export type Possibility = { title: string; from: string; to: string };
-
-/** Wat er mogelijk wordt met de gekozen combinatie. Eén pakket geeft een begin, twee pakketten geven een workflow. */
-export function possibilities(selected: Integration[]): Possibility[] {
-  const first = (category: Category) => selected.find((item) => item.category === category)?.name;
-  const mail = first("mail");
-  const crm = first("crm");
-  const finance = first("finance");
-  const projects = first("projects");
-  // Bij deze pakketten maakt AI geen offerte in het pakket zelf; zie de limieten hierboven.
-  const quoteTarget = selected.find((item) => ["moneybird", "exact-online", "teamleader"].includes(item.id))?.name;
-
-  return [
-    mail && (quoteTarget ?? finance) && { title: "Aanvraag wordt conceptofferte", from: mail, to: quoteTarget ?? "Je eigen sjabloon" },
-    mail && crm && { title: "Stille deals krijgen een bericht", from: crm, to: mail },
-    mail && finance && { title: "Betaalherinnering staat klaar", from: finance, to: mail },
-    crm && finance && { title: "Klantdossier voor je belt", from: `${crm} + ${finance}`, to: "Korte samenvatting" },
-    mail && projects && { title: "E-mail wordt taak met deadline", from: mail, to: projects },
-    crm && projects && { title: "Gewonnen deal wordt project", from: crm, to: projects },
-    mail && !crm && !finance && !projects && { title: "Antwoord staat klaar als concept", from: mail, to: mail },
-    crm && !mail && { title: "Gespreksnotitie wordt vervolgtaak", from: "Je notitie", to: crm },
-    finance && !mail && { title: "Overzicht van wat nog openstaat", from: finance, to: "Korte lijst" },
-    projects && !mail && !crm && { title: "Weekoverzicht van je projecten", from: projects, to: "Korte samenvatting" }
-  ].filter((item): item is Possibility => Boolean(item)).slice(0, 4);
-}

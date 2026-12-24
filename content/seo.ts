@@ -61,7 +61,7 @@ export const seoRoutes: SeoRoute[] = [
     path: "/koppelingen/",
     title: "AI koppelen aan Outlook, Moneybird, HubSpot en meer",
     description:
-      "Kies de programma's die je gebruikt en zie direct welke AI-workflows mogelijk worden. Van Outlook en Exact Online tot HubSpot, Pipedrive en Teamleader.",
+      "Zie wat AI klaarzet in de programma's die je al gebruikt, met voorbeelden per bedrijf. Van Outlook en Exact Online tot HubSpot, Pipedrive en Teamleader.",
     lastModified
   },
   ...integrationPages.map((item) => ({
@@ -80,9 +80,9 @@ export const seoRoutes: SeoRoute[] = [
   ...tools.map((tool) => ({ path: toolPath(tool.slug), title: tool.seoTitle, description: tool.seoDescription, lastModified })),
   {
     path: "/over-ons/",
-    title: "Over MagisData: AI-systemen die in je werk passen",
+    title: "Over Daniël Magis, de bouwer achter MagisData",
     description:
-      "MagisData is de AI-studio van Daniël Magis in Voorschoten. We koppelen AI aan bestaande bedrijfssoftware voor MKB-bedrijven en bureaus in heel Nederland.",
+      "Daniël Magis (15) bouwt sinds zijn tiende websites en software en werkt ruim 3,5 jaar intensief met AI. Bij MagisData schakel je direct met de bouwer.",
     lastModified
   },
   {
@@ -120,14 +120,12 @@ type PageMetadata = {
   title: string;
   description: string;
   indexable?: boolean;
-  image?: { url: string; alt: string };
-  article?: { publishedTime: string; author: string };
 };
 
 // Eén plek voor canonical, og:url en deelafbeelding, zodat een pagina nooit die van de homepage erft.
-export function buildMetadata({ path, title, description, indexable = true, image, article }: PageMetadata): Metadata {
+export function buildMetadata({ path, title, description, indexable = true }: PageMetadata): Metadata {
   const url = absoluteUrl(path);
-  const images = [image ?? { url: defaultImage, width: 1200, height: 630, alt: "MagisData: AI-systemen op je bestaande software" }];
+  const images = [{ url: defaultImage, width: 1200, height: 630, alt: "MagisData: AI-systemen op je bestaande software" }];
   const shared = { locale: "nl_NL", url, siteName, title, description, images };
 
   return {
@@ -139,9 +137,7 @@ export function buildMetadata({ path, title, description, indexable = true, imag
       follow: true,
       googleBot: { index: indexable, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 }
     },
-    openGraph: article
-      ? { type: "article", ...shared, publishedTime: article.publishedTime, authors: [article.author] }
-      : { type: "website", ...shared },
+    openGraph: { type: "website", ...shared },
     twitter: { card: "summary_large_image", title, description, images: images.map((item) => item.url) }
   };
 }

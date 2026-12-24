@@ -5,13 +5,9 @@ import { MobileMenu } from "@/components/mobile-menu";
 
 const navigation = [
   { label: "AI-systemen", href: "/diensten/" },
-  { label: "Offerte-assistent", href: "/ai-offerte-assistent/" },
   { label: "Live demo", href: "/demo/" },
   { label: "Koppelingen", href: "/koppelingen/" },
-  { label: "Gratis tools", href: "/gratis-tools/" },
-  // Op smalle laptops alleen in de footer: anders breken de menulinks af.
-  { label: "Over ons", href: "/over-ons/", wideOnly: true },
-  { label: "Kennis", href: "/nieuws/", wideOnly: true }
+  { label: "Over ons", href: "/over-ons/" }
 ];
 
 export function SiteHeader() {
@@ -20,9 +16,9 @@ export function SiteHeader() {
       <nav aria-label="Primaire navigatie" className="container flex min-h-[4.75rem] items-center justify-between gap-6">
         <Logo />
 
-        <div className="hidden items-center gap-4 lg:flex xl:gap-7">
+        <div className="hidden items-center gap-8 lg:flex">
           {navigation.map((item) => (
-            <Link className={`focus-ring whitespace-nowrap px-1 py-2 text-sm font-semibold text-muted transition hover:text-blue ${item.wideOnly ? "hidden xl:block" : ""}`} href={item.href} key={item.href}>
+            <Link className="focus-ring whitespace-nowrap px-1 py-2 text-sm font-semibold text-muted transition hover:text-blue" href={item.href} key={item.href}>
               {item.label}
             </Link>
           ))}

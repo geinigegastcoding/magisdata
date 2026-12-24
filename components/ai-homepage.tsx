@@ -4,7 +4,8 @@ import { ArrowRight, FileText, FolderOpen, Gauge, Send } from "lucide-react";
 import { AiCalculator } from "@/components/ai-calculator";
 import { DemoLink, FaqSection, FinalCta, PricingSection, StepList, TileGrid } from "@/components/site-sections";
 import { ToolTiles } from "@/components/tools/tool-tiles";
-import { OfferDemo, Orbit } from "@/components/visuals";
+import { OfferDemo } from "@/components/visuals";
+import { WorkflowShowcase } from "@/components/workflow-showcase";
 import { getPackage, homepageFaqs } from "@/content/offer";
 
 const work = [
@@ -43,7 +44,7 @@ export function AiHomepage() {
           <div className="center-hero-actions">
             <DemoLink location="hero">Gratis demo van 15 minuten</DemoLink>
             <Link className="button-secondary focus-ring" data-track-cta="home-hero-demo" href="/demo/">
-              Probeer de 60-sec demo <ArrowRight aria-hidden="true" size={17} />
+              Probeer de live demo <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </div>
           <div className="hero-tools center-hero-tools" aria-label="Voorbeelden van AI-platforms waarmee we werken">
@@ -60,7 +61,7 @@ export function AiHomepage() {
         <div className="container">
           <div className="section-heading is-centered">
             <p className="section-kicker">AI Offerte- &amp; Intake-Assistent</p>
-            <h2>Van spraakmemo naar conceptofferte in 60 seconden.</h2>
+            <h2>Van spraakmemo naar conceptofferte, zonder overtypen.</h2>
           </div>
           <OfferDemo />
           <p className="section-more">
@@ -74,21 +75,18 @@ export function AiHomepage() {
         </div>
       </section>
 
-      <section className="ai-section orbit-section" id="systemen">
-        <div className="container orbit-grid">
-          <Orbit variant="software" />
-          <div data-scroll-reveal>
+      <section className="ai-section split-section" id="systemen">
+        <div className="container">
+          <div className="section-heading">
             <p className="section-kicker">Wat we bouwen</p>
             <h2>Je eigen software. Nu met AI erin.</h2>
-            <p>AI bereidt het werk voor in de programma’s die je al kent. Jij houdt het laatste woord.</p>
-            <Link className="text-link" href="/koppelingen/">
-              Kies je eigen software <ArrowRight aria-hidden="true" size={17} />
-            </Link>
           </div>
-        </div>
-        <div className="container">
+          <WorkflowShowcase />
           <TileGrid items={work} />
           <p className="section-more">
+            <Link className="text-link" href="/koppelingen/">
+              Bekijk alle koppelingen <ArrowRight aria-hidden="true" size={17} />
+            </Link>
             <Link className="text-link" href="/ai-automatisering-mkb/">
               AI-automatisering voor het MKB <ArrowRight aria-hidden="true" size={17} />
             </Link>

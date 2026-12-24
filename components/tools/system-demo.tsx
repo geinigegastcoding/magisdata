@@ -115,7 +115,7 @@ export function SystemDemo() {
     return (
       <div className="tool live-demo" ref={root} tabIndex={-1}>
         <div className="tool-panel live-run" role="status">
-          <div aria-hidden="true" className="live-orbit"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" /><circle cx="50" cy="50" r="32" /><g><circle cx="50" cy="4" r="2.6" /></g></svg><span>M</span></div>
+          <div aria-hidden="true" className="live-bar"><i style={{ transform: `scaleX(${(progress + 1) / work.length})` }} /></div>
           <ol>
             {work.map((label, index) => (
               <li className={index < progress ? "is-done" : index === progress ? "is-busy" : undefined} key={label}>
@@ -253,7 +253,6 @@ export function SystemDemo() {
         {step === 1 ? (
           <>
             <p className="live-badge"><ShieldCheck aria-hidden="true" size={18} /> Alles staat klaar als concept. Jij geeft akkoord.</p>
-            <div className="live-hub"><span aria-hidden="true">M</span></div>
             <ul className="live-actions">
               {kinds.map((kind) => {
                 const Icon = toolIcons[kind];

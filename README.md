@@ -23,7 +23,6 @@ npm test           # logica + controle van out/ (draai eerst build)
 | Promovideo (breed en staand) | `video/`, gegevens voor de site in `content/film.ts` |
 | Titels, omschrijvingen, sitemap | `content/seo.ts` |
 | Structured data | `schemas/seo.ts` |
-| Nieuwsartikelen | `content/nieuws.ts`, uitleg in `docs/nieuws-artikel-toevoegen.md` |
 | Uitleg voor AI-zoekmachines | `public/llms.txt` |
 | Redirects en cache | `public/_redirects`, `public/_headers` |
 
