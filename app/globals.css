@@ -783,6 +783,7 @@ html.has-scroll-reveal [data-scroll-reveal].is-visible {
 
 /* Visuele secties: weinig tekst, het beeld vertelt het verhaal */
 .demo-section,
+.film-section,
 .steps-section,
 .tiles-section {
   background: var(--surface);
@@ -1420,6 +1421,15 @@ html.has-scroll-reveal [data-scroll-reveal].is-visible {
     hyphens: auto;
   }
 }
+
+/* Film */
+.film-frame { margin: clamp(2rem, 4vw, 3.5rem) auto 0; max-width: 72rem; }
+.film-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #f2f5ff; }
+.film-player { position: relative; }
+.film-play { position: absolute; bottom: clamp(0.8rem, 2.5vw, 2rem); left: clamp(0.8rem, 2.5vw, 2rem); display: inline-flex; min-height: 48px; align-items: center; gap: 0.65rem; padding: 0 1.3rem; background: var(--blue-text); color: #fff; font-size: 0.95rem; font-weight: 600; transition: background-color 180ms ease; }
+.film-play:hover { background: #3a41d6; }
+.film-frame figcaption { margin-top: 1rem; color: var(--text-muted); font-size: 0.85rem; line-height: 1.7; text-align: center; }
+.film-frame figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Tegels van de gratis tools, op de homepage en op /gratis-tools/ */
 .tool-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line-strong); background: var(--line); }

@@ -4,13 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, FileText, FolderOpen, Gauge, Mail, ReceiptText, Send, Table2, Users, type LucideIcon } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FilmSection } from "@/components/film-section";
 import { JsonLd } from "@/components/json-ld";
 import { DemoLink, FaqSection, FinalCta, StepList, TileGrid } from "@/components/site-sections";
 import { OfferDemo, Orbit } from "@/components/visuals";
 import { aiLandingPages, getAiLandingPage, type TileIcon } from "@/content/ai-landing-pages";
 import { getPackage, priceLabel } from "@/content/offer";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
-import { absoluteUrl, aiServiceSchema, breadcrumbSchema, faqSchema, graphSchema, webPageSchema } from "@/schemas/seo";
+import { absoluteUrl, aiServiceSchema, breadcrumbSchema, faqSchema, graphSchema, videoSchema, webPageSchema } from "@/schemas/seo";
 
 const tileIcons: Record<TileIcon, LucideIcon> = {
   mail: Mail,
@@ -49,7 +50,8 @@ export function AiLandingRoute({ slug }: { slug: string }) {
       path,
       offer
     }),
-    faqSchema(page.faqs, path)
+    faqSchema(page.faqs, path),
+    ...(page.visual === "offerte" ? [videoSchema(path)] : [])
   ]);
 
   return (
@@ -112,6 +114,8 @@ export function AiLandingRoute({ slug }: { slug: string }) {
           <TileGrid items={page.tiles.items.map((item) => ({ ...item, icon: tileIcons[item.icon] }))} />
         </div>
       </section>
+
+      {page.visual === "offerte" ? <FilmSection /> : null}
 
       <section className="ai-section comparison-section">
         <div className="container comparison-grid" data-scroll-reveal>

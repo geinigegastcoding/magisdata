@@ -67,8 +67,8 @@ export function AiHomepage() {
             <Link className="button-primary focus-ring" data-track-cta="home-offerte-demo" href="/gratis-tools/offerte-demo/">
               Probeer het met je eigen aanvraag <ArrowRight aria-hidden="true" size={17} />
             </Link>
-            <Link className="text-link" href="/ai-offerte-assistent/">
-              Zo werkt de assistent <ArrowRight aria-hidden="true" size={17} />
+            <Link className="text-link" href="/ai-offerte-assistent/#film">
+              Bekijk de film van 28 seconden <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </p>
         </div>

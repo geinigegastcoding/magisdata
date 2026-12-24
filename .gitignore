@@ -12,3 +12,8 @@ Buildtools/
 /*.log
 /screenshot*.png
 __pycache__/
+
+# Video: werkbestanden, muziek en omgeving zijn opnieuw te maken
+video/.venv/
+video/work/
+video/audio/

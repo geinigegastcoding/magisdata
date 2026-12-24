@@ -74,6 +74,8 @@ test("interne links en ankers kloppen en gaan niet via een redirect", { skip }, 
       .filter((href) => {
         const [path, hash] = href.split("#");
         const target = path || page.path;
+        // Een bestand, zoals de film.
+        if (target.startsWith("/assets/")) return !existsSync(new URL(`.${target}`, out));
         if (!paths.has(target)) return true;
         return Boolean(hash) && !byPath.get(target).html.includes(`id="${hash}"`);
       })
@@ -96,7 +98,7 @@ test("JSON-LD is compleet en FAQ's staan zichtbaar op de pagina", { skip }, () =
     });
     // Zelfde pagina's: alle interne URL's in het schema eindigen op een slash.
     JSON.stringify(page.graphs).match(/https:\/\/magisdata\.nl[^"#]*/g).forEach((url) => {
-      assert.match(url, /\/$|\.png$|\.webp$/, `${page.path}: ${url}`);
+      assert.match(url, /\/$|\.png$|\.webp$|\.mp4$/, `${page.path}: ${url}`);
     });
   });
   ["/", "/diensten/", "/ai-koppelen-aan-bedrijfssoftware/", "/ai-offerte-assistent/", "/ai-automatisering-mkb/"].forEach((path) => {
@@ -114,6 +116,14 @@ test("gratis tools en koppelingen zijn compleet en vindbaar", { skip }, () => {
   integrations.forEach((page) => assert.match(page.html, /Bronnen:[\s\S]*onafhankelijk en geen partner/, page.path));
   const llms = read("llms.txt");
   [...tools, ...integrations].forEach((page) => assert.ok(llms.includes(site + page.path), `llms.txt mist ${page.path}`));
+});
+
+test("de film en zijn poster bestaan en staan met de juiste gegevens in de JSON-LD", { skip }, () => {
+  const page = pages.find((item) => item.path === "/ai-offerte-assistent/");
+  const video = nodes(page).find((node) => node["@type"] === "VideoObject");
+  for (const key of ["name", "description", "uploadDate", "duration"]) assert.ok(video[key], key);
+  for (const url of [video.contentUrl, video.thumbnailUrl]) assert.ok(existsSync(new URL(`.${new URL(url).pathname}`, out)), url);
+  assert.match(page.html, /CC BY 4\.0/, "naamsvermelding van de muziek");
 });
 
 test("robots.txt en llms.txt staan goed", { skip }, () => {

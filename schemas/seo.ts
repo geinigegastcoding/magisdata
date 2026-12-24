@@ -1,3 +1,4 @@
+import { film } from "@/content/film";
 import { packages, type Faq, type OfferPackage } from "@/content/offer";
 
 export const siteUrl = "https://magisdata.nl";
@@ -266,6 +267,21 @@ export function faqSchema(faqs: Faq[], path: string) {
         text: faq.answer
       }
     }))
+  };
+}
+
+export function videoSchema(path: string) {
+  return {
+    "@type": "VideoObject",
+    "@id": absoluteUrl(`${path}#film`),
+    name: film.name,
+    description: film.description,
+    thumbnailUrl: absoluteUrl(film.poster),
+    contentUrl: absoluteUrl(film.src),
+    uploadDate: film.uploadDate,
+    duration: film.duration,
+    inLanguage: "nl-NL",
+    publisher: { "@id": `${siteUrl}/#organization` }
   };
 }
 
