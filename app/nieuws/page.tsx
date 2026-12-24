@@ -42,15 +42,8 @@ export default function NewsFrontPage() {
             aria-label="Voorpagina"
             className={`container grid gap-10 pt-8 ${side.length > 0 ? "lg:grid-cols-[1fr_2fr_1fr]" : "lg:grid-cols-[2fr_1fr]"}`}
           >
-            {side.length > 0 && (
-              <div className="order-2 grid content-start gap-6 lg:order-1 lg:border-r lg:border-line lg:pr-8">
-                {side.map((article) => (
-                  <ArticleCard article={article} heading="h2" key={article.slug} />
-                ))}
-              </div>
-            )}
-
-            <article className="order-1 lg:order-2">
+            {/* Het hoofdartikel staat voorop, met vaste kolommen: zo verspringt er niets terwijl de pagina binnenkomt. */}
+            <article className={side.length > 0 ? "lg:col-start-2 lg:row-start-1" : undefined}>
               <Link aria-hidden="true" href={`/nieuws/${lead.slug}/`} tabIndex={-1}>
                 <ArticleImage article={lead} priority sizes="(min-width: 1024px) 50vw, 100vw" />
               </Link>
@@ -63,7 +56,15 @@ export default function NewsFrontPage() {
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{lead.summary}</p>
             </article>
 
-            <aside aria-label="Laatste nieuws" className="order-3 lg:border-l lg:border-line lg:pl-8">
+            {side.length > 0 && (
+              <div className="grid content-start gap-6 lg:col-start-1 lg:row-start-1 lg:border-r lg:border-line lg:pr-8">
+                {side.map((article) => (
+                  <ArticleCard article={article} heading="h2" key={article.slug} />
+                ))}
+              </div>
+            )}
+
+            <aside aria-label="Laatste nieuws" className={`${side.length > 0 ? "lg:col-start-3" : "lg:col-start-2"} lg:row-start-1 lg:border-l lg:border-line lg:pl-8`}>
               <h2 className="border-b-2 border-navy pb-2 text-lg font-bold tracking-[-0.02em]">Laatste nieuws</h2>
               <ol className="divide-y divide-line">
                 {latest.map((article) => (
