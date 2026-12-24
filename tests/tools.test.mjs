@@ -49,8 +49,36 @@ test("offerte-demo herkent enkelvoud en meervoud van eigen regels", () => {
   assert.equal(buildQuote("Mijn postcode is 2251 AB", list("bureau").items).lines.length, 0);
 });
 
+test("offerte-demo geeft een aantal aan de juiste dienst, ook in een andere volgorde", () => {
+  const read = (id, text) => summary(buildQuote(text, list(id).items));
+  assert.deepEqual(read("installatie", "6 stopcontacten en een groepenkast"), { stopcontact: 6, groepenkast: 1, voorrijden: 1 });
+  assert.deepEqual(read("schilder", "40 m2 plafond en muur sauzen"), { plafond: 40, muur: 1, opstart: 1 });
+  assert.deepEqual(read("advies", "een workshop en 3 interviews"), { workshop: 1, interview: 3, project: 1 });
+  assert.deepEqual(read("installatie", "2 stopcontacten boven en 3 stopcontacten beneden"), { stopcontact: 5, voorrijden: 1 });
+  assert.deepEqual(read("schilder", "Deur en 40 m2 muur"), { deur: 1, muur: 40, opstart: 1 });
+});
+
+test("offerte-demo leest namen netjes en houdt datum en klant uit elkaar", () => {
+  const read = (text) => buildQuote(text, list("installatie").items);
+  const march = read("2 stopcontacten voor Maart");
+  assert.equal(march.customer, null);
+  assert.equal(march.deadline, "voor Maart");
+  assert.ok(march.questions.some((question) => question.includes("Voor welke klant")));
+  [["2 stopcontacten bij Jansen. Bel even", "Jansen"], ["2 stopcontacten bij De Vries\nGraag snel", "De Vries"], ["Lamp voor J.P. de Boer", "J.P. de Boer"], ["Lamp bij Bakker B.V. in maart", "Bakker B.V."], ["1 lamp. Groet, Piet Smit", "Piet Smit"]]
+    .forEach(([text, name]) => assert.equal(read(text).customer, name, text));
+});
+
+test("eigen regels met een korte naam doen mee", () => {
+  assert.deepEqual(keywordsFor("Dak vervangen"), ["dak"]);
+  assert.deepEqual(keywordsFor("WC plaatsen"), ["wc"]);
+  assert.deepEqual(keywordsFor(""), []);
+  const own = [{ id: "dak", name: "Dak vervangen", unit: "stuk", price: 5000, keywords: keywordsFor("Dak vervangen") }];
+  assert.equal(buildQuote("Dak vervangen bij Jansen", own).subtotal, 5000);
+});
+
 test("markeringen in de aanvraag kloppen met de tekst en overlappen niet", () => {
-  presets.forEach(({ request, items }) => {
+  const tricky = ["6 stopcontacten en een groepenkast", "2 stopcontacten voor Maart", "2 lampen en 3 lampen bij Jansen. Bel"].map((request) => ({ request, items: list("installatie").items }));
+  [...presets, ...tricky].forEach(({ request, items }) => {
     const { marks } = buildQuote(request, items);
     marks.forEach((mark, index) => {
       assert.ok(mark.start >= 0 && mark.end <= request.length && mark.start < mark.end);
@@ -84,6 +112,13 @@ test("opvolg-radar leest geplakte rijen uit Excel en CSV", () => {
     { customer: "Smit", amount: 980, sentOn: "2026-11-17" }
   ]);
   assert.deepEqual(skipped, ["onzin regel 3"]);
+  // Komma's binnen aanhalingstekens, en een bedrag dat door de komma's in stukken valt.
+  for (const row of ['Bakker BV,"1.250,00",3-12-2026', "Bakker BV, 1.250,00, 3-12-2026", "Bakker BV,1.250,00,3-12-2026", '"Bakker, Smit en Co";1250;3-12-2026']) {
+    const [quote] = parseRows(row).quotes;
+    assert.equal(quote?.amount, 1250, row);
+    assert.match(quote.customer, /^Bakker/);
+  }
+  assert.deepEqual(parseRows("Jansen;0,00;3-12-2026"), { quotes: [], skipped: ["Jansen;0,00;3-12-2026"] });
 });
 
 test("AI-spelregels: gevoelige gegevens staan altijd bij nooit", () => {

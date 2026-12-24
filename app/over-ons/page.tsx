@@ -1,6 +1,5 @@
 import { Compass, Network, SquareStack, UserRound } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
-import { ScrollObserver } from "@/components/scroll-observer";
 import { DemoLink, FinalCta, StepList, TileGrid } from "@/components/site-sections";
 import { Orbit } from "@/components/visuals";
 import { getSeoRoute, metadataForPath } from "@/content/seo";
@@ -31,7 +30,6 @@ export default function AboutPage() {
   return (
     <main>
       <JsonLd data={schema} />
-      <ScrollObserver />
       <section className="bg-blue-soft">
         <div className="container orbit-grid services-hero">
           <div>

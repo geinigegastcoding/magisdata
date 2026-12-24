@@ -157,7 +157,7 @@ export function FollowUpRadar() {
             <div className="tool-actions">
               <CopyButton label="Kopieer bericht" text={selected.message} tool="opvolg-radar" />
               <TakeAlongButton
-                prefill={{ question: `Ik heb de opvolg-radar geprobeerd. Wij hebben ongeveer ${quotes.length} offertes openstaan en volgen die nu zo op: ` }}
+                prefill={{ question: `Ik heb de opvolg-radar geprobeerd. ${isSample ? "" : `Wij hebben ${quotes.length} ${quotes.length === 1 ? "offerte" : "offertes"} ingevuld. `}Zo volgen wij offertes nu op: ` }}
                 tool="opvolg-radar"
               >
                 Automatisch laten klaarzetten?

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Ban, Eye, FilePenLine, Inbox, UserCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { ScrollObserver } from "@/components/scroll-observer";
 import { DemoLink, FaqSection, FinalCta } from "@/components/site-sections";
 import { checkedOn, integrationPages, integrationPath } from "@/content/integrations";
 import { metadataForPath } from "@/content/seo";
@@ -45,7 +44,6 @@ export default async function IntegrationPage({ params }: PageProps) {
           faqSchema(page.faqs, path)
         ])}
       />
-      <ScrollObserver />
       <section className="tool-section integration-hero">
         <Breadcrumbs items={crumbs} />
         <div className="container">

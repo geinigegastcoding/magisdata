@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { ConsentManager } from "@/components/consent-manager";
+import { ScrollObserver } from "@/components/scroll-observer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { defaultImage, graphSchema, organizationSchema, personSchema, professionalServiceSchema, websiteSchema } from "@/schemas/seo";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={graphSchema([organizationSchema(), personSchema(), professionalServiceSchema(), websiteSchema()])} />
         <SiteHeader />
         {children}
+        <ScrollObserver />
         <SiteFooter />
         <ConsentManager />
       </body>

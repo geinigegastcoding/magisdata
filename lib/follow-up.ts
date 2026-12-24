@@ -70,16 +70,30 @@ export function parseDate(raw: string): string | null {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value) ? value : null;
 }
 
+/** Knipt een rij in cellen. Een scheidingsteken tussen aanhalingstekens hoort bij de cel: "1.250,00". */
+function splitRow(line: string): string[] {
+  const separator = line.includes("\t") ? "\t" : line.includes(";") ? ";" : ",";
+  // Zonder aanhalingstekens is een komma met een spatie erachter het scheidingsteken; "1.250,00" blijft dan heel.
+  if (separator === "," && !line.includes('"') && /,\s/.test(line)) return line.split(/,\s+/);
+  const cells = [""];
+  let quoted = false;
+  for (const letter of line) {
+    if (letter === '"') quoted = !quoted;
+    else if (letter === separator && !quoted) cells.push("");
+    else cells[cells.length - 1] += letter;
+  }
+  return cells;
+}
+
 /** Leest rijen die uit Excel, Google Sheets of een CSV zijn geplakt. De volgorde van de kolommen maakt niet uit. */
 export function parseRows(text: string): { quotes: Omit<OpenQuote, "id">[]; skipped: string[] } {
   const quotes: Omit<OpenQuote, "id">[] = [];
   const skipped: string[] = [];
   text.split(/\r?\n/).filter((line) => line.trim()).forEach((line, index) => {
-    const separator = line.includes("\t") ? "\t" : line.includes(";") ? ";" : /,\s/.test(line) ? /,\s+/ : ",";
-    const cells = line.split(separator).map((cell) => cell.trim().replace(/^"|"$/g, "")).filter(Boolean);
+    const cells = splitRow(line).map((cell) => cell.trim()).filter(Boolean);
     const dateIndex = cells.findIndex((cell) => parseDate(cell));
     // Zoek het bedrag bij voorkeur in een cel met euroteken of decimalen; een offertenummer lijkt anders ook een bedrag.
-    const amounts = cells.map((cell, i) => (i === dateIndex ? null : parseAmount(cell)));
+    const amounts = cells.map((cell, i) => (i === dateIndex ? null : parseAmount(cell) || null)); // € 0 is geen offerte
     const marked = cells.findIndex((cell, i) => amounts[i] !== null && /€|EUR|[.,]\d{2}$/i.test(cell));
     const amountIndex = marked !== -1 ? marked : amounts.findLastIndex((amount) => amount !== null);
     const customer = cells.find((cell, i) => i !== dateIndex && i !== amountIndex && /\p{L}{2}/u.test(cell));

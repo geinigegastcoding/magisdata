@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
-import { ScrollObserver } from "@/components/scroll-observer";
 import { DemoLink, FaqSection, FinalCta, PricingSection } from "@/components/site-sections";
 import { Orbit } from "@/components/visuals";
 import type { Faq } from "@/content/offer";
@@ -50,7 +49,6 @@ export default function ServicesPage() {
   return (
     <main>
       <JsonLd data={schema} />
-      <ScrollObserver />
       <section className="bg-blue-soft">
         <div className="container orbit-grid services-hero">
           <div>

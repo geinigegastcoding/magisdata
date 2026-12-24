@@ -26,9 +26,12 @@ const deadlinePattern = new RegExp(
   "i"
 );
 const titles = "familie|fam\\.?|mevrouw|mevr\\.?|mw\\.?|meneer|dhr\\.?|de heer|bakkerij|garage|praktijk|restaurant|hotel|stichting|firma|bureau|advocatenkantoor";
-const nameTail = "(?:(?:van|de|der|den|het|ten|ter|'t|&|en)\\s+)*[A-ZÀ-Ý][\\p{L}'&.-]*(?:\\s+(?:(?:van|de|der|den|&)\\s+)*[A-ZÀ-Ý][\\p{L}'&-]*)*";
-const customerPattern = new RegExp(`\\b(?:[Bb]ij|[Vv]oor|[Vv]an|[Nn]amens|[Mm]et|[Kk]lant:?)\\s+((?:(?:${titles})\\s+)?${nameTail})`, "u");
-const signaturePattern = new RegExp(`(?:groet(?:en|jes)?|gr\\.|mvg)[,.!\\s]+(${nameTail})`, "iu");
+// Een punt hoort alleen bij initialen ("J.P. de Boer", "Bakker B.V."), en een naam loopt niet door op de volgende regel.
+const nameWord = "(?:(?:[A-ZÀ-Ý]\\.)+|[A-ZÀ-Ý][\\p{L}'&-]*)";
+const nameTail = `(?:(?:van|de|der|den|het|ten|ter|'t|&|en)[ \\t]+)*${nameWord}(?:[ \\t]+(?:(?:van|de|der|den|&)[ \\t]+)*${nameWord})*`;
+const notAName = new RegExp(`^(?:${months}|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|kerst|pasen|pinksteren)\\b`, "i");
+const customerPattern = new RegExp(`\\b(?:[Bb]ij|[Vv]oor|[Vv]an|[Nn]amens|[Mm]et|[Kk]lant:?)\\s+((?:(?:${titles})[ \\t]+)?${nameTail})`, "gu");
+const signaturePattern = new RegExp(`(?:[Gg]roet(?:en|jes)?|[Gg]r\\.|[Mm]vg|MVG)[,.!\\s]+(${nameTail})`, "u");
 
 type Token = { text: string; start: number; end: number };
 
@@ -52,8 +55,9 @@ function toNumber(token: string): number | null {
 // Zoekwoorden uit een zelf ingevulde regel: "Stopcontact plaatsen" -> "stopcontact".
 const stopWords = new Set(["plaatsen", "vervangen", "maken", "leveren", "inclusief", "incl", "excl", "per", "van", "voor", "met", "het", "een", "aanleggen", "nieuw", "nieuwe", "extra"]);
 export function keywordsFor(name: string): string[] {
-  const words = tokenize(name).map((token) => token.text).filter((word) => word.length > 3 && !stopWords.has(word));
-  return words.length ? words.slice(0, 1) : [];
+  const words = tokenize(name).map((token) => token.text).filter((word) => word.length > 1 && /\p{L}/u.test(word) && !stopWords.has(word));
+  // Liefst een langer woord, maar "Dak vervangen" en "WC plaatsen" moeten ook werken.
+  return [words.find((word) => word.length > 3) ?? words[0]].filter((word) => word !== undefined);
 }
 
 // Brengt enkelvoud en meervoud op dezelfde vorm: laadpaal/laadpalen, muur/muren, doos/dozen.
@@ -75,25 +79,38 @@ export function buildQuote(text: string, priceList: PriceItem[]): Quote {
   const lines: QuoteLine[] = [];
   const marks: Mark[] = [];
 
-  const customerMatch = text.match(customerPattern) ?? text.match(signaturePattern);
-  const customer = customerMatch?.[1].replace(/[.,]+$/, "").trim() ?? null;
-  if (customerMatch && customer) {
-    const start = text.indexOf(customer, customerMatch.index);
-    marks.push({ start, end: start + customer.length, kind: "customer" });
-  }
-
   const deadlineMatch = text.match(deadlinePattern);
   const deadline = deadlineMatch?.[0].trim() ?? null;
   if (deadlineMatch && deadline) {
     const start = text.indexOf(deadline, deadlineMatch.index);
     marks.push({ start, end: start + deadline.length, kind: "deadline" });
   }
+
+  // "voor Maart" is een datum en geen klant.
+  const customerMatch =
+    [...text.matchAll(customerPattern)].find((match) => {
+      const start = match.index + match[0].length - match[1].length;
+      return !notAName.test(match[1]) && !marks.some((mark) => start < mark.end && start + match[1].length > mark.start);
+    }) ?? text.match(signaturePattern);
+  const customer = customerMatch?.[1].trim() ?? null;
+  if (customerMatch && customer) {
+    const start = text.indexOf(customer, customerMatch.index);
+    marks.push({ start, end: start + customer.length, kind: "customer" });
+  }
   const taken = (token: Token) => marks.some((mark) => mark.kind !== "item" && token.start < mark.end && token.end > mark.start);
 
-  // Een getal hoort bij het dichtstbijzijnde woord erna, binnen hetzelfde zinsdeel.
+  // Bij elk woord hoort hoogstens één dienst: die met het langste passende zoekwoord.
+  const itemAt = tokens.map((token) => {
+    if (taken(token)) return null;
+    const hits = priceList.flatMap((item) => item.keywords.filter((keyword) => matches(token.text, keyword)).map((keyword) => ({ item, length: keyword.length })));
+    return hits.sort((a, b) => b.length - a.length)[0]?.item ?? null;
+  });
+  const breaks = (from: number, to: number) => /[,.;:\n]/.test(text.slice(tokens[from].end, tokens[to].start));
+
+  // Een getal hoort bij het eerste diensten-woord erna, binnen hetzelfde zinsdeel.
   const quantityBefore = (index: number) => {
     for (let i = index - 1; i >= Math.max(0, index - 4); i -= 1) {
-      if (/[,.;:\n]/.test(text.slice(tokens[i].end, tokens[i + 1].start)) || claimed.has(i) || taken(tokens[i])) return null;
+      if (breaks(i, i + 1) || claimed.has(i) || taken(tokens[i]) || itemAt[i]) return null;
       const value = toNumber(tokens[i].text);
       if (value !== null) return { value, index: i };
     }
@@ -102,24 +119,39 @@ export function buildQuote(text: string, priceList: PriceItem[]): Quote {
   // Of erna, als er een eenheid achter staat: "schilderwerk, 40 m2" of "workshop van 2 dagen".
   const quantityAfter = (index: number) => {
     for (let i = index + 1; i <= Math.min(tokens.length - 2, index + 3); i += 1) {
+      if (claimed.has(i) || taken(tokens[i]) || itemAt[i]) return null;
       const value = toNumber(tokens[i].text);
-      if (value !== null) return units.has(tokens[i + 1].text) && !claimed.has(i) && !taken(tokens[i]) ? { value, index: i } : null;
+      if (value === null) continue;
+      // "workshop en 40 m2 muur": die 40 is van de muur.
+      const next = i + 2 < tokens.length && !breaks(i + 1, i + 2) ? itemAt[i + 2] : null;
+      return units.has(tokens[i + 1].text) && !next ? { value, index: i } : null;
     }
     return null;
   };
 
-  priceList.forEach((item) => {
-    const index = tokens.findIndex((token, i) => !claimed.has(i) && !taken(token) && item.keywords.some((keyword) => matches(token.text, keyword)));
-    if (index === -1) return;
-    const found = quantityBefore(index) ?? quantityAfter(index);
+  // In de volgorde van de tekst, zodat een aantal nooit bij de buurman terechtkomt.
+  tokens.forEach((token, index) => {
+    const item = itemAt[index];
+    if (!item) return;
+    const existing = lines.find((line) => line.item.id === item.id);
+    const found = quantityBefore(index) ?? (existing ? null : quantityAfter(index));
+    if (existing && !found) return;
     claimed.add(index);
     if (found) claimed.add(found.index);
-    const quantity = found?.value ?? 1;
-    const start = found ? Math.min(tokens[found.index].start, tokens[index].start) : tokens[index].start;
-    const end = found ? Math.max(tokens[found.index].end, tokens[index].end) : tokens[index].end;
-    marks.push({ start, end, kind: "item" });
-    lines.push({ item, quantity, assumed: !found && !item.always, total: Math.round(quantity * item.price * 100) / 100, start });
+    marks.push({
+      start: found ? Math.min(tokens[found.index].start, token.start) : token.start,
+      end: found ? Math.max(tokens[found.index].end, token.end) : token.end,
+      kind: "item"
+    });
+    if (existing) {
+      // "2 stopcontacten boven en 3 stopcontacten beneden" zijn er samen vijf.
+      existing.quantity = existing.assumed ? found!.value : existing.quantity + found!.value;
+      existing.assumed = false;
+    } else {
+      lines.push({ item, quantity: found?.value ?? 1, assumed: !found && !item.always, total: 0, start: marks.at(-1)!.start });
+    }
   });
+  lines.forEach((line) => { line.total = Math.round(line.quantity * line.item.price * 100) / 100; });
 
   lines.sort((a, b) => a.start - b.start);
 

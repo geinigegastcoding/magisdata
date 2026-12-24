@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, FileText, FolderOpen, Gauge, Send } from "lucide-react";
 import { AiCalculator } from "@/components/ai-calculator";
-import { ScrollObserver } from "@/components/scroll-observer";
 import { DemoLink, FaqSection, FinalCta, PricingSection, StepList, TileGrid } from "@/components/site-sections";
 import { ToolTiles } from "@/components/tools/tool-tiles";
 import { OfferDemo, Orbit } from "@/components/visuals";
@@ -24,7 +23,6 @@ const steps = [
 export function AiHomepage() {
   return (
     <main>
-      <ScrollObserver />
       <section className="center-hero-preview ai-live-hero" id="top">
         <Image
           alt="Blauw-wit beeld van een klassiek standbeeld in een cirkelbaan, symbool voor helder denken en nieuwe systemen"

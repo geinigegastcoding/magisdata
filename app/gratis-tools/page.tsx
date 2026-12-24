@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { ScrollObserver } from "@/components/scroll-observer";
 import { FinalCta } from "@/components/site-sections";
 import { ToolTiles } from "@/components/tools/tool-tiles";
 import { Orbit } from "@/components/visuals";
@@ -30,7 +29,6 @@ export default function ToolsPage() {
           breadcrumbSchema(crumbs)
         ])}
       />
-      <ScrollObserver />
       <section className="bg-blue-soft">
         <Breadcrumbs items={crumbs} />
         <div className="container orbit-grid services-hero">

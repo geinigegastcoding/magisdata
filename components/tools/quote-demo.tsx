@@ -161,7 +161,7 @@ export function QuoteDemo() {
             <div className="price-row" key={entry.id}>
               <input
                 aria-label="Dienst"
-                onChange={(event) => updateItem(entry.id, { name: event.target.value, keywords: keywordsFor(event.target.value), always: false })}
+                onChange={(event) => updateItem(entry.id, { name: event.target.value, keywords: keywordsFor(event.target.value) })}
                 value={entry.name}
               />
               <input aria-label={`Eenheid van ${entry.name}`} onChange={(event) => updateItem(entry.id, { unit: event.target.value })} value={entry.unit} />

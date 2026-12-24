@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { ArrowRight, FileText, FolderOpen, Gauge, Mail, ReceiptText, Send, Table2, Users, type LucideIcon } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { ScrollObserver } from "@/components/scroll-observer";
 import { DemoLink, FaqSection, FinalCta, StepList, TileGrid } from "@/components/site-sections";
 import { OfferDemo, Orbit } from "@/components/visuals";
 import { aiLandingPages, getAiLandingPage, type TileIcon } from "@/content/ai-landing-pages";
@@ -56,7 +55,6 @@ export function AiLandingRoute({ slug }: { slug: string }) {
   return (
     <main>
       <JsonLd data={schema} />
-      <ScrollObserver />
       <section className="center-hero-preview ai-live-hero landing-hero">
         <Image
           alt=""
