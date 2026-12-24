@@ -18,7 +18,8 @@ npm test           # logica + controle van out/ (draai eerst build)
 | Drie landingspagina's | `content/ai-landing-pages.ts` |
 | Koppelingen per programma, met bronnen | `content/integrations.ts` |
 | Gratis tools (teksten) | `content/tools.ts` |
-| Gratis tools (rekenregels) | `lib/quote-demo.ts`, `lib/follow-up.ts`, `lib/ai-rules.ts` |
+| Gratis tools (rekenregels) | `lib/quote-demo.ts`, `lib/follow-up.ts`, `lib/dossier.ts`, `lib/ai-rules.ts` |
+| Promovideo (breed en staand) | `video/`, gegevens voor de site in `content/film.ts` |
 | Titels, omschrijvingen, sitemap | `content/seo.ts` |
 | Structured data | `schemas/seo.ts` |
 | Nieuwsartikelen | `content/nieuws.ts`, uitleg in `docs/nieuws-artikel-toevoegen.md` |
