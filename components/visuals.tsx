@@ -43,10 +43,11 @@ const orbits = {
     ]
   },
   tools: {
-    label: "Vijf gratis tools: offerte-demo, opvolg-radar, AI-spelregels, koppelingen en tijdsbesparing",
+    label: "Zes gratis tools: offerte-demo, opvolg-radar, klantdossier, AI-spelregels, koppelingen en tijdsbesparing",
     items: [
       { label: "Offerte", icon: FileText },
       { label: "Opvolgen", icon: Radar },
+      { label: "Dossier", icon: FolderOpen },
       { label: "Spelregels", icon: ScrollText },
       { label: "Koppelen", icon: Cable },
       { label: "Rekenen", icon: Clock3 }

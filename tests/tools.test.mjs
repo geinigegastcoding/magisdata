@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { buildQuote, keywordsFor, presets } from "../lib/quote-demo.ts";
 import { buildRadar, daysBetween, parseAmount, parseDate, parseRows, stageFor } from "../lib/follow-up.ts";
+import { buildDossier, customers, dossierToText, sourceIds } from "../lib/dossier.ts";
 import { alwaysForbidden, buildRules, defaultRules, rulesToText } from "../lib/ai-rules.ts";
 
 const list = (id) => presets.find((preset) => preset.id === id);
@@ -128,4 +129,27 @@ test("AI-spelregels: gevoelige gegevens staan altijd bij nooit", () => {
   assert.equal(rules.title, "AI-spelregels van Test BV");
   assert.match(rulesToText({ ...defaultRules, tools: [] }), /pas een AI-tool als \[naam\]/);
   assert.match(rulesToText(defaultRules), /alleen Claude en ChatGPT/);
+});
+
+test("klantdossier toont alleen wat uit aangesloten bronnen komt", () => {
+  const known = new Set(sourceIds);
+  for (const customer of customers) {
+    assert.equal(new Set(customer.facts.map((fact) => fact.id)).size, customer.facts.length);
+    for (const fact of customer.facts) {
+      assert.ok(fact.needs.every((id) => known.has(id)), `${customer.id} ${fact.id}`);
+      if (fact.needs.length === 1) assert.ok(fact.original, `${customer.id} ${fact.id} mist het origineel`);
+    }
+    // Elke combinatie van bronnen.
+    for (let mask = 0; mask < 2 ** sourceIds.length; mask += 1) {
+      const active = sourceIds.filter((_, index) => mask & (1 << index));
+      const dossier = buildDossier(customer, active);
+      assert.equal(dossier.facts.length, active.length);
+      [...dossier.facts, ...dossier.links].forEach((fact) => assert.ok(fact.needs.every((id) => active.includes(id))));
+      assert.equal(dossier.missing.length, sourceIds.length - active.length);
+      assert.ok(!/undefined|null/.test(dossierToText(customer, dossier)));
+    }
+    const full = buildDossier(customer, sourceIds);
+    assert.ok(full.lead.needs.length > 1, `${customer.id}: het belangrijkste punt komt uit meerdere bronnen`);
+  }
+  assert.deepEqual(buildDossier(customers[0], []), { lead: null, links: [], facts: [], missing: sourceIds });
 });

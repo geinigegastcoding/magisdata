@@ -1434,7 +1434,6 @@ html.has-scroll-reveal [data-scroll-reveal].is-visible {
 /* Tegels van de gratis tools, op de homepage en op /gratis-tools/ */
 .tool-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line-strong); background: var(--line); }
 .tool-tiles a { display: flex; min-height: 14rem; flex-direction: column; grid-column: span 2; padding: clamp(1.4rem, 2.4vw, 2.2rem); background: var(--surface); transition: background-color 160ms ease; }
-.tool-tiles a:nth-child(n + 4) { min-height: 11rem; grid-column: span 3; }
 .tool-tiles a:hover { background: #edf1ff; }
 .tool-tiles a > span { display: flex; justify-content: space-between; color: var(--blue); }
 .tool-tiles strong { margin-top: auto; padding-top: 1.6rem; font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 500; letter-spacing: -0.05em; }

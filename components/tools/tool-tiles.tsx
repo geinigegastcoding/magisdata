@@ -1,18 +1,19 @@
 import Link from "next/link";
-import { ArrowUpRight, Cable, Clock3, FileText, Radar, ScrollText } from "lucide-react";
+import { ArrowUpRight, Cable, Clock3, FileText, FolderOpen, Radar, ScrollText } from "lucide-react";
 import { getTool, toolPath } from "@/content/tools";
 
 const tiles = [
   { icon: FileText, slug: "offerte-demo" },
   { icon: Radar, slug: "offertes-opvolgen" },
+  { icon: FolderOpen, slug: "klantdossier" },
   { icon: ScrollText, slug: "ai-spelregels" }
 ].map(({ icon, slug }) => ({ icon, title: getTool(slug).name, text: getTool(slug).tile, href: toolPath(slug) }));
 
 export function ToolTiles({ compact = false }: { compact?: boolean }) {
   const items = [
-    ...tiles,
+    // Op de homepage alleen de drie delen van het systeem; de calculator staat daar al.
+    ...(compact ? tiles.slice(0, 3) : tiles),
     { icon: Cable, title: "Koppelingen", text: "Kies je programma’s en zie wat er mogelijk wordt.", href: "/koppelingen/" },
-    // Op de homepage staat de calculator zelf al.
     ...(compact ? [] : [{ icon: Clock3, title: "Tijdsbesparing", text: "Reken uit wat terugkerend werk je kost.", href: "/#rekenen" }])
   ];
 

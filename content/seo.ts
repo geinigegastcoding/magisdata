@@ -67,7 +67,7 @@ export const seoRoutes: SeoRoute[] = [
     path: "/gratis-tools/",
     title: "Gratis AI-tools voor het MKB, zonder account | MagisData",
     description:
-      "Probeer direct een offerte-demo, een radar voor open offertes en een generator voor AI-spelregels. Gratis, zonder account en alles blijft in je eigen browser.",
+      "Probeer een offerte-demo, een radar voor open offertes, een klantdossier en AI-spelregels voor je team. Gratis, zonder account en alles blijft in je browser.",
     lastModified
   },
   ...tools.map((tool) => ({ path: toolPath(tool.slug), title: tool.seoTitle, description: tool.seoDescription, lastModified })),

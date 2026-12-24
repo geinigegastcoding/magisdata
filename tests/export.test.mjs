@@ -110,7 +110,7 @@ test("JSON-LD is compleet en FAQ's staan zichtbaar op de pagina", { skip }, () =
 test("gratis tools en koppelingen zijn compleet en vindbaar", { skip }, () => {
   const tools = indexable.filter((page) => /^\/gratis-tools\/./.test(page.path));
   const integrations = indexable.filter((page) => /^\/koppelingen\/./.test(page.path));
-  assert.equal(tools.length, 3);
+  assert.equal(tools.length, 4);
   assert.equal(integrations.length, 8);
   tools.forEach((page) => assert.ok(nodes(page).some((node) => node["@type"] === "WebApplication"), page.path));
   integrations.forEach((page) => assert.match(page.html, /Bronnen:[\s\S]*onafhankelijk en geen partner/, page.path));

@@ -51,6 +51,7 @@ Werken in de browser, zonder account. Wat iemand invult, wordt niet verstuurd of
 - [Overzicht gratis tools](https://magisdata.nl/gratis-tools/)
 - [Offerte-demo](https://magisdata.nl/gratis-tools/offerte-demo/): zet een klantaanvraag om in een conceptofferte, op basis van vaste regels en eigen tarieven
 - [Opvolg-radar](https://magisdata.nl/gratis-tools/offertes-opvolgen/): sorteert open offertes en schrijft het opvolgbericht
+- [Klantdossier-demo](https://magisdata.nl/gratis-tools/klantdossier/): laat met voorbeeldklanten zien hoe e-mail, offertes, facturen, agenda en CRM samen één dossier vormen
 - [AI-spelregels](https://magisdata.nl/gratis-tools/ai-spelregels/): maakt een document met AI-afspraken voor een team
 
 ## Koppelingen per programma

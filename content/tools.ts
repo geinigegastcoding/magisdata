@@ -72,9 +72,37 @@ export const tools: ToolPage[] = [
     next: { label: "Bekijk welke software je kunt koppelen", href: "/koppelingen/" }
   },
   {
+    slug: "klantdossier",
+    name: "Klantdossier-demo",
+    tile: "Zie wat je weet voordat je opneemt.",
+    title: "Je klant belt. Wat weet je al?",
+    lede: "Klik op een bron en zie het dossier groeien.",
+    seoTitle: "Klantdossier met AI: gratis demo voor het MKB | MagisData",
+    seoDescription:
+      "Zie hoe AI losse informatie uit e-mail, offertes, facturen, agenda en CRM samenvat tot één klantdossier. Interactieve demo met voorbeeldklanten, zonder account.",
+    faqs: [
+      {
+        question: "Wat is een klantdossier met AI?",
+        answer:
+          "Een korte samenvatting van alles wat er over een klant bekend is, gemaakt uit de programma’s die je al gebruikt. AI leest mee in e-mail, offertes, facturen, agenda en CRM en zet het belangrijkste bovenaan. Jij leest het voordat je belt."
+      },
+      {
+        question: "Zit er echte AI in deze demo?",
+        answer:
+          "Nee. De klanten zijn verzonnen en de samenvattingen staan klaar. Je ziet wel hoe het werkt: pas als bronnen samenkomen, vallen verbanden op die je per programma mist."
+      },
+      {
+        question: "Mag AI zomaar in klantgegevens lezen?",
+        answer:
+          "Alleen met duidelijke afspraken. Je bepaalt per bron wat het systeem mag lezen, legt met de leverancier vast hoe die met de gegevens omgaat en geeft medewerkers alleen toegang tot wat ze nu ook mogen zien."
+      }
+    ],
+    next: { label: "Zo werkt AI koppelen aan je software", href: "/ai-koppelen-aan-bedrijfssoftware/" }
+  },
+  {
     slug: "ai-spelregels",
     name: "AI-spelregels",
-    tile: "Maak in twee minuten duidelijke AI-regels voor je team.",
+    tile: "Maak duidelijke AI-regels voor je team.",
     title: "AI-spelregels voor je team.",
     lede: "Kies wat mag. Het document schrijft zichzelf.",
     seoTitle: "AI-spelregels voor je bedrijf maken: gratis generator",

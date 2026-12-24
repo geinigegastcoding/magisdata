@@ -12,6 +12,7 @@ const solutionLinks = [
 const toolLinks = [
   { label: "Offerte-demo", href: "/gratis-tools/offerte-demo/" },
   { label: "Opvolg-radar", href: "/gratis-tools/offertes-opvolgen/" },
+  { label: "Klantdossier-demo", href: "/gratis-tools/klantdossier/" },
   { label: "AI-spelregels", href: "/gratis-tools/ai-spelregels/" },
   { label: "Koppelingen", href: "/koppelingen/" }
 ];
