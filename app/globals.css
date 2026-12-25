@@ -618,8 +618,14 @@ html.has-scroll-reveal [data-scroll-reveal].is-visible {
   line-height: 1.7;
 }
 
+/* Donker, zodat de link ook op het raster van het beeld leesbaar is. */
 .center-hero-actions .text-link {
   justify-content: center;
+  padding: 0.4rem 0.6rem;
+}
+
+.center-hero-actions .text-link:not(:hover) {
+  color: var(--text-main);
 }
 
 .center-hero-actions {
