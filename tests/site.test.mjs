@@ -6,7 +6,7 @@ import { formatEuro, homepageFaqs, managementFromEuro, packages } from "../conte
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("prijzen zijn gelijk in aanbod, llms.txt en FAQ", () => {
-  assert.deepEqual(packages.map((item) => item.priceEuro), [1495, 2495, 495]);
+  assert.deepEqual(packages.map((item) => item.priceEuro), [495, 1495, 2495]);
   const llms = read("public/llms.txt");
   const faq = homepageFaqs.map((item) => item.answer).join(" ");
   [...packages.map((item) => item.priceEuro), managementFromEuro].map(formatEuro).forEach((price) => {

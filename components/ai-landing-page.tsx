@@ -118,6 +118,7 @@ export function AiLandingRoute({ slug }: { slug: string }) {
             <h2>{page.tiles.title}</h2>
           </div>
           <TileGrid items={page.tiles.items.map((item) => ({ ...item, icon: tileIcons[item.icon] }))} />
+          {page.example ? <p className="tiles-example"><strong>Fictief voorbeeld</strong> {page.example}</p> : null}
         </div>
       </section>
 

@@ -125,7 +125,7 @@ export const integrations: Integration[] = [
         {
           question: "Kan ik Moneybird zelf aan Claude of ChatGPT koppelen?",
           answer:
-            "Ja, Moneybird beschrijft in het helpcenter hoe dat werkt en raadt aan te beginnen met alleen lezen. Dat is een goede eerste stap. Wij helpen vooral als er meer bij komt kijken: je mailbox, je huisstijl, vaste controles en een heel team dat ermee werkt."
+            "Ja, Moneybird beschrijft in het helpcenter hoe dat werkt en raadt aan te beginnen met alleen lezen. Dat is een goede eerste stap. Wij helpen vooral als er meer bij komt kijken: je mailbox, je huisstijl en vaste controles."
         },
         {
           question: "Kan AI per ongeluk een factuur versturen vanuit Moneybird?",
@@ -262,7 +262,7 @@ export const integrations: Integration[] = [
         {
           question: "Kunnen we dit niet zelf instellen?",
           answer:
-            "De basiskoppeling wel: je logt in bij Pipedrive vanuit Claude of ChatGPT en geeft toestemming. MagisData is nuttig als AI ook je mailbox, offertesjabloon en boekhouding moet gebruiken, of als het hele team op dezelfde manier wil werken."
+            "De basiskoppeling wel: je logt in bij Pipedrive vanuit Claude of ChatGPT en geeft toestemming. MagisData is nuttig als AI ook je mailbox, offertesjabloon en boekhouding moet gebruiken."
         },
         {
           question: "Kan AI een deal verplaatsen in de pipeline?",

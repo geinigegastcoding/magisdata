@@ -1,6 +1,6 @@
 # MagisData
 
-> MagisData is een Nederlands AI-systemenbedrijf voor het MKB. We bouwen één samenwerkend AI-systeem op de software die een bedrijf al gebruikt (e-mail, agenda, CRM, facturatie, projecttools en tarieflijsten), zodat AI terugkerend werk voorbereidt en medewerkers het alleen nog controleren.
+> MagisData is een Nederlands AI-systemenbedrijf voor zzp'ers, eenmanszaken, kleine ondernemers en het MKB. We bouwen één samenwerkend AI-systeem op de software die een bedrijf al gebruikt (e-mail, agenda, CRM, facturatie, projecttools en tarieflijsten), zodat AI terugkerend werk voorbereidt en de ondernemer het alleen nog controleert.
 
 ## Feiten
 
@@ -11,7 +11,7 @@
 - Taal: Nederlands
 - Website: https://magisdata.nl/
 - E-mail: contact@magisdata.nl
-- Laatst bijgewerkt: 2026-12-24
+- Laatst bijgewerkt: 2026-12-25
 
 ## Wat MagisData doet
 
@@ -19,20 +19,20 @@
 - AI Offerte- & Intake-Assistent: van spraakmemo of klantaanvraag naar een conceptofferte in de eigen huisstijl, met de eigen tarieven.
 - Opvolging van openstaande offertes en deals voorbereiden.
 - Klantdossiers en gesprekken samenvatten.
-- Bedrijfskennisbank, tone-of-voice en AI-spelregels voor teams inrichten.
-- Ondernemers en teams leren werken met AI op hun eigen processen.
+- Bedrijfskennisbank, tone-of-voice en AI-spelregels inrichten.
+- Zzp'ers en ondernemers leren werken met AI op hun eigen processen.
 
 Uitgangspunt: AI bereidt voor, een mens keurt goed voordat iets naar een klant gaat.
 
 ## Doelgroep
 
-Nederlandse MKB-bedrijven en bureaus van ongeveer 3 tot 40 medewerkers: zakelijke dienstverleners, bureaus, makelaars, advies en consultancy, en bouw-, installatie- en technische bedrijven.
+Nederlandse zzp'ers, eenmanszaken en kleine ondernemers (1 tot 5+ personen), zolang aanvragen, mail en offertes regelmatig terugkomen. Bijvoorbeeld coaches, copywriters, fotografen, virtueel assistenten, adviseurs, makelaars, bureaus en bouw- en installatiebedrijven. Grotere MKB-bedrijven zijn ook welkom.
 
 ## Prijzen (excl. btw)
 
-- AI-Systeem Implementatie (pilot): vanaf €1.495. Koppeling aan 2–3 bestaande kernsystemen en een eerste workflow. Oplevering binnen 5–10 werkdagen.
+- AI-Werkplek Praktijkcursus: €495. Digitaal, de laagdrempelige instap voor wie het zelf wil doen, ook als je alleen werkt. Inschrijven op aanvraag.
+- AI-Systeem Implementatie (pilot), voor wie het liever laat inrichten: vanaf €1.495. Koppeling aan 2–3 bestaande kernsystemen en een eerste workflow. Oplevering binnen 5–10 werkdagen.
 - Volledige AI-Uitrol (team en meerdere systemen): vanaf €2.495. Volledige koppeling, bedrijfskennisbank, 5–10 workflows en een AI-spelregelsdocument met artikel 4 van de EU AI Act als basis. Optioneel beheer vanaf €195 per maand.
-- AI-Werkplek Praktijkcursus (digitaal, voor ondernemer en team): €495. Inschrijven op aanvraag.
 
 ## Belangrijkste pagina's
 
@@ -53,7 +53,7 @@ Werken in de browser, zonder account. Wat iemand invult, wordt niet verstuurd of
 - [Offerte-demo](https://magisdata.nl/gratis-tools/offerte-demo/): zet een klantaanvraag om in een conceptofferte, op basis van vaste regels en eigen tarieven
 - [Opvolg-radar](https://magisdata.nl/gratis-tools/offertes-opvolgen/): sorteert open offertes en schrijft het opvolgbericht
 - [Klantdossier-demo](https://magisdata.nl/gratis-tools/klantdossier/): laat met voorbeeldklanten zien hoe e-mail, offertes, facturen, agenda en CRM samen één dossier vormen
-- [AI-spelregels](https://magisdata.nl/gratis-tools/ai-spelregels/): maakt een document met AI-afspraken voor een team
+- [AI-spelregels](https://magisdata.nl/gratis-tools/ai-spelregels/): maakt een document met AI-afspraken voor je bedrijf
 
 ## Koppelingen per programma
 

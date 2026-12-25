@@ -12,6 +12,7 @@ export type AiLandingPage = {
   visual: "offerte" | "software" | "work";
   answer: { question: string; text: string };
   tiles: { kicker: string; title: string; items: { icon: TileIcon; title: string; text: string }[] };
+  example?: string; // altijd verzonnen; de pagina zet er zelf "Fictief voorbeeld" boven
   comparison: { title: string; head: [string, string]; rows: { name: string; text: string; highlight?: boolean }[] };
   steps: { title: string; items: { title: string; text: string }[] };
   faqTitle: string;
@@ -72,17 +73,17 @@ export const aiLandingPages: AiLandingPage[] = [
           "Een API is de technische ingang van één softwarepakket. MCP (Model Context Protocol) is een open standaard die beschrijft hoe een AI-model zulke ingangen als gereedschap gebruikt. Vaak werken ze samen: MCP is de laag voor het AI-model, met daaronder de API van je pakket."
       },
       {
-        question: "Wat als onze software geen API heeft?",
+        question: "Wat als mijn software geen API heeft?",
         answer:
           "Dan kijken we naar een export, een gedeelde map of een e-mailstroom als bron. Soms is dat voldoende. Is er geen betrouwbare route, dan hoor je dat vóór de start en kiezen we een ander proces voor de pilot."
       },
       {
-        question: "Kan AI per ongeluk gegevens wijzigen in ons CRM of onze boekhouding?",
+        question: "Kan AI per ongeluk gegevens wijzigen in mijn CRM of boekhouding?",
         answer:
-          "Dat beperken we via de rechten. Waar het kan, start een koppeling met alleen lezen en het klaarzetten van concepten. Acties zoals wijzigen of versturen zetten we pas aan als dat is afgesproken, met een goedkeuring door een medewerker."
+          "Dat beperken we via de rechten. Waar het kan, start een koppeling met alleen lezen en het klaarzetten van concepten. Acties zoals wijzigen of versturen zetten we pas aan als dat is afgesproken, en dan pas na jouw goedkeuring."
       },
       {
-        question: "Wat kost het om AI aan onze software te koppelen?",
+        question: "Wat kost het om AI aan mijn software te koppelen?",
         answer:
           "Een AI-Systeem Implementatie begint vanaf €1.495 excl. btw. Daarin zitten een koppeling aan 2–3 bestaande kernsystemen en een eerste workflow, met oplevering binnen 5–10 werkdagen. Meer systemen en workflows vallen onder de volledige uitrol vanaf €2.495 excl. btw."
       }
@@ -137,7 +138,7 @@ export const aiLandingPages: AiLandingPage[] = [
       {
         question: "Kan de AI een verkeerde prijs in een offerte zetten?",
         answer:
-          "AI kan fouten maken, daarom is controle een vast onderdeel. De assistent gebruikt tarieven uit jouw prijslijst en markeert regels waarvoor geen tarief bestaat. Er gaat geen offerte naar een klant voordat iemand van je bedrijf die heeft goedgekeurd."
+          "AI kan fouten maken, daarom is controle een vast onderdeel. De assistent gebruikt tarieven uit jouw prijslijst en markeert regels waarvoor geen tarief bestaat. Er gaat geen offerte naar een klant voordat jij die hebt goedgekeurd."
       },
       {
         question: "Werkt een spraakmemo ook vanaf de bouwplaats?",
@@ -145,7 +146,7 @@ export const aiLandingPages: AiLandingPage[] = [
           "Ja, dat is een van de situaties waarvoor de assistent bedoeld is. Je spreekt op je telefoon in wat je hebt gezien en afgesproken. De opname wordt uitgeschreven en verwerkt tot een concept, met een lijst van punten die nog ontbreken."
       },
       {
-        question: "Moeten we overstappen op andere offertesoftware?",
+        question: "Moet ik overstappen op andere offertesoftware?",
         answer:
           "Nee, het uitgangspunt is dat je blijft werken met wat je hebt. We controleren vooraf of je pakket te koppelen is. Kan dat niet rechtstreeks, dan levert de assistent het concept in je eigen Word-, Excel- of Google-sjabloon."
       },
@@ -161,11 +162,11 @@ export const aiLandingPages: AiLandingPage[] = [
   {
     slug: "ai-automatisering-mkb",
     navLabel: "AI-automatisering MKB",
-    eyebrow: "Voor 3 tot 40 medewerkers",
+    eyebrow: "Voor zzp, eenmanszaak en MKB",
     title: "AI-automatisering voor het MKB.",
     lede: "Minder uren kwijt aan offertes, opvolging en administratie. Met de software die je al hebt.",
     serviceName: "AI-automatisering voor het MKB",
-    packageId: "uitrol",
+    packageId: "pilot",
     visual: "work",
     answer: {
       question: "Wat is AI-automatisering?",
@@ -178,10 +179,12 @@ export const aiLandingPages: AiLandingPage[] = [
       items: [
         { icon: "file", title: "Offertes", text: "Van e-mail of memo naar concept." },
         { icon: "send", title: "Opvolging", text: "Zien wat blijft liggen, bericht klaar." },
-        { icon: "folder", title: "Klantdossiers", text: "Iedereen kent de stand van zaken." },
+        { icon: "folder", title: "Klantdossiers", text: "De stand van zaken op één plek." },
         { icon: "gauge", title: "Administratie", text: "Overzichten ingevuld, afwijkingen gemarkeerd." }
       ]
     },
+    example:
+      "Een zelfstandige coach krijgt elke week een paar aanvragen per mail. AI zet bij elke aanvraag een antwoord en een offerte met de eigen tarieven klaar. De coach leest ze na, past aan waar nodig en verstuurt.",
     comparison: {
       title: "Wat laat je aan AI over?",
       head: ["Soort werk", "Advies"],
@@ -197,15 +200,15 @@ export const aiLandingPages: AiLandingPage[] = [
       items: [
         { title: "Demo", text: "15 minuten, gratis." },
         { title: "Pilot", text: "Eerste workflow in 5–10 werkdagen." },
-        { title: "Team", text: "5–10 workflows en AI-spelregels." }
+        { title: "Uitbreiden", text: "5–10 workflows en AI-spelregels." }
       ]
     },
-    faqTitle: "Vragen over AI in het MKB.",
+    faqTitle: "Vragen over AI in je bedrijf.",
     faqs: [
       {
-        question: "Wat kost AI-automatisering voor een MKB-bedrijf?",
+        question: "Wat kost AI-automatisering voor een zzp'er of MKB-bedrijf?",
         answer:
-          "Bij MagisData begint een pilot vanaf €1.495 excl. btw en een volledige uitrol voor het team vanaf €2.495 excl. btw. Beheer is optioneel vanaf €195 per maand. Wil je eerst zelf leren werken met AI, dan kost de AI-Werkplek Praktijkcursus €495 excl. btw."
+          "Wil je het zelf doen, dan is de digitale AI-Werkplek Praktijkcursus van €495 excl. btw de instap. Laat je het liever inrichten, dan begint een pilot vanaf €1.495 excl. btw. Een volledige uitrol voor een heel team begint vanaf €2.495 excl. btw. Beheer is optioneel vanaf €195 per maand."
       },
       {
         question: "Hoeveel tijd bespaart AI-automatisering?",
@@ -213,17 +216,17 @@ export const aiLandingPages: AiLandingPage[] = [
           "Dat hangt af van je aantallen en de tijd die je nu per aanvraag kwijt bent. We noemen daarom geen standaardpercentage. Met de calculator op de homepage reken je met je eigen cijfers, en tijdens een pilot meet je wat het echt oplevert."
       },
       {
-        question: "Is ons bedrijf niet te klein voor AI?",
+        question: "Is mijn bedrijf niet te klein voor AI?",
         answer:
-          "Vanaf ongeveer 3 medewerkers kan een eerste workflow al zinvol zijn, zolang het werk vaak genoeg terugkomt. Maak je maar een enkele offerte per maand, dan is de cursus of een standaardtool meestal een betere eerste stap."
+          "Nee. Ook als je alleen werkt kan een eerste workflow zinvol zijn, zolang aanvragen, mail en offertes regelmatig terugkomen. Maak je maar een enkele offerte per maand, dan is de cursus of een standaardtool meestal een betere eerste stap."
       },
       {
-        question: "Wat moeten we regelen voor de EU AI Act?",
+        question: "Wat moet ik regelen voor de EU AI Act?",
         answer:
-          "Artikel 4 vraagt organisaties die AI gebruiken om maatregelen te nemen die de AI-geletterdheid van medewerkers ondersteunen. Een AI-spelregelsdocument en uitleg aan het team zijn daarvoor een praktische basis. Voor toepassingen met een hoger risico gelden meer regels. Vraag in dat geval juridisch advies."
+          "Artikel 4 vraagt organisaties die AI gebruiken om maatregelen te nemen die de AI-geletterdheid van medewerkers ondersteunen. Een AI-spelregelsdocument en uitleg aan iedereen die meewerkt zijn daarvoor een praktische basis. Voor toepassingen met een hoger risico gelden meer regels. Vraag in dat geval juridisch advies."
       }
     ],
-    ctaTitle: "Welk werk kost jouw team de meeste tijd?",
+    ctaTitle: "Welk werk kost jou de meeste tijd?",
     tryLink: { label: "Bekijk de gratis tools", href: "/gratis-tools/" }
   }
 ];

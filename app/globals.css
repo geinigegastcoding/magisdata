@@ -618,6 +618,10 @@ html.has-scroll-reveal [data-scroll-reveal].is-visible {
   line-height: 1.7;
 }
 
+.center-hero-actions .text-link {
+  justify-content: center;
+}
+
 .center-hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -651,6 +655,14 @@ html.has-scroll-reveal [data-scroll-reveal].is-visible {
 /* Aanbod, landingspagina's en gedeelde secties */
 .pricing-section {
   background: var(--surface);
+}
+
+.pricing-section .section-heading > p:not(.section-kicker) {
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 1.03rem;
+  line-height: 1.75;
 }
 
 .pricing-grid {
@@ -1068,6 +1080,20 @@ html.has-scroll-reveal [data-scroll-reveal].is-visible {
   color: var(--text-muted);
   font-size: 0.94rem;
   line-height: 1.55;
+}
+
+.tiles-example {
+  max-width: 46rem;
+  margin-top: 2rem;
+  color: var(--text-muted);
+  font-size: 1.03rem;
+  line-height: 1.75;
+}
+
+.tiles-example strong {
+  display: block;
+  color: var(--text-main);
+  font-size: 0.94rem;
 }
 
 .step-path {

@@ -22,6 +22,21 @@ export const managementFromEuro = 195;
 
 export const packages: OfferPackage[] = [
   {
+    id: "cursus",
+    label: "Zelf doen / instap",
+    name: "AI-Werkplek Praktijkcursus",
+    priceEuro: 495,
+    from: false,
+    delivery: "Digitaal, inschrijven op aanvraag",
+    summary: "Zelf leren werken met AI, op je eigen werk.",
+    features: [
+      "Direct toepassen op je eigen processen",
+      "Vaste werkwijze in plaats van losse prompts",
+      "Ook als je alleen werkt"
+    ],
+    cta: "Vraag inschrijving aan"
+  },
+  {
     id: "pilot",
     label: "Pilot / start",
     name: "AI-Systeem Implementatie",
@@ -53,21 +68,6 @@ export const packages: OfferPackage[] = [
     ],
     extra: `Optioneel beheer vanaf €${managementFromEuro} per maand`,
     cta: "Bespreek een uitrol"
-  },
-  {
-    id: "cursus",
-    label: "Digitaal / team-instap",
-    name: "AI-Werkplek Praktijkcursus",
-    priceEuro: 495,
-    from: false,
-    delivery: "Digitaal, inschrijven op aanvraag",
-    summary: "Zelf leren werken met AI, samen met je team.",
-    features: [
-      "Direct toepassen op je eigen processen",
-      "Vaste werkwijze in plaats van losse prompts",
-      "Voor ondernemer en team"
-    ],
-    cta: "Vraag inschrijving aan"
   }
 ];
 
@@ -87,17 +87,17 @@ export const homepageFaqs: Faq[] = [
   {
     question: "Wat bouwt MagisData precies?",
     answer:
-      "MagisData bouwt één samenwerkend AI-systeem op de software die je bedrijf al gebruikt: e-mail, agenda, CRM, facturatie, projecttools en tarieflijsten. Dat systeem bereidt terugkerend werk voor, zoals conceptoffertes, opvolging van openstaande offertes en samenvattingen van klantdossiers. Jij of je team keurt goed wat er naar buiten gaat."
+      "MagisData bouwt één samenwerkend AI-systeem op de software die je bedrijf al gebruikt: e-mail, agenda, CRM, facturatie, projecttools en tarieflijsten. Dat systeem bereidt terugkerend werk voor, zoals conceptoffertes, opvolging van openstaande offertes en samenvattingen van klantdossiers. Jij keurt goed wat er naar buiten gaat."
   },
   {
-    question: "Moeten we nieuwe software leren?",
+    question: "Moet ik nieuwe software leren?",
     answer:
       "Nee. Het AI-systeem werkt via koppelingen met de programma's die je al hebt. Een conceptofferte of samenvatting verschijnt op de plek waar je er nu ook mee werkt. Bij de oplevering laten we zien wat het systeem doet en waar jij controleert."
   },
   {
-    question: "Wat kost een AI-systeem voor een MKB-bedrijf?",
+    question: "Wat kost een AI-systeem voor een zzp'er of MKB-bedrijf?",
     answer:
-      "Bij MagisData start een AI-Systeem Implementatie vanaf €1.495 excl. btw: een koppeling aan 2–3 kernsystemen plus een eerste workflow. Een volledige uitrol voor het hele team begint vanaf €2.495 excl. btw, met optioneel beheer vanaf €195 per maand. De AI-Werkplek Praktijkcursus kost €495 excl. btw. Abonnementen van je eigen software en van het gekozen AI-platform vallen daarbuiten."
+      "Bij MagisData start een AI-Systeem Implementatie vanaf €1.495 excl. btw: een koppeling aan 2–3 kernsystemen plus een eerste workflow. Wil je het liever zelf doen, dan is de digitale AI-Werkplek Praktijkcursus van €495 excl. btw de instap. Een volledige uitrol voor een heel team begint vanaf €2.495 excl. btw, met optioneel beheer vanaf €195 per maand. Abonnementen van je eigen software en van het gekozen AI-platform vallen daarbuiten."
   },
   {
     question: "Hoe snel draait de eerste workflow?",
@@ -110,17 +110,17 @@ export const homepageFaqs: Faq[] = [
       "Nee, de basis is dat AI voorbereidt en een mens goedkeurt. Een offerte, antwoord of herinnering staat klaar als concept. Wil je later een stap laten automatiseren, dan leggen we vooraf vast welke stap dat is en welke controle erop zit."
   },
   {
-    question: "Wat gebeurt er met onze bedrijfs- en klantgegevens?",
+    question: "Wat gebeurt er met mijn bedrijfs- en klantgegevens?",
     answer:
       "We geven het systeem alleen toegang tot de gegevens die een workflow nodig heeft. Voor de start leggen we vast welke systemen worden gekoppeld, met welke rechten, welk AI-platform de gegevens verwerkt en welke verwerkersafspraken daarbij horen. Twijfel je over een gegevenssoort, dan blijft die buiten de workflow."
   },
   {
     question: "Voor welke bedrijven is dit bedoeld?",
     answer:
-      "Voor Nederlandse MKB-bedrijven en bureaus van ongeveer 3 tot 40 medewerkers: zakelijke dienstverleners, bureaus, makelaars, adviesbureaus en bouw-, installatie- en technische bedrijven. Het past vooral als je elke week aanvragen, offertes of dossiers verwerkt."
+      "Juist ook voor zzp'ers, eenmanszaken en kleine ondernemers, of je nu alleen werkt of met vijf mensen. Denk aan coaches, copywriters, fotografen, virtueel assistenten, adviseurs, makelaars, bureaus en installateurs. Grotere MKB-bedrijven zijn ook welkom. Het past zolang aanvragen, mail en offertes regelmatig terugkomen."
   },
   {
-    question: "Wat vraagt de EU AI Act van ons bedrijf?",
+    question: "Wat vraagt de EU AI Act van mijn bedrijf?",
     answer:
       "Artikel 4 van de EU AI Act gaat over AI-geletterdheid: organisaties die AI gebruiken, nemen maatregelen die de AI-kennis van hun medewerkers ondersteunen. In de volledige uitrol zit daarom een AI-spelregelsdocument: wat mag wel en niet in AI, wie controleert en welke systemen zijn goedgekeurd. Dit is een praktische basis en geen juridisch advies."
   }

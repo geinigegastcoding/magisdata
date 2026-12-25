@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/logo";
 
 const solutionLinks = [
@@ -35,9 +35,6 @@ export function SiteFooter() {
           <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
             MagisData bouwt één AI-systeem op de software die je bedrijf al gebruikt, voor offertes, aanvragen, opvolging en administratie.
           </p>
-          <Link className="focus-ring mt-5 inline-flex items-center gap-2 py-1.5 text-sm font-bold text-blue hover:text-orange-dark" href="/contact/">
-            Plan een gratis demo <ArrowUpRight aria-hidden="true" size={15} />
-          </Link>
         </div>
 
         {[

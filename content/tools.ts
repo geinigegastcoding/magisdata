@@ -94,7 +94,7 @@ export const tools: ToolPage[] = [
       {
         question: "Mag AI zomaar in klantgegevens lezen?",
         answer:
-          "Alleen met duidelijke afspraken. Je bepaalt per bron wat het systeem mag lezen, legt met de leverancier vast hoe die met de gegevens omgaat en geeft medewerkers alleen toegang tot wat ze nu ook mogen zien."
+          "Alleen met duidelijke afspraken. Je bepaalt per bron wat het systeem mag lezen, legt met de leverancier vast hoe die met de gegevens omgaat en geeft wie met je meewerkt alleen toegang tot wat die nu ook mag zien."
       }
     ],
     next: { label: "Zo werkt AI koppelen aan je software", href: "/ai-koppelen-aan-bedrijfssoftware/" }
@@ -102,8 +102,8 @@ export const tools: ToolPage[] = [
   {
     slug: "ai-spelregels",
     name: "AI-spelregels",
-    tile: "Maak duidelijke AI-regels voor je team.",
-    title: "AI-spelregels voor je team.",
+    tile: "Maak duidelijke AI-regels voor je bedrijf.",
+    title: "AI-spelregels voor je bedrijf.",
     lede: "Kies wat mag. Het document schrijft zichzelf.",
     seoTitle: "AI-spelregels voor je bedrijf maken: gratis generator",
     seoDescription:
@@ -117,7 +117,7 @@ export const tools: ToolPage[] = [
       {
         question: "Is dit document genoeg om aan de wet te voldoen?",
         answer:
-          "Dat kunnen we niet beloven. Het hangt af van hoe je AI gebruikt. Leg de regels ook uit aan je team en vraag juridisch advies als AI meebeslist over mensen of als je met gevoelige gegevens werkt."
+          "Dat kunnen we niet beloven. Het hangt af van hoe je AI gebruikt. Leg de regels ook uit aan iedereen die meewerkt en vraag juridisch advies als AI meebeslist over mensen of als je met gevoelige gegevens werkt."
       },
       {
         question: "Waarom moet het account van het bedrijf zijn?",
@@ -125,7 +125,7 @@ export const tools: ToolPage[] = [
           "Dan bepaal jij de instellingen, zoals wie toegang heeft en of gesprekken gebruikt mogen worden voor training. Bij privéaccounts heb je daar als bedrijf geen zicht op."
       }
     ],
-    next: { label: "Leer het met je team: AI-Werkplek Praktijkcursus", href: "/diensten/#prijzen" }
+    next: { label: "Leer het zelf: AI-Werkplek Praktijkcursus", href: "/diensten/#prijzen" }
   }
 ];
 

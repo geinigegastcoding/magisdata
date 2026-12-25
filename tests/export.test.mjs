@@ -128,8 +128,8 @@ test("de live demo is vindbaar, gelinkt en eerlijk over wat hij is", { skip }, (
   assert.ok(read("llms.txt").includes(`${site}/demo/`));
   assert.match(demo.html, /zonder echte AI of koppeling/);
   assert.match(demo.html, /Wil je dit op jouw eigen software en tarieflijst\?[\s\S]*href="\/contact\/"[^>]*>[^<]*Plan een gratis 15-min scan/);
-  ["/", "/ai-offerte-assistent/"].forEach((path) => {
-    assert.match(pages.find((page) => page.path === path).html, /href="\/demo\/"[^>]*>[^<]*Probeer de live demo/, path);
+  [["/", "Bekijk"], ["/ai-offerte-assistent/", "Probeer"]].forEach(([path, verb]) => {
+    assert.match(pages.find((page) => page.path === path).html, new RegExp(`href="/demo/"[^>]*>[^<]*${verb} de live demo`), path);
   });
 });
 
@@ -158,6 +158,22 @@ test("korte navigatie, geen Kennis meer en geen ongemeten tijdsclaim", { skip },
     const links = new Set([...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]));
     assert.deepEqual([...links].sort(), ["/", "/contact/", "/demo/", "/diensten/", "/koppelingen/", "/over-ons/"], page.path);
   });
+});
+
+test("zzp'ers horen erbij: geen ondergrens in medewerkers, wel in FAQ, schema en llms.txt", { skip }, () => {
+  const texts = [...pages.map((page) => [page.path, page.html]), ["llms.txt", read("llms.txt")]];
+  texts.forEach(([name, text]) => assert.doesNotMatch(text, /3 tot 40|vanaf ongeveer 3 medewerkers/i, name));
+  indexable.forEach((page) => {
+    const business = nodes(page).find((node) => node["@type"] === "ProfessionalService");
+    assert.match(business.description, /zzp'ers/, page.path);
+  });
+  assert.match(read("llms.txt"), /zzp'ers, eenmanszaken en kleine ondernemers/);
+});
+
+test("favicon.ico en favicon.svg bestaan", { skip }, () => {
+  assert.deepEqual([...readFileSync(new URL("favicon.ico", out)).subarray(0, 6)], [0, 0, 1, 0, 3, 0]);
+  assert.ok(existsSync(new URL("favicon.svg", out)));
+  indexable.forEach((page) => assert.match(page.html, /<link rel="icon" href="\/favicon\.svg"/, page.path));
 });
 
 test("geen oude bureauteksten of verzonnen klanten op de site", { skip }, () => {

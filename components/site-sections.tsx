@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { packages, priceLabel, type Faq } from "@/content/offer";
+import { getPackage, packages, priceLabel, type Faq } from "@/content/offer";
 
 // Gedeelde secties in de stijl van de homepage, ook gebruikt op /diensten/ en de landingspagina's.
 
@@ -44,6 +44,10 @@ export function PricingSection() {
         <div className="section-heading">
           <p className="section-kicker">Prijzen</p>
           <h2>Begin klein. Breid uit als het werkt.</h2>
+          <p>
+            Wil je het zelf doen? Dan is de cursus van {priceLabel(getPackage("cursus"))} je instap.
+            Laat je het liever inrichten, dan begint een pilot {priceLabel(getPackage("pilot"))}.
+          </p>
         </div>
         <div className="pricing-grid" data-scroll-reveal>
           {packages.map((item) => (

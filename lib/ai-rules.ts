@@ -52,12 +52,12 @@ export function buildRules(input: RulesInput) {
         ? `We gebruiken alleen ${joinNames(input.tools)}, met een account van het bedrijf.`
         : `We gebruiken pas een AI-tool als ${owner} die heeft goedgekeurd.`,
       input.review === "always"
-        ? "Een medewerker controleert alles wat AI maakt voordat we het gebruiken."
-        : "Een medewerker controleert alles wat naar buiten gaat: feiten, bedragen, namen en toon.",
+        ? "Een mens controleert alles wat AI maakt voordat we het gebruiken."
+        : "Een mens controleert alles wat naar buiten gaat: feiten, bedragen, namen en toon.",
       "AI neemt geen besluiten over mensen, zoals bij sollicitaties of beoordelingen.",
       ...(input.disclose ? ["We zijn er open over als een klant met een chatbot praat of een beeld door AI is gemaakt."] : []),
       `Twijfel je, of ging er iets mis? Meld het bij ${owner}.`,
-      "We bespreken deze regels elk half jaar en leggen ze uit aan nieuwe collega’s."
+      "We bespreken deze regels elk half jaar en leggen ze uit aan iedereen die met ons meewerkt."
     ]
   };
 }

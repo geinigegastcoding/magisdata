@@ -51,9 +51,12 @@
 /insights/ /diensten/ 301
 /nieuws /diensten/ 301
 /nieuws/ /diensten/ 301
+/kennis /diensten/ 301
+/kennis/ /diensten/ 301
 
 # Splats onderaan: Cloudflare wil statische regels eerst.
 /cases/* /diensten/ 301
 /inzichten/* /diensten/ 301
 /insights/* /diensten/ 301
 /nieuws/* /diensten/ 301
+/kennis/* /diensten/ 301

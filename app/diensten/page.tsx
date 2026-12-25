@@ -13,7 +13,7 @@ const faqs: Faq[] = [
   {
     question: "Wat is het verschil tussen de pilot en de volledige uitrol?",
     answer:
-      "De pilot koppelt 2–3 kernsystemen en levert één werkende workflow op, binnen 5–10 werkdagen. De volledige uitrol koppelt alle systemen waar je team mee werkt en bevat 5–10 workflows, een bedrijfskennisbank en een AI-spelregelsdocument."
+      "De pilot koppelt 2–3 kernsystemen en levert één werkende workflow op, binnen 5–10 werkdagen. De volledige uitrol koppelt alle systemen waar je mee werkt en bevat 5–10 workflows, een bedrijfskennisbank en een AI-spelregelsdocument."
   },
   {
     question: "Kan ik na een pilot uitbreiden?",

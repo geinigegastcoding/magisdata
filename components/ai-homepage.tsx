@@ -35,7 +35,7 @@ export function AiHomepage() {
         />
         <div aria-hidden="true" className="center-hero-preview-overlay" />
         <div className="center-hero-content reveal-up">
-          <p className="eyebrow">AI-systemen voor het MKB</p>
+          <p className="eyebrow">AI-systemen voor zzp en MKB</p>
           <h1>Haal terugkerend werk uit je bedrijf met AI.</h1>
           <p>
             Eén AI-systeem op je eigen e-mail, CRM en facturatie.
@@ -43,8 +43,8 @@ export function AiHomepage() {
           </p>
           <div className="center-hero-actions">
             <DemoLink location="hero">Gratis demo van 15 minuten</DemoLink>
-            <Link className="button-secondary focus-ring" data-track-cta="home-hero-demo" href="/demo/">
-              Probeer de live demo <ArrowRight aria-hidden="true" size={17} />
+            <Link className="text-link focus-ring" data-track-cta="home-hero-demo" href="/demo/">
+              Bekijk de live demo <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </div>
           <div className="hero-tools center-hero-tools" aria-label="Voorbeelden van AI-platforms waarmee we werken">
@@ -65,9 +65,6 @@ export function AiHomepage() {
           </div>
           <OfferDemo />
           <p className="section-more">
-            <Link className="button-primary focus-ring" data-track-cta="home-live-demo" href="/demo/">
-              Probeer het met je eigen aanvraag <ArrowRight aria-hidden="true" size={17} />
-            </Link>
             <Link className="text-link" href="/ai-offerte-assistent/#film">
               Bekijk de film van 28 seconden <ArrowRight aria-hidden="true" size={17} />
             </Link>

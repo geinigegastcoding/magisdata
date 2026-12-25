@@ -8,7 +8,7 @@ export const sitePhone = "+31 6 42280029";
 export const sitePhoneHref = "tel:+31642280029";
 export const defaultImage = `${siteUrl}/assets/og-magisdata.png`;
 export const logoImage = `${siteUrl}/assets/logo-magisdata.png`;
-export const lastModified = "2026-12-24";
+export const lastModified = "2026-12-25";
 export const founderName = "Daniël Magis";
 export const founderLinkedIn = "https://www.linkedin.com/in/daniel-magis-4088262bb/";
 export const magisdataTikTok = "https://www.tiktok.com/@magisdata";
@@ -38,7 +38,7 @@ export function organizationSchema() {
     name: siteName,
     url: `${siteUrl}/`,
     description:
-      "Nederlands AI-systemenbedrijf dat één samenwerkend AI-systeem bouwt op de bestaande software van MKB-bedrijven.",
+      "Nederlands AI-systemenbedrijf dat één samenwerkend AI-systeem bouwt op de bestaande software van zzp'ers en MKB-bedrijven.",
     logo: { "@type": "ImageObject", url: logoImage, width: 512, height: 512 },
     telephone: sitePhone,
     email: siteEmail,
@@ -109,7 +109,7 @@ export function aiServiceSchema(service: {
     serviceType: "AI-systeem implementatie",
     url: absoluteUrl(service.path),
     areaServed: { "@type": "Country", name: "Nederland" },
-    audience: { "@type": "BusinessAudience", name: "MKB-bedrijven en bureaus van 3 tot 40 medewerkers" },
+    audience: { "@type": "BusinessAudience", name: "Zzp'ers, eenmanszaken, kleine ondernemers en MKB-bedrijven" },
     provider: { "@id": `${siteUrl}/#organization` },
     offers: packageOffer(service.offer, service)
   };
@@ -134,7 +134,7 @@ export function professionalServiceSchema() {
     name: siteName,
     url: `${siteUrl}/`,
     description:
-      "AI-systemen, koppelingen en training voor Nederlandse MKB-bedrijven en bureaus van 3 tot 40 medewerkers.",
+      "AI-systemen, koppelingen en training voor Nederlandse zzp'ers, eenmanszaken, kleine ondernemers en MKB-bedrijven.",
     parentOrganization: { "@id": `${siteUrl}/#organization` },
     image: defaultImage,
     logo: logoImage,

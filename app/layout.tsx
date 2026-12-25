@@ -16,11 +16,11 @@ export const metadata: Metadata = {
     apple: [{ url: "/assets/logo-magisdata.png", type: "image/png" }]
   },
   title: {
-    default: "MagisData | AI-systemen voor het MKB",
+    default: "MagisData | AI-systemen voor zzp en MKB",
     template: "%s | MagisData"
   },
   description:
-    "MagisData bouwt één samenwerkend AI-systeem op de bestaande software van MKB-bedrijven en bureaus.",
+    "MagisData bouwt één samenwerkend AI-systeem op de bestaande software van zzp'ers, kleine ondernemers en MKB-bedrijven.",
   // Bewust zonder og:url: elke pagina zet zijn eigen URL via buildMetadata (content/seo.ts).
   openGraph: {
     type: "website",

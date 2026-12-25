@@ -96,7 +96,7 @@ export default async function IntegrationPage({ params }: PageProps) {
           {related.map((entry) => <Link className="text-link" href={integrationPath(entry.id)} key={entry.id}>{entry.name} <ArrowRight aria-hidden="true" size={17} /></Link>)}
         </nav>
       </div>
-      <FinalCta location={`koppeling-${item.id}-slot`} title={`Werkt jouw team met ${item.name}?`} />
+      <FinalCta location={`koppeling-${item.id}-slot`} title={`Werk jij met ${item.name}?`} />
     </main>
   );
 }

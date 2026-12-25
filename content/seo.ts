@@ -26,7 +26,7 @@ const landingSeo: Record<string, { title: string; description: string }> = {
   "ai-automatisering-mkb": {
     title: "AI-automatisering voor het MKB: aanpak en kosten | MagisData",
     description:
-      "AI-automatisering voor MKB-bedrijven van 3 tot 40 medewerkers: welke processen geschikt zijn, hoe je klein begint en wat het kost. Op je bestaande software."
+      "AI-automatisering voor zzp'ers, eenmanszaken en MKB-bedrijven: welke processen geschikt zijn, hoe je klein begint en wat het kost. Op je bestaande software."
   }
 };
 
@@ -35,14 +35,14 @@ export const seoRoutes: SeoRoute[] = [
     path: "/",
     title: "AI-systemen op je bestaande software | MagisData",
     description:
-      "MagisData bouwt één AI-systeem op je e-mail, CRM en facturatie dat offertes, aanvragen en opvolging voorbereidt. Voor MKB-bedrijven, vanaf €1.495 excl. btw.",
+      "MagisData bouwt één AI-systeem op je e-mail, CRM en facturatie dat offertes, aanvragen en opvolging voorbereidt. Voor zzp'ers en MKB, vanaf €1.495 excl. btw.",
     lastModified
   },
   {
     path: "/diensten/",
     title: "AI-systemen voor het MKB: aanbod en prijzen | MagisData",
     description:
-      "Bekijk het aanbod: AI-Systeem Implementatie vanaf €1.495, Volledige AI-Uitrol vanaf €2.495 en de AI-Werkplek Praktijkcursus voor €495. Prijzen excl. btw.",
+      "Voor zzp'ers en MKB: AI-Werkplek Praktijkcursus voor €495, AI-Systeem Implementatie vanaf €1.495 en Volledige AI-Uitrol vanaf €2.495. Prijzen excl. btw.",
     lastModified
   },
   {
@@ -74,7 +74,7 @@ export const seoRoutes: SeoRoute[] = [
     path: "/gratis-tools/",
     title: "Gratis AI-tools voor het MKB, zonder account | MagisData",
     description:
-      "Probeer een offerte-demo, een radar voor open offertes, een klantdossier en AI-spelregels voor je team. Gratis, zonder account en alles blijft in je browser.",
+      "Probeer een offerte-demo, een radar voor open offertes, een klantdossier en AI-spelregels voor je bedrijf. Gratis, zonder account en alles blijft in je browser.",
     lastModified
   },
   ...tools.map((tool) => ({ path: toolPath(tool.slug), title: tool.seoTitle, description: tool.seoDescription, lastModified })),
