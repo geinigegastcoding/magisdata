@@ -1,17 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArticleCard, ArticleImage, ArticleMeta, CategoryLabel, NewsMasthead } from "@/components/nieuws/news-parts";
+import { metadataForRoute } from "@/content/seo";
 import { formatNewsDate, newsArticles, sortedNewsArticles } from "@/content/nieuws";
 
 const hasArticles = newsArticles.length > 0;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = metadataForRoute({
+  path: "/nieuws",
   title: "MagisData Nieuws: AI helder uitgelegd",
-  description: "Nieuws en uitleg over AI in gewone taal: nieuwe modellen, slimmer werken, abonnementen en AI in data-werk.",
-  alternates: { canonical: "/nieuws/" },
+  description: "Nieuws en uitleg over AI in gewone taal: nieuwe modellen, slimmer werken, abonnementen en AI in data-werk. Geschreven voor ondernemers en teams.",
   // Pas indexeren zodra er echte artikelen staan.
-  robots: { index: hasArticles, follow: true }
-};
+  indexable: hasArticles
+});
 
 export default function NewsFrontPage() {
   const sorted = sortedNewsArticles();

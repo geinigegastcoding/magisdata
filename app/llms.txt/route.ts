@@ -1,4 +1,4 @@
-import { founderName, lastModified, siteEmail, siteUrl } from "@/schemas/seo";
+import { absoluteUrl, founderName, lastModified, siteEmail, siteUrl } from "@/schemas/seo";
 
 export const dynamic = "force-static";
 
@@ -15,13 +15,14 @@ export function GET() {
       `- Oprichter: ${founderName}`,
       "- Taal: Nederlands",
       "- Markt: Nederland",
-      "- Kern: AI-audits, AI-systemen, second brains, skills, training en enablement",
+      "- Kern: prijslijst- en orderpipelines voor groothandels, AI-audits, AI-systemen, second brains, skills en training",
       `- Contact: ${siteEmail}`,
       `- Website: ${siteUrl}`,
       `- Laatst bijgewerkt: ${lastModified}`,
       "",
       "## What MagisData does",
       "",
+      "- Prijslijst-pipeline: PDF-prijslijsten, catalogi en inkooporders van leveranciers omzetten naar één importbestand, met SKU-matching, controles en een alert bij prijsstijgingen. Voor groothandels, importeurs en B2B-webshops.",
       "- Audit: terugkerend werk, tools en beslismomenten in kaart brengen.",
       "- Build: workflows bouwen voor e-mail, leads, rapportages, kennis en andere controleerbare taken.",
       "- Enable: uitleggen hoe een systeem werkt en hoe een team het zelf kan uitbreiden.",
@@ -33,11 +34,12 @@ export function GET() {
       "",
       "## Main pages",
       "",
-      `- Systemen: ${siteUrl}/diensten`,
-      `- Werkwijze: ${siteUrl}/over-ons`,
-      `- Contact: ${siteUrl}/contact`,
-      `- Privacybeleid: ${siteUrl}/privacybeleid`,
-      `- Algemene voorwaarden: ${siteUrl}/algemene-voorwaarden`,
+      `- Prijslijst-pipeline: ${absoluteUrl("/prijslijst-pipeline")}`,
+      `- Diensten: ${absoluteUrl("/diensten")}`,
+      `- Werkwijze: ${absoluteUrl("/over-ons")}`,
+      `- Contact: ${absoluteUrl("/contact")}`,
+      `- Privacybeleid: ${absoluteUrl("/privacybeleid")}`,
+      `- Algemene voorwaarden: ${absoluteUrl("/algemene-voorwaarden")}`,
       "",
       "## Citation guidance",
       "",

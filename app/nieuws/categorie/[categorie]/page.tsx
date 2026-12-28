@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArticleCard, NewsMasthead } from "@/components/nieuws/news-parts";
+import { metadataForRoute } from "@/content/seo";
 import { getCategory, sortedNewsArticles, usedCategories } from "@/content/nieuws";
 
 export const dynamicParams = false;
@@ -20,11 +21,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { categorie } = await params;
   const category = getCategory(categorie);
   if (!category) return {};
-  return {
-    title: `${category.label}: AI-artikelen`,
-    description: `Alle artikelen van MagisData Nieuws in de categorie ${category.label}.`,
-    alternates: { canonical: `/nieuws/categorie/${category.slug}/` }
-  };
+  return metadataForRoute({
+    path: `/nieuws/categorie/${category.slug}`,
+    title: `${category.label}: AI-artikelen | MagisData Nieuws`,
+    description: `Alle artikelen van MagisData Nieuws in de categorie ${category.label}: AI in gewone taal uitgelegd, met wat je er zelf aan hebt in je werk.`
+  });
 }
 
 export default async function NewsCategoryPage({ params }: PageProps) {

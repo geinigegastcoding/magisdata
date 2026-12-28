@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ConsentManager } from "@/components/consent-manager";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { graphSchema, localBusinessSchema, organizationSchema, personSchema, websiteSchema } from "@/schemas/seo";
+import { defaultImage, graphSchema, localBusinessSchema, organizationSchema, personSchema, websiteSchema } from "@/schemas/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,17 +25,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "nl_NL",
-    url: "https://magisdata.nl",
     siteName: "MagisData",
     title: "MagisData | AI-systemen voor ondernemers",
     description: "Onderzoek, bouw en gebruik AI-systemen die handwerk uit je bedrijf halen.",
-    images: [{ url: "/assets/magisdata-hero.png", width: 2400, height: 1350, alt: "Blauw-wit beeld van MagisData" }]
+    images: [{ url: defaultImage, width: 1200, height: 630, alt: "MagisData: AI-systemen en data-pipelines" }]
   },
   twitter: {
     card: "summary_large_image",
     title: "MagisData | AI-systemen voor ondernemers",
     description: "Onderzoek, bouw en gebruik AI-systemen die handwerk uit je bedrijf halen.",
-    images: ["/assets/magisdata-hero.png"]
+    images: [defaultImage]
   },
   robots: {
     index: true,

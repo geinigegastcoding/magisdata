@@ -22,20 +22,32 @@ export type SeoRoute = {
 const coreSeoRoutes: SeoRoute[] = [
   {
     path: "/",
-    title: "Websites en SEO voor lokale dienstverleners | MagisData",
-    description: "MagisData bouwt snelle websites en SEO-structuur voor lokale dienstverleners die beter gevonden willen worden en meer aanvragen willen krijgen.",
-    keywords: ["website laten maken", "SEO bureau", "lokale SEO", "dienstverleners", "AI vindbaarheid", "AEO optimalisatie", "GEO optimalisatie"],
+    title: "AI-systemen die handwerk uit je bedrijf halen | MagisData",
+    description: "MagisData bouwt AI-systemen en data-pipelines die terugkerend werk overnemen, zoals leveranciersprijslijsten en orders voor groothandels.",
+    keywords: ["AI-systemen voor ondernemers", "prijslijst verwerken groothandel", "orderinvoer automatiseren", "AI-audit", "data-pipeline"],
     priority: 1,
     changeFrequency: "weekly",
-    lastModified
+    lastModified,
+    image: "/assets/magisdata-hero.png",
+    imageWidth: 1672,
+    imageHeight: 941
   },
   {
     path: "/diensten",
-    title: "Diensten voor websites, SEO, GEO, AEO | MagisData",
-    description: "Bekijk hoe MagisData webontwikkeling, SEO, GEO, AEO en strategisch advies verbindt tot een helder groeisysteem.",
-    keywords: ["website laten maken", "SEO diensten", "GEO optimalisatie", "AEO optimalisatie", "strategisch online advies"],
+    title: "Diensten: prijslijst-pipeline en AI-systemen | MagisData",
+    description: "Van de prijslijst- en orderpipeline voor groothandels tot AI-systemen voor e-mail, leads en rapportages. Bekijk wat MagisData bouwt en hoe je start.",
+    keywords: ["prijslijst-pipeline", "AI-systemen laten bouwen", "orderinvoer automatiseren", "AI-audit", "AI voor groothandel"],
     priority: 0.9,
     changeFrequency: "monthly",
+    lastModified
+  },
+  {
+    path: "/prijslijst-pipeline",
+    title: "Leveranciersprijslijst PDF naar Exact, AFAS of Excel | MagisData",
+    description: "Zet rommelige PDF-prijslijsten en inkooporders om naar één schoon importbestand, met marge-alerts. Pilot €950 excl. btw, live binnen 5 werkdagen.",
+    keywords: ["leveranciers prijslijst PDF naar Excel", "prijslijst importeren Exact Online", "prijslijst importeren AFAS", "prijslijst importeren SnelStart", "inkooporder PDF verwerken", "prijsstijging inkoop groothandel"],
+    priority: 0.95,
+    changeFrequency: "weekly",
     lastModified
   },
   {
@@ -77,7 +89,7 @@ const coreSeoRoutes: SeoRoute[] = [
   {
     path: "/strategisch-advies",
     title: "Strategisch online advies voor website, SEO en groei",
-    description: "Krijg helder strategisch advies over je website, SEO, content, AEO, GEO en online groei zonder technische ruis.",
+    description: "Krijg helder strategisch advies over je website, SEO, content en online groei. In gewone taal, met een duidelijke volgorde van wat eerst komt.",
     keywords: ["strategisch online advies", "website advies", "SEO strategie", "online groei advies"],
     priority: 0.75,
     changeFrequency: "monthly",
@@ -85,18 +97,18 @@ const coreSeoRoutes: SeoRoute[] = [
   },
   {
     path: "/over-ons",
-    title: "Over MagisData | Strategische websites en vindbaarheid",
-    description: "Leer hoe MagisData websites behandelt als digitale infrastructuur voor autoriteit, SEO, GEO, AEO en conversie.",
-    keywords: ["MagisData", "webbureau", "strategisch webbureau", "SEO bureau Nederland", "GEO bureau"],
+    title: "Over MagisData | AI begrijpelijk en werkbaar maken",
+    description: "MagisData is de studio van Daniel Magis. We maken AI en data-pipelines praktisch voor ondernemers: eerst begrijpen, dan bouwen, daarna zelf verder kunnen.",
+    keywords: ["MagisData", "Daniel Magis", "AI-studio Nederland", "AI voor ondernemers"],
     priority: 0.65,
     changeFrequency: "monthly",
     lastModified
   },
   {
     path: "/contact",
-    title: "Contact met MagisData | Vraag gratis websiteplan aan",
-    description: "Neem contact op met MagisData voor een gratis eerste richting over je website, SEO, GEO, AEO, AI-vindbaarheid of online groei.",
-    keywords: ["contact MagisData", "website plan", "gratis website advies", "website laten maken", "website scan"],
+    title: "Plan een AI-scan of gratis proefconversie | MagisData",
+    description: "Vertel welk werk steeds terugkomt en plan een AI-scan, of vraag een gratis proefconversie aan van één leveranciersprijslijst in PDF.",
+    keywords: ["contact MagisData", "AI-scan", "gratis proefconversie prijslijst", "prijslijst PDF omzetten"],
     priority: 0.8,
     changeFrequency: "monthly",
     lastModified
@@ -113,7 +125,7 @@ const coreSeoRoutes: SeoRoute[] = [
   {
     path: "/inzichten",
     title: "Inzichten & Kennisbank over SEO en Websites | MagisData",
-    description: "Praktische artikelen, inzichten en antwoorden over SEO, webontwikkeling en online groei voor lokale dienstverleners.",
+    description: "Praktische artikelen en antwoorden over websites, vindbaarheid en online groei, geschreven voor ondernemers die zonder jargon verder willen.",
     keywords: ["SEO kennisbank", "website artikelen", "lokale SEO tips", "inzichten MagisData"],
     priority: 0.8,
     changeFrequency: "weekly",
@@ -122,7 +134,7 @@ const coreSeoRoutes: SeoRoute[] = [
   {
     path: "/status",
     title: "Status en bereikbaarheid | MagisData",
-    description: "Bekijk de actuele bereikbaarheid van MagisData en neem contact op voor een vrijblijvend eerste gesprek.",
+    description: "Bekijk of MagisData op dit moment bereikbaar is, hoe snel je antwoord krijgt en hoe je contact opneemt voor een vrijblijvend eerste gesprek.",
     keywords: ["MagisData status", "MagisData bereikbaar", "contact MagisData"],
     priority: 0.35,
     changeFrequency: "monthly",
@@ -179,7 +191,24 @@ export const seoRoutes: SeoRoute[] = [
   }))
 ];
 
-export const sitemapRoutes = seoRoutes.filter((route) => route.indexable !== false);
+// Oude webdesign- en SEO-pagina's: bereikbaar, maar noindex en niet in de sitemap.
+// Keuze per pagina: docs/noindex-keuzes-2027.md
+const retiredPaths = new Set([
+  "/webontwikkeling",
+  "/seo-diensten",
+  "/geo-optimalisatie",
+  "/aeo-optimalisatie",
+  "/lokale-seo",
+  "/seo-bureau-leiden",
+  "/website-onderhoud",
+  "/online-marketing-bureau",
+  "/roi-calculator",
+  "/cases"
+]);
+
+const isIndexable = (route: Pick<SeoRoute, "path" | "indexable">) => route.indexable !== false && !retiredPaths.has(route.path);
+
+export const sitemapRoutes = seoRoutes.filter(isIndexable);
 
 export function getSeoRoute(path: string) {
   return seoRoutes.find((route) => route.path === path);
@@ -197,7 +226,12 @@ export function metadataForPath(path: string): Metadata {
     };
   }
 
+  return metadataForRoute(route);
+}
+
+export function metadataForRoute(route: Pick<SeoRoute, "path" | "title" | "description"> & Partial<SeoRoute>): Metadata {
   const routeUrl = absoluteUrl(route.path);
+  const index = isIndexable(route);
 
   return {
     title: {
@@ -206,17 +240,17 @@ export function metadataForPath(path: string): Metadata {
     description: route.description,
     keywords: route.keywords,
     alternates: {
-      canonical: route.path,
+      canonical: routeUrl,
       languages: {
         "nl-NL": routeUrl,
         "x-default": routeUrl
       }
     },
     robots: {
-      index: route.indexable !== false,
+      index,
       follow: true,
       googleBot: {
-        index: route.indexable !== false,
+        index,
         follow: true,
         "max-image-preview": "large",
         "max-snippet": -1,
@@ -226,7 +260,7 @@ export function metadataForPath(path: string): Metadata {
     openGraph: {
       type: "website",
       locale: "nl_NL",
-      url: absoluteUrl(route.path),
+      url: routeUrl,
       siteName,
       title: route.title,
       description: route.description,
@@ -235,7 +269,7 @@ export function metadataForPath(path: string): Metadata {
           url: route.image ? absoluteUrl(route.image) : defaultImage,
           width: route.imageWidth ?? 1200,
           height: route.imageHeight ?? 630,
-          alt: route.image ? route.title : `${siteName} logo`
+          alt: route.image ? route.title : "MagisData: AI-systemen en data-pipelines"
         }
       ]
     },

@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArticleCard, ArticleImage, ArticleMeta, NewsMasthead } from "@/components/nieuws/news-parts";
+import { metadataForRoute } from "@/content/seo";
 import { newsArticles, sortedNewsArticles } from "@/content/nieuws";
-import { defaultImage, siteName } from "@/schemas/seo";
 
 export const dynamicParams = false;
 
@@ -22,19 +22,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const article = newsArticles.find((item) => item.slug === slug);
   if (!article) return {};
+  const metadata = metadataForRoute({
+    path: `/nieuws/${article.slug}`,
+    title: `${article.title} | MagisData`,
+    description: article.metaDescription ?? article.summary,
+    image: article.image
+  });
   return {
-    title: article.title,
-    description: article.summary,
-    alternates: { canonical: `/nieuws/${article.slug}/` },
-    openGraph: {
-      type: "article",
-      title: article.title,
-      description: article.summary,
-      url: `/nieuws/${article.slug}/`,
-      publishedTime: article.datePublished,
-      // Zonder eigen foto het standaardbeeld, anders tonen LinkedIn en WhatsApp geen preview.
-      images: [article.image ? { url: article.image, alt: article.imageAlt ?? article.title } : { url: defaultImage, alt: `${siteName} logo` }]
-    }
+    ...metadata,
+    openGraph: { ...metadata.openGraph, type: "article", publishedTime: article.datePublished }
   };
 }
 

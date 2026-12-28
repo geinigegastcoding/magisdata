@@ -5,8 +5,8 @@ export const siteName = "MagisData";
 export const siteEmail = "contact@magisdata.nl";
 export const sitePhone = "+31 6 42280029";
 export const sitePhoneHref = "tel:+31642280029";
-export const defaultImage = `${siteUrl}/assets/og-image.png`;
-export const lastModified = "2026-06-28";
+export const defaultImage = `${siteUrl}/assets/og-magisdata.png`;
+export const lastModified = "2026-12-24";
 export const founderName = "Daniel Magis";
 export const founderLinkedIn = "https://www.linkedin.com/in/daniel-magis-4088262bb/";
 export const magisdataTikTok = "https://www.tiktok.com/@magisdata";
@@ -17,7 +17,10 @@ export function absoluteUrl(path: string) {
     return path;
   }
 
-  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
+  // next.config heeft trailingSlash: true. Zonder slash geeft een pagina-URL een 308; bestanden houden hun naam.
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  const isFile = /\.[a-z0-9]+$/i.test(clean);
+  return `${siteUrl}${clean}${isFile || clean.endsWith("/") ? "" : "/"}`;
 }
 
 export function organizationSchema() {
@@ -39,13 +42,11 @@ export function organizationSchema() {
     },
     areaServed: "NL",
     knowsAbout: [
-      "web development",
-      "SEO",
-      "local SEO",
-      "Generative Engine Optimization",
-      "Answer Engine Optimization",
-      "conversion optimization",
-      "AI automation"
+      "AI automation",
+      "data pipelines",
+      "PDF data extraction",
+      "supplier price lists",
+      "purchase order processing"
     ]
   };
 }
@@ -55,7 +56,7 @@ export function personSchema() {
     "@type": "Person",
     "@id": `${siteUrl}/#founder`,
     name: founderName,
-    url: `${siteUrl}/over-ons`,
+    url: absoluteUrl("/over-ons"),
     jobTitle: "Oprichter van MagisData",
     worksFor: {
       "@id": `${siteUrl}/#organization`
@@ -65,14 +66,7 @@ export function personSchema() {
       magisdataTikTok,
       magisdataInstagram
     ],
-    knowsAbout: [
-      "SEO",
-      "local SEO",
-      "web development",
-      "Answer Engine Optimization",
-      "Generative Engine Optimization",
-      "conversion optimization"
-    ]
+    knowsAbout: ["AI automation", "data pipelines", "PDF data extraction"]
   };
 }
 
